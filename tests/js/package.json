@@ -1,0 +1,40 @@
+{
+  "name": "gemeente-klachtensysteem-tests",
+  "version": "1.0.0",
+  "description": "Accessibility and browser compatibility tests for Gemeente Klachtensysteem",
+  "type": "module",
+  "scripts": {
+    "test": "vitest",
+    "test:run": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:ui": "vitest --ui",
+    "test:watch": "vitest --watch",
+    "test:accessibility": "vitest run integration/complaint-form.test.js integration/admin-dashboard.test.js integration/map-interface.test.js",
+    "test:browser-compat": "vitest run integration/browser-compatibility.test.js",
+    "test:integration": "vitest run integration/",
+    "lint": "eslint . --ext .js",
+    "lint:fix": "eslint . --ext .js --fix"
+  },
+  "devDependencies": {
+    "@vitest/ui": "^1.0.0",
+    "vitest": "^1.0.0",
+    "jsdom": "^23.0.0",
+    "@vitest/coverage-v8": "^1.0.0",
+    "eslint": "^8.55.0",
+    "eslint-plugin-vitest": "^0.3.0",
+    "eslint-plugin-accessibility": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "accessibility",
+    "wcag",
+    "testing",
+    "browser-compatibility",
+    "javascript",
+    "laravel"
+  ],
+  "author": "Gemeente Development Team",
+  "license": "MIT"
+}

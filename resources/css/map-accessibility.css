@@ -1,0 +1,370 @@
+/* Map Accessibility Styles */
+
+/* Marker focus styles */
+.marker-focused {
+    outline: 3px solid hsl(var(--ring)) !important;
+    outline-offset: 2px !important;
+    z-index: 1000 !important;
+    position: relative !important;
+}
+
+.marker-focused::after {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    right: -8px;
+    bottom: -8px;
+    border: 2px solid hsl(var(--ring));
+    border-radius: 50%;
+    animation: pulse-ring 2s infinite;
+}
+
+@keyframes pulse-ring {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* Map accessibility controls */
+.map-accessibility-controls {
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.map-control-btn {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: white;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: hsl(var(--foreground));
+}
+
+.map-control-btn:hover {
+    background: hsl(var(--muted));
+}
+
+.map-control-btn:focus {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+}
+
+.map-control-btn:active {
+    transform: scale(0.95);
+}
+
+/* Keyboard instructions */
+.map-keyboard-instructions {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: hsl(var(--background));
+    border: 1px solid hsl(var(--border));
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    max-width: 300px;
+    animation: slide-in-right 0.3s ease-out;
+}
+
+@keyframes slide-in-right {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.instructions-content h3 {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: hsl(var(--foreground));
+}
+
+.instructions-content ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.instructions-content li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 12px;
+    color: hsl(var(--muted-foreground));
+}
+
+.instructions-content kbd {
+    background: hsl(var(--muted));
+    border: 1px solid hsl(var(--border));
+    border-radius: 3px;
+    padding: 2px 6px;
+    font-size: 10px;
+    font-family: monospace;
+    color: hsl(var(--foreground));
+    min-width: 20px;
+    text-align: center;
+}
+
+/* Keyboard help modal */
+.keyboard-help-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.help-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.help-content {
+    position: relative;
+    background: hsl(var(--background));
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 500px;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    animation: modal-in 0.2s ease-out;
+}
+
+@keyframes modal-in {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.help-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: none;
+    font-size: 20px;
+    cursor: pointer;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: hsl(var(--muted-foreground));
+    transition: all 0.2s ease;
+}
+
+.help-close:hover {
+    background: hsl(var(--muted));
+    color: hsl(var(--foreground));
+}
+
+.help-close:focus {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+}
+
+.help-content h2 {
+    margin: 0 0 20px 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: hsl(var(--foreground));
+}
+
+.help-section {
+    margin-bottom: 24px;
+}
+
+.help-section:last-child {
+    margin-bottom: 0;
+}
+
+.help-section h3 {
+    margin: 0 0 12px 0;
+    font-size: 16px;
+    font-weight: 500;
+    color: hsl(var(--foreground));
+}
+
+.help-section dl {
+    margin: 0;
+}
+
+.help-section dt {
+    font-weight: 500;
+    margin-bottom: 4px;
+    color: hsl(var(--foreground));
+}
+
+.help-section dd {
+    margin: 0 0 12px 0;
+    color: hsl(var(--muted-foreground));
+    font-size: 14px;
+}
+
+.help-section ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.help-section li {
+    margin-bottom: 6px;
+    color: hsl(var(--muted-foreground));
+    font-size: 14px;
+}
+
+.help-section kbd {
+    background: hsl(var(--muted));
+    border: 1px solid hsl(var(--border));
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-family: monospace;
+    color: hsl(var(--foreground));
+}
+
+/* Screen reader only content */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Focus visible styles for better keyboard navigation */
+.leaflet-container:focus {
+    outline: 3px solid hsl(var(--ring));
+    outline-offset: 2px;
+}
+
+/* Custom marker styles for better visibility */
+.custom-complaint-marker {
+    position: relative;
+}
+
+.custom-complaint-marker .marker-pin {
+    width: 25px;
+    height: 25px;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    border: 2px solid white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.custom-complaint-marker .marker-inner {
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.custom-complaint-marker:hover .marker-pin {
+    transform: rotate(-45deg) scale(1.1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .marker-focused {
+        outline: 4px solid #000 !important;
+        background: #fff !important;
+    }
+    
+    .map-control-btn {
+        border: 2px solid #000;
+    }
+    
+    .help-content {
+        border: 2px solid #000;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .marker-focused::after {
+        animation: none;
+    }
+    
+    .map-keyboard-instructions {
+        animation: none;
+    }
+    
+    .help-content {
+        animation: none;
+    }
+    
+    .custom-complaint-marker .marker-pin {
+        transition: none;
+    }
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 640px) {
+    .map-keyboard-instructions {
+        top: 10px;
+        right: 10px;
+        left: 10px;
+        max-width: none;
+    }
+    
+    .help-content {
+        margin: 20px;
+        max-width: none;
+        max-height: calc(100vh - 40px);
+    }
+    
+    .map-accessibility-controls {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+    }
+}

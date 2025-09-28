@@ -1,0 +1,232 @@
+/* shadcn/ui Component Styles */
+
+/* Skeleton Component Styles */
+.skeleton {
+    @apply bg-muted animate-pulse;
+}
+
+.skeleton.no-animate {
+    animation: none;
+}
+
+/* Skeleton Animation Keyframes */
+@keyframes skeleton-pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Skeleton Variants */
+.skeleton-text {
+    @apply rounded h-4;
+}
+
+.skeleton-avatar {
+    @apply rounded-full;
+}
+
+.skeleton-card {
+    @apply rounded-lg;
+}
+
+.skeleton-button {
+    @apply rounded-md h-10;
+}
+
+.skeleton-input {
+    @apply rounded-md h-10;
+}
+
+.skeleton-table-row {
+    @apply rounded h-12;
+}
+
+.skeleton-table-cell {
+    @apply rounded h-6;
+}
+
+/* Map Skeleton Specific Styles */
+.map-skeleton-container {
+    @apply relative bg-muted rounded-lg overflow-hidden;
+}
+
+.map-skeleton-overlay {
+    @apply absolute inset-0 bg-background/80 backdrop-blur-sm flex items-center justify-center z-50;
+}
+
+.map-skeleton-controls {
+    @apply bg-background/80 backdrop-blur-sm rounded-lg p-4 space-y-3;
+}
+
+.map-skeleton-legend {
+    @apply bg-background/80 backdrop-blur-sm rounded-lg p-3 space-y-2;
+}
+
+.map-skeleton-popup {
+    @apply bg-background rounded-lg shadow-lg p-4 w-64;
+}
+
+.map-skeleton-marker {
+    @apply bg-primary/20 border-2 border-primary/40 rounded-full animate-pulse;
+}
+
+/* Loading Spinner for Map Overlay */
+.map-loading-spinner {
+    @apply w-8 h-8 border-4 border-muted border-t-primary rounded-full animate-spin;
+}
+
+/* Screen Reader Only Text */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Accessibility: Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .skeleton,
+    .animate-pulse,
+    .animate-spin,
+    .map-skeleton-marker {
+        animation: none !important;
+    }
+    
+    /* Provide alternative indication for loading states */
+    .skeleton {
+        opacity: 0.6;
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .skeleton {
+        @apply border border-border;
+    }
+    
+    .map-skeleton-marker {
+        @apply border-4 border-primary;
+    }
+}
+
+/* Focus management for interactive skeletons */
+.skeleton:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2;
+}
+
+/* Skeleton group spacing */
+.skeleton-group {
+    @apply space-y-2;
+}
+
+.skeleton-group-horizontal {
+    @apply flex space-x-2;
+}
+
+/* Responsive skeleton adjustments */
+@media (max-width: 640px) {
+    .map-skeleton-controls {
+        @apply p-2 space-y-2;
+    }
+    
+    .map-skeleton-legend {
+        @apply p-2 space-y-1;
+    }
+    
+    .map-skeleton-popup {
+        @apply w-56 p-3;
+    }
+}
+
+/* Dark theme adjustments */
+[data-theme="dark"] .skeleton {
+    @apply bg-muted/50;
+}
+
+[data-theme="dark"] .map-skeleton-controls,
+[data-theme="dark"] .map-skeleton-legend {
+    @apply bg-background/90;
+}
+
+/* Performance optimizations */
+.skeleton,
+.map-skeleton-marker {
+    will-change: opacity;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+}
+
+/* Skeleton content placeholders */
+.skeleton-line {
+    @apply h-4 bg-muted rounded animate-pulse;
+}
+
+.skeleton-line-sm {
+    @apply h-3 bg-muted rounded animate-pulse;
+}
+
+.skeleton-line-lg {
+    @apply h-5 bg-muted rounded animate-pulse;
+}
+
+.skeleton-circle {
+    @apply bg-muted rounded-full animate-pulse;
+}
+
+.skeleton-rectangle {
+    @apply bg-muted rounded animate-pulse;
+}
+
+/* Skeleton shimmer effect (alternative to pulse) */
+@keyframes skeleton-shimmer {
+    0% {
+        background-position: -200px 0;
+    }
+    100% {
+        background-position: calc(200px + 100%) 0;
+    }
+}
+
+.skeleton-shimmer {
+    background: linear-gradient(90deg, 
+        hsl(var(--muted)) 0%, 
+        hsl(var(--muted-foreground) / 0.1) 50%, 
+        hsl(var(--muted)) 100%);
+    background-size: 200px 100%;
+    animation: skeleton-shimmer 1.5s ease-in-out infinite;
+}
+
+/* Skeleton fade-in effect when content loads */
+.skeleton-fade-out {
+    animation: skeleton-fade-out 0.3s ease-out forwards;
+}
+
+@keyframes skeleton-fade-out {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+/* Skeleton container with proper aspect ratios */
+.skeleton-aspect-square {
+    aspect-ratio: 1 / 1;
+}
+
+.skeleton-aspect-video {
+    aspect-ratio: 16 / 9;
+}
+
+.skeleton-aspect-photo {
+    aspect-ratio: 4 / 3;
+}

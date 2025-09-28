@@ -1,0 +1,74 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AdminAuthController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\KlachtController;
+use App\Http\Controllers\KlachtFotoController;
+
+// Public Routes
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/privacy', [HomeController::class, 'privacy'])->name('privacy');
+
+// Data Subject Rights Routes (GDPR/AVG)
+Route::get('/gegevensverzoek', [App\Http\Controllers\DataSubjectController::class, 'showRequestForm'])
+    ->middleware('csp')
+    ->name('data-subject.request-form');
+Route::post('/gegevensverzoek', [App\Http\Controllers\DataSubjectController::class, 'handleRequest'])
+    ->middleware(['csp', 'throttle:5,60'])
+    ->name('data-subject.handle-request');
+
+// Component Demo Routes (for development)
+Route::get('/examples/select', function () {
+    return view('examples.select-demo');
+})->name('examples.select');
+
+Route::get('/examples/complaint-form', function () {
+    return view('examples.complaint-form-with-select');
+})->name('examples.complaint-form');
+
+// Complaint Routes
+Route::get('/klacht/indienen', [KlachtController::class, 'create'])
+    ->middleware('csp')
+    ->name('klacht.create');
+Route::post('/klacht/indienen', [KlachtController::class, 'store'])
+    ->middleware(['csp', 'abuse.detection', 'rate.limit.complaints'])
+    ->name('klacht.store');
+Route::get('/klacht/success/{id}', [KlachtController::class, 'success'])->name('klacht.success');
+
+// Photo serving routes (secure access)
+Route::get('/klacht/foto/{foto}', [KlachtFotoController::class, 'show'])->name('klacht.foto');
+Route::get('/klacht/foto/{foto}/download', [KlachtFotoController::class, 'download'])->name('klacht.foto.download');
+
+// Admin Authentication Routes
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::get('login', [AdminAuthController::class, 'showLoginForm'])
+        ->middleware('csp')
+        ->name('login');
+    Route::post('login', [AdminAuthController::class, 'login'])
+        ->middleware('csp');
+    Route::post('logout', [AdminAuthController::class, 'logout'])
+        ->middleware('csp')
+        ->name('logout');
+    
+    // Protected admin routes
+    Route::middleware('admin')->group(function () {
+        Route::get('dashboard', [App\Http\Controllers\AdminController::class, 'dashboard'])->name('dashboard');
+        Route::get('kaart', [App\Http\Controllers\AdminController::class, 'kaart'])->name('kaart');
+        Route::get('api/klachten', [App\Http\Controllers\AdminController::class, 'getKlachtenMarkers'])->name('api.klachten');
+        
+        // Klacht detail routes
+        Route::get('klacht/{id}', [App\Http\Controllers\AdminController::class, 'klachtDetail'])->name('klacht.detail');
+        Route::patch('klacht/{id}/status', [App\Http\Controllers\AdminController::class, 'updateStatus'])->name('klacht.update-status');
+        Route::post('klacht/notitie', [App\Http\Controllers\AdminController::class, 'addNotitie'])->name('klacht.add-notitie');
+        Route::patch('klacht/{id}/archive', [App\Http\Controllers\AdminController::class, 'archiveKlacht'])->name('klacht.archive');
+        Route::delete('klacht/{id}', [App\Http\Controllers\AdminController::class, 'deleteKlacht'])->name('klacht.delete');
+        
+        // Data export routes for GDPR compliance
+        Route::get('export', [App\Http\Controllers\AdminController::class, 'exportData'])->name('export.data');
+        
+        // Data Subject Rights Management (GDPR/AVG)
+        Route::get('personal-data/export', [App\Http\Controllers\DataSubjectController::class, 'exportPersonalData'])->name('personal-data.export');
+        Route::delete('personal-data/delete', [App\Http\Controllers\DataSubjectController::class, 'deletePersonalData'])->name('personal-data.delete');
+    });
+});
