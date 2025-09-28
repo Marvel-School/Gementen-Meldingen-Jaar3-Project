@@ -1,0 +1,108 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "C:\\Users\\Destiny\\Desktop",
+        "C:\\Users\\Destiny\\Downloads"
+      ],
+      "disabled": false,
+      "autoApprove": []
+    },
+    "context7": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp",
+        "--api-key",
+        "ctx7sk-e8f0c4ed-81a8-47d5-bc30-993102b14c5e"
+      ],
+      "disabled": false,
+      "autoApprove": []
+    },
+    "@magicuidesign/mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@magicuidesign/mcp@latest"
+      ],
+      "disabled": false,
+      "autoApprove": []
+    },
+    "sequential-thinking": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking"
+      ],
+      "disabled": false,
+      "autoApprove": []
+    },
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest"
+      ],
+      "disabled": false,
+      "autoApprove": [
+        "browser_navigate",
+        "browser_click"
+      ]
+    },
+    "serena": {
+      "command": "C:\\Users\\Destiny\\AppData\\Local\\Programs\\Python\\Python313\\Scripts\\uv.exe",
+      "args": [
+        "run",
+        "--directory",
+        "C:\\Users\\Destiny\\serena",
+        "serena",
+        "start-mcp-server"
+      ],
+      "disabled": false,
+      "autoApprove": [],
+      "disabledTools": [
+        "read_file",
+        "create_text_file",
+        "list_dir",
+        "find_file",
+        "replace_regex",
+        "search_for_pattern",
+        "get_symbols_overview",
+        "find_symbol",
+        "find_referencing_symbols",
+        "replace_symbol_body",
+        "insert_after_symbol",
+        "insert_before_symbol",
+        "write_memory",
+        "read_memory",
+        "list_memories",
+        "delete_memory",
+        "execute_shell_command",
+        "activate_project",
+        "switch_modes",
+        "check_onboarding_performed",
+        "onboarding",
+        "think_about_collected_information",
+        "think_about_task_adherence",
+        "think_about_whether_you_are_done",
+        "prepare_for_new_conversation"
+      ]
+    },
+    "filesystem-with-morph": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@morph-llm/morph-fast-apply"
+      ],
+      "env": {
+        "MORPH_API_KEY": "sk-lOL6HCUBo6VIpR0jCQgWOkp5zPXEpoLM7VvwXRTSVb0ykS-D",
+        "ALL_TOOLS": "true"
+      },
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}
