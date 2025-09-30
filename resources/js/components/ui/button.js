@@ -324,36 +324,52 @@ export class Button {
  * Automatically enhances existing buttons with data-button attributes
  */
 export function initializeButtons() {
-    const buttons = document.querySelectorAll('[data-button]');
-    
-    buttons.forEach(buttonElement => {
-        const options = {
-            variant: buttonElement.dataset.variant || 'default',
-            size: buttonElement.dataset.size || 'default',
-            loading: buttonElement.dataset.loading === 'true',
-            disabled: buttonElement.disabled
-        };
+    try {
+        const buttons = document.querySelectorAll('[data-button]');
         
-        // Create enhanced button functionality
-        const button = new Button(options);
-        
-        // Replace existing button with enhanced version
-        if (buttonElement.parentNode) {
-            // Copy existing content
-            button.options.children = buttonElement.innerHTML;
-            button.updateContent();
-            
-            // Copy existing attributes
-            Array.from(buttonElement.attributes).forEach(attr => {
-                if (!['data-button', 'data-variant', 'data-size', 'data-loading'].includes(attr.name)) {
-                    button.element.setAttribute(attr.name, attr.value);
+        buttons.forEach(buttonElement => {
+            try {
+                const options = {
+                    variant: buttonElement.dataset.variant || 'default',
+                    size: buttonElement.dataset.size || 'default',
+                    loading: buttonElement.dataset.loading === 'true',
+                    disabled: buttonElement.disabled
+                };
+                
+                // Create enhanced button functionality
+                const button = new Button(options);
+                
+                // Replace existing button with enhanced version
+                if (buttonElement.parentNode) {
+                    // Copy existing content
+                    button.options.children = buttonElement.innerHTML;
+                    button.updateContent();
+                    
+                    // Copy existing attributes
+                    Array.from(buttonElement.attributes).forEach(attr => {
+                        if (!['data-button', 'data-variant', 'data-size', 'data-loading'].includes(attr.name)) {
+                            button.element.setAttribute(attr.name, attr.value);
+                        }
+                    });
+                    
+                    // Replace in DOM
+                    buttonElement.parentNode.replaceChild(button.element, buttonElement);
                 }
-            });
-            
-            // Replace in DOM
-            buttonElement.parentNode.replaceChild(button.element, buttonElement);
-        }
-    });
+            } catch (error) {
+                console.warn('Failed to enhance button:', error);
+                // Continue with other buttons
+            }
+        });
+    } catch (error) {
+        console.error('Error initializing buttons:', error);
+    }
+}
+
+/**
+ * Safe initialization function that can be called without 'new'
+ */
+export default function initButtons() {
+    return initializeButtons();
 }
 
 /**

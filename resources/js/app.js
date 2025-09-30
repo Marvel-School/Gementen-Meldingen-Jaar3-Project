@@ -202,52 +202,44 @@ function optimizeImages() {
 }
 
 /**
- * Initialize shadcn/ui components
+ * Initialize shadcn/ui components with safe loading
  */
-function initShadcnComponents() {
-    // Only load Input component if inputs with data-input exist
-    if (document.querySelector('[data-input]')) {
-        import('./components/ui/input.js').then(module => {
-            if (module.initializeInputs) {
-                module.initializeInputs();
-            }
-        });
-    }
+async function initShadcnComponents() {
+    const { initializeComponents } = await import('./lib/component-loader.js');
     
-    // Only load Button component if buttons with data-button exist
-    if (document.querySelector('[data-button]')) {
-        import('./components/ui/button.js').then(module => {
-            if (module.initializeButtons) {
-                module.initializeButtons();
-            }
-        });
-    }
+    const componentConfigs = [
+        {
+            selector: '[data-input]',
+            modulePath: './components/ui/input.js',
+            options: {}
+        },
+        {
+            selector: '[data-button]',
+            modulePath: './components/ui/button.js',
+            options: {}
+        },
+        {
+            selector: '[data-select]',
+            modulePath: './components/ui/select.js',
+            options: {}
+        },
+        {
+            selector: '[data-popover]',
+            modulePath: './components/ui/popover.js',
+            options: {}
+        },
+        {
+            selector: '[data-sheet]',
+            modulePath: './components/ui/sheet.js',
+            options: {}
+        }
+    ];
     
-    // Only load Select component if selects with data-select exist
-    if (document.querySelector('[data-select]')) {
-        import('./components/ui/select.js').then(module => {
-            if (module.initializeSelects) {
-                module.initializeSelects();
-            }
-        });
-    }
-    
-    // Only load Popover component if popovers with data-popover exist
-    if (document.querySelector('[data-popover]')) {
-        import('./components/ui/popover.js').then(module => {
-            if (module.initializePopovers) {
-                module.initializePopovers();
-            }
-        });
-    }
-    
-    // Only load Sheet component if sheets with data-sheet exist
-    if (document.querySelector('[data-sheet]')) {
-        import('./components/ui/sheet.js').then(module => {
-            if (module.initializeSheets) {
-                module.initializeSheets();
-            }
-        });
+    try {
+        const results = await initializeComponents(componentConfigs);
+        console.log('Initialized components:', results.length);
+    } catch (error) {
+        console.error('Error initializing shadcn/ui components:', error);
     }
 }
 

@@ -8,7 +8,11 @@ import viteCompression from 'vite-plugin-compression';
 export default defineConfig({
     plugins: [
         laravel({
-            input: ['resources/css/app.css', 'resources/js/app.js'],
+            input: [
+                'resources/css/app.css', 
+                'resources/css/admin-high-contrast.css',
+                'resources/js/app.js'
+            ],
             refresh: true,
         }),
         tailwindcss(),

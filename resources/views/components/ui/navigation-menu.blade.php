@@ -11,9 +11,9 @@
     $baseClasses = 'relative z-10 flex max-w-max flex-1 items-center justify-center';
     
     $variantClasses = [
-        'default' => 'bg-white shadow-sm border-b border-gray-200',
-        'admin' => 'bg-gemeente-blauw shadow-lg',
-        'transparent' => 'bg-transparent',
+        'default' => 'bg-white border-b border-gray-300 shadow-sm',
+        'admin' => 'bg-primary text-primary-foreground shadow-lg',
+        'transparent' => 'bg-white/95 backdrop-blur-md border-b border-gray-300',
     ];
     
     $navClasses = collect([
@@ -21,11 +21,11 @@
         $class
     ])->filter()->implode(' ');
     
-    $textColorClass = $variant === 'admin' ? 'text-white' : 'text-gray-700';
-    $hoverColorClass = $variant === 'admin' ? 'hover:text-white' : 'hover:text-gemeente-blauw';
-    $activeColorClass = $variant === 'admin' ? 'text-white border-white' : 'text-gemeente-blauw border-gemeente-blauw';
-    $mobileButtonClass = $variant === 'admin' ? 'text-blue-100 hover:text-white hover:bg-blue-700' : 'text-gray-400 hover:text-gray-500 hover:bg-gray-100';
-    $mobileBgClass = $variant === 'admin' ? 'bg-blue-800 border-blue-700' : 'bg-white border-gray-200';
+    $textColorClass = $variant === 'admin' ? 'text-white' : 'text-gray-900';
+    $hoverColorClass = $variant === 'admin' ? 'hover:text-white hover:bg-primary/80' : 'hover:text-primary hover:bg-gray-100';
+    $activeColorClass = $variant === 'admin' ? 'text-white bg-primary/80' : 'text-primary bg-gray-100';
+    $mobileButtonClass = $variant === 'admin' ? 'text-white hover:text-white hover:bg-primary/80' : 'text-gray-900 hover:text-primary hover:bg-gray-100';
+    $mobileBgClass = $variant === 'admin' ? 'bg-primary border-primary/80' : 'bg-white border-gray-300';
 @endphp
 
 <nav class="{{ $navClasses }}" role="navigation" aria-label="Hoofdnavigatie" data-navigation-menu>
@@ -86,9 +86,9 @@
                             </div>
                         </div>
                     @else
-                        <!-- Regular Menu Item -->
+                        <!-- Enhanced Menu Item -->
                         <a href="{{ $item['href'] ?? '#' }}" 
-                           class="{{ $textColorClass }} {{ $hoverColorClass }} px-3 py-2 text-sm font-medium transition-colors duration-200 {{ isset($item['current']) && $item['current'] ? $activeColorClass . ' border-b-2' : '' }}"
+                           class="px-4 py-2 text-sm font-medium rounded-md transition-colors duration-200 {{ $textColorClass }} {{ $hoverColorClass }} {{ isset($item['current']) && $item['current'] ? $activeColorClass : '' }}"
                            role="menuitem"
                            @if(isset($item['label'])) aria-label="{{ $item['label'] }}" @endif
                            @if(isset($item['current']) && $item['current']) aria-current="page" @endif>

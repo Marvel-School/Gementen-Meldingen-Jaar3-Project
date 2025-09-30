@@ -21,9 +21,12 @@
     <!-- Scripts and Styles -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     
+    <!-- Admin High Contrast CSS -->
+    @vite(['resources/css/admin-high-contrast.css'])
+    
     @stack('styles')
 </head>
-<body class="font-sans antialiased bg-gray-50">
+<body class="font-sans antialiased bg-gray-50 admin-layout">
     <div id="app">
         <!-- Admin Navigation -->
         @php

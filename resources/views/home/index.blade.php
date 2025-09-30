@@ -6,148 +6,147 @@
 
 @section('content')
 <div class="min-h-screen bg-background">
-    <!-- Hero Section -->
-    <div class="bg-primary text-primary-foreground">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <!-- Enhanced Hero Section -->
+    <div class="hero-enhanced">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
             <div class="text-center">
-                <h1 class="text-4xl font-bold sm:text-5xl md:text-6xl">
+                <h1 class="text-4xl font-bold sm:text-5xl md:text-6xl lg:text-7xl tracking-tight">
                     Gemeente Klachtensysteem
                 </h1>
-                <p class="mt-6 text-xl sm:text-2xl max-w-3xl mx-auto text-primary-foreground/90">
+                <p class="mt-8 text-xl sm:text-2xl max-w-4xl mx-auto text-primary-foreground/95 leading-relaxed">
                     Meld eenvoudig problemen in uw omgeving. Wij zorgen ervoor dat uw klacht bij de juiste personen terechtkomt.
                 </p>
-                <div class="mt-10">
-                    <x-ui.button 
-                        href="{{ route('klacht.create') }}"
-                        size="lg"
-                        variant="secondary"
-                        class="text-lg px-8 py-4"
-                    >
-                        <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="mt-12 flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="{{ route('klacht.create') }}" class="btn-enhanced btn-secondary-enhanced text-lg px-10 py-4 shadow-medium">
+                        <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
                         </svg>
                         Meld een probleem
-                    </x-ui.button>
+                    </a>
+                    <a href="#info" class="btn-enhanced btn-ghost-enhanced text-lg px-8 py-4 text-primary-foreground/80 hover:text-primary-foreground">
+                        Meer informatie
+                        <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                        </svg>
+                    </a>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Information Section -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div class="text-center mb-12">
-            <h2 class="text-3xl font-bold text-foreground sm:text-4xl">
+    <!-- Enhanced Information Section -->
+    <div id="info" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold text-foreground sm:text-4xl lg:text-5xl tracking-tight">
                 Hoe werkt het?
             </h2>
-            <p class="mt-4 text-xl text-muted-foreground max-w-3xl mx-auto">
+            <p class="mt-6 text-xl text-muted-foreground max-w-4xl mx-auto leading-relaxed">
                 In drie eenvoudige stappen kunt u een klacht indienen over problemen in uw omgeving.
             </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
             <!-- Step 1 -->
-            <x-ui.card class="text-center p-6">
-                <div class="flex items-center justify-center w-16 h-16 mx-auto bg-primary text-primary-foreground rounded-full text-2xl font-bold mb-6">
+            <div class="card-enhanced card-interactive text-center p-8">
+                <div class="flex items-center justify-center w-20 h-20 mx-auto bg-gradient-to-br from-primary-500 to-primary-600 text-primary-foreground rounded-2xl text-2xl font-bold mb-8 shadow-soft">
                     1
                 </div>
-                <h3 class="text-xl font-semibold text-foreground mb-4">Beschrijf het probleem</h3>
-                <p class="text-muted-foreground">
+                <h3 class="text-xl font-semibold text-foreground mb-6">Beschrijf het probleem</h3>
+                <p class="text-muted-foreground leading-relaxed">
                     Vertel ons wat er aan de hand is. Voeg eventueel foto's toe om het probleem te verduidelijken.
                 </p>
-            </x-ui.card>
+            </div>
 
             <!-- Step 2 -->
-            <x-ui.card class="text-center p-6">
-                <div class="flex items-center justify-center w-16 h-16 mx-auto bg-primary text-primary-foreground rounded-full text-2xl font-bold mb-6">
+            <div class="card-enhanced card-interactive text-center p-8">
+                <div class="flex items-center justify-center w-20 h-20 mx-auto bg-gradient-to-br from-secondary-500 to-secondary-600 text-primary-foreground rounded-2xl text-2xl font-bold mb-8 shadow-soft">
                     2
                 </div>
-                <h3 class="text-xl font-semibold text-foreground mb-4">Geef de locatie aan</h3>
-                <p class="text-muted-foreground">
+                <h3 class="text-xl font-semibold text-foreground mb-6">Geef de locatie aan</h3>
+                <p class="text-muted-foreground leading-relaxed">
                     Deel uw locatie automatisch of voer handmatig het adres in waar het probleem zich bevindt.
                 </p>
-            </x-ui.card>
+            </div>
 
             <!-- Step 3 -->
-            <x-ui.card class="text-center p-6">
-                <div class="flex items-center justify-center w-16 h-16 mx-auto bg-primary text-primary-foreground rounded-full text-2xl font-bold mb-6">
+            <div class="card-enhanced card-interactive text-center p-8">
+                <div class="flex items-center justify-center w-20 h-20 mx-auto bg-gradient-to-br from-success-500 to-success-600 text-primary-foreground rounded-2xl text-2xl font-bold mb-8 shadow-soft">
                     3
                 </div>
-                <h3 class="text-xl font-semibold text-foreground mb-4">Wij nemen actie</h3>
-                <p class="text-muted-foreground">
+                <h3 class="text-xl font-semibold text-foreground mb-6">Wij nemen actie</h3>
+                <p class="text-muted-foreground leading-relaxed">
                     Uw klacht wordt doorgestuurd naar de juiste afdeling en wij zorgen voor een passende oplossing.
                 </p>
-            </x-ui.card>
+            </div>
         </div>
     </div>
 
-    <!-- Categories Section -->
-    <div class="bg-card">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl font-bold text-foreground sm:text-4xl">
+    <!-- Enhanced Categories Section -->
+    <div class="bg-gradient-to-b from-background to-surface-secondary">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-foreground sm:text-4xl lg:text-5xl tracking-tight">
                     Wat kunt u melden?
                 </h2>
-                <p class="mt-4 text-xl text-muted-foreground">
+                <p class="mt-6 text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
                     Wij behandelen verschillende soorten klachten over de openbare ruimte.
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
-                <x-ui.card variant="outlined" class="p-6 text-center hover:bg-accent transition-colors cursor-pointer">
-                    <div class="text-4xl mb-4">💡</div>
-                    <h3 class="font-semibold text-foreground">Straatverlichting</h3>
-                    <p class="text-sm text-muted-foreground mt-2">Kapotte lampen, donkere plekken</p>
-                </x-ui.card>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-8">
+                <div class="card-enhanced card-interactive p-8 text-center group cursor-pointer">
+                    <div class="text-5xl mb-6 group-hover:scale-110 transition-transform duration-300">💡</div>
+                    <h3 class="font-semibold text-foreground text-lg mb-3">Straatverlichting</h3>
+                    <p class="text-sm text-muted-foreground leading-relaxed">Kapotte lampen, donkere plekken</p>
+                </div>
 
-                <x-ui.card variant="outlined" class="p-6 text-center hover:bg-accent transition-colors cursor-pointer">
-                    <div class="text-4xl mb-4">🗑️</div>
-                    <h3 class="font-semibold text-foreground">Zwerfvuil</h3>
-                    <p class="text-sm text-muted-foreground mt-2">Afval op straat, volle prullenbakken</p>
-                </x-ui.card>
+                <div class="card-enhanced card-interactive p-8 text-center group cursor-pointer">
+                    <div class="text-5xl mb-6 group-hover:scale-110 transition-transform duration-300">🗑️</div>
+                    <h3 class="font-semibold text-foreground text-lg mb-3">Zwerfvuil</h3>
+                    <p class="text-sm text-muted-foreground leading-relaxed">Afval op straat, volle prullenbakken</p>
+                </div>
 
-                <x-ui.card variant="outlined" class="p-6 text-center hover:bg-accent transition-colors cursor-pointer">
-                    <div class="text-4xl mb-4">🌳</div>
-                    <h3 class="font-semibold text-foreground">Groenvoorziening</h3>
-                    <p class="text-sm text-muted-foreground mt-2">Kapotte bomen, onkruid</p>
-                </x-ui.card>
+                <div class="card-enhanced card-interactive p-8 text-center group cursor-pointer">
+                    <div class="text-5xl mb-6 group-hover:scale-110 transition-transform duration-300">🌳</div>
+                    <h3 class="font-semibold text-foreground text-lg mb-3">Groenvoorziening</h3>
+                    <p class="text-sm text-muted-foreground leading-relaxed">Kapotte bomen, onkruid</p>
+                </div>
 
-                <x-ui.card variant="outlined" class="p-6 text-center hover:bg-accent transition-colors cursor-pointer">
-                    <div class="text-4xl mb-4">🛣️</div>
-                    <h3 class="font-semibold text-foreground">Wegdek</h3>
-                    <p class="text-sm text-muted-foreground mt-2">Gaten in de weg, kapotte stoepen</p>
-                </x-ui.card>
+                <div class="card-enhanced card-interactive p-8 text-center group cursor-pointer">
+                    <div class="text-5xl mb-6 group-hover:scale-110 transition-transform duration-300">🛣️</div>
+                    <h3 class="font-semibold text-foreground text-lg mb-3">Wegdek</h3>
+                    <p class="text-sm text-muted-foreground leading-relaxed">Gaten in de weg, kapotte stoepen</p>
+                </div>
 
-                <x-ui.card variant="outlined" class="p-6 text-center hover:bg-accent transition-colors cursor-pointer">
-                    <div class="text-4xl mb-4">❓</div>
-                    <h3 class="font-semibold text-foreground">Overig</h3>
-                    <p class="text-sm text-muted-foreground mt-2">Andere problemen in de openbare ruimte</p>
-                </x-ui.card>
+                <div class="card-enhanced card-interactive p-8 text-center group cursor-pointer">
+                    <div class="text-5xl mb-6 group-hover:scale-110 transition-transform duration-300">❓</div>
+                    <h3 class="font-semibold text-foreground text-lg mb-3">Overig</h3>
+                    <p class="text-sm text-muted-foreground leading-relaxed">Andere problemen in de openbare ruimte</p>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- CTA Section -->
-    <div class="bg-primary">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <!-- Enhanced CTA Section -->
+    <div class="hero-enhanced">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
             <div class="text-center">
-                <h2 class="text-3xl font-bold text-primary-foreground sm:text-4xl">
+                <h2 class="text-3xl font-bold text-primary-foreground sm:text-4xl lg:text-5xl tracking-tight">
                     Klaar om een probleem te melden?
                 </h2>
-                <p class="mt-4 text-xl text-primary-foreground/90">
+                <p class="mt-6 text-xl text-primary-foreground/95 max-w-3xl mx-auto leading-relaxed">
                     Het duurt slechts een paar minuten om uw klacht in te dienen.
                 </p>
-                <div class="mt-8">
-                    <x-ui.button 
-                        href="{{ route('klacht.create') }}"
-                        size="lg"
-                        variant="secondary"
-                        class="text-lg px-8 py-4"
-                    >
+                <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="{{ route('klacht.create') }}" class="btn-enhanced btn-secondary-enhanced text-lg px-10 py-4 shadow-medium">
                         Meld een probleem
-                        <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="ml-3 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                         </svg>
-                    </x-ui.button>
+                    </a>
+                    <a href="{{ route('privacy') }}" class="btn-enhanced btn-ghost-enhanced text-lg px-8 py-4 text-primary-foreground/80 hover:text-primary-foreground">
+                        Privacy informatie
+                    </a>
                 </div>
             </div>
         </div>
