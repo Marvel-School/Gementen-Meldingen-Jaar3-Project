@@ -120,23 +120,28 @@
                     
                     <!-- Category -->
                     <div class="mb-6">
-                        @php
-                            $categoryOptions = collect($categories)->map(function($label, $value) {
-                                return ['value' => $value, 'label' => $label];
-                            })->values()->toArray();
-                        @endphp
+                        <label for="categorie" class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 mb-2 block">
+                            Categorie
+                            <span class="text-destructive ml-1">*</span>
+                        </label>
                         
-                        <x-ui.select 
+                        <select 
                             name="categorie"
                             id="categorie"
-                            label="Categorie"
-                            placeholder="Selecteer een categorie"
-                            :options="$categoryOptions"
-                            :value="old('categorie')"
                             required
-                            :error="$errors->first('categorie')"
-                            data-select
-                        />
+                            class="flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 @error('categorie') border-destructive focus:ring-destructive @enderror"
+                        >
+                            <option value="">Selecteer een categorie</option>
+                            @foreach($categories as $value => $label)
+                                <option value="{{ $value }}" {{ old('categorie') == $value ? 'selected' : '' }}>
+                                    {{ $label }}
+                                </option>
+                            @endforeach
+                        </select>
+                        
+                        @if($errors->has('categorie'))
+                            <p class="text-sm text-destructive mt-2" role="alert">{{ $errors->first('categorie') }}</p>
+                        @endif
                     </div>
 
                     <!-- Description -->

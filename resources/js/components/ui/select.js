@@ -511,11 +511,16 @@ export class Select {
         const inputsContainer = this.element;
         this.hiddenInputs = [];
         
+        // Get the name from the trigger or from existing hidden inputs
+        const triggerName = this.trigger ? this.trigger.getAttribute('name') : null;
+        const existingInput = this.element.querySelector('[data-select-input]');
+        const inputName = triggerName || (existingInput ? existingInput.name : null);
+        
         if (this.options.multiple) {
             this.selectedValues.forEach(value => {
                 const input = document.createElement('input');
                 input.type = 'hidden';
-                input.name = this.element.querySelector('[data-select-trigger]').getAttribute('name') || 'select[]';
+                input.name = inputName ? (inputName.endsWith('[]') ? inputName : inputName + '[]') : 'select[]';
                 input.value = value;
                 input.setAttribute('data-select-input', '');
                 inputsContainer.insertBefore(input, this.trigger);
@@ -524,7 +529,7 @@ export class Select {
         } else {
             const input = document.createElement('input');
             input.type = 'hidden';
-            input.name = this.element.querySelector('[data-select-trigger]').getAttribute('name') || 'select';
+            input.name = inputName || 'select';
             input.value = this.selectedValues[0] || '';
             input.setAttribute('data-select-input', '');
             inputsContainer.insertBefore(input, this.trigger);

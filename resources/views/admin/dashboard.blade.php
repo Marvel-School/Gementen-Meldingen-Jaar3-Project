@@ -590,12 +590,4 @@
         }
     });
 </script>
-@endpush  
-                      }, 500);
-                    }
-                }, 300);
-            });
-        }
-    });
-</script>
 @endpush

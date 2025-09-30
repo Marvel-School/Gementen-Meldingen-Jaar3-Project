@@ -70,6 +70,7 @@
         aria-controls="{{ $contentId }}"
         @if($searchable) aria-owns="{{ $searchId }}" @endif
         @if($disabled) disabled @endif
+        @if($name) name="{{ $name }}" @endif
         data-select-trigger
         {{ $attributes->except(['name', 'id', 'placeholder', 'searchPlaceholder', 'options', 'value', 'multiple', 'searchable', 'disabled', 'required', 'error', 'label', 'description', 'class', 'maxHeight', 'emptyMessage']) }}
     >
