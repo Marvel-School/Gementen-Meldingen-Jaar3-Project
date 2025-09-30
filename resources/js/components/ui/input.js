@@ -1,8 +1,15 @@
 import { cn } from '../../lib/cn.js';
+import { 
+    generateId, 
+    announceToScreenReader, 
+    createScreenReaderText,
+    AriaUtils,
+    ReducedMotion
+} from '../../lib/accessibility.js';
 
 /**
  * Input component class for enhanced functionality
- * Provides programmatic input creation and validation handling
+ * Provides programmatic input creation and validation handling with full accessibility support
  */
 export class Input {
     constructor(options = {}) {
@@ -26,6 +33,8 @@ export class Input {
             pattern: null,
             autocomplete: null,
             className: '',
+            ariaLabel: null,
+            ariaDescribedBy: null,
             onChange: null,
             onInput: null,
             onFocus: null,
@@ -34,6 +43,7 @@ export class Input {
             ...options
         };
         
+        this.inputId = this.options.id || generateId('input');
         this.container = null;
         this.element = null;
         this.labelElement = null;
@@ -47,15 +57,13 @@ export class Input {
         
         this.createElement();
         this.bindEvents();
+        this.setupAccessibility();
     }
     
     /**
      * Create the complete input structure with label, input, and error elements
      */
     createElement() {
-        // Generate unique ID if not provided
-        const inputId = this.options.id || 'input-' + Math.random().toString(36).substr(2, 9);
-        
         // Create container
         this.container = document.createElement('div');
         this.container.className = 'space-y-2';
@@ -63,15 +71,28 @@ export class Input {
         // Create label if provided
         if (this.options.label) {
             this.labelElement = document.createElement('label');
-            this.labelElement.setAttribute('for', inputId);
+            this.labelElement.setAttribute('for', this.inputId);
             this.labelElement.className = 'text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70';
-            this.labelElement.innerHTML = this.options.label + (this.options.required ? '<span class="text-destructive ml-1">*</span>' : '');
+            
+            // Create accessible required indicator
+            const labelText = document.createElement('span');
+            labelText.textContent = this.options.label;
+            this.labelElement.appendChild(labelText);
+            
+            if (this.options.required) {
+                const requiredIndicator = document.createElement('span');
+                requiredIndicator.className = 'text-destructive ml-1';
+                requiredIndicator.textContent = '*';
+                requiredIndicator.setAttribute('aria-label', 'required');
+                this.labelElement.appendChild(requiredIndicator);
+            }
+            
             this.container.appendChild(this.labelElement);
         }
         
         // Create input element
         this.element = document.createElement('input');
-        this.element.id = inputId;
+        this.element.id = this.inputId;
         this.element.type = this.options.type;
         this.element.className = this.getInputClasses();
         
@@ -83,19 +104,18 @@ export class Input {
         // Create description if provided
         if (this.options.description) {
             this.descriptionElement = document.createElement('p');
-            this.descriptionElement.id = inputId + '-description';
+            this.descriptionElement.id = this.inputId + '-description';
             this.descriptionElement.className = 'text-sm text-muted-foreground';
             this.descriptionElement.textContent = this.options.description;
             this.container.appendChild(this.descriptionElement);
-            
-            this.element.setAttribute('aria-describedby', inputId + '-description');
         }
         
         // Create error element (initially hidden)
         this.errorElement = document.createElement('p');
-        this.errorElement.id = inputId + '-error';
+        this.errorElement.id = this.inputId + '-error';
         this.errorElement.className = 'text-sm text-destructive';
         this.errorElement.setAttribute('role', 'alert');
+        this.errorElement.setAttribute('aria-live', 'polite');
         this.errorElement.style.display = 'none';
         this.container.appendChild(this.errorElement);
         
@@ -113,8 +133,14 @@ export class Input {
         
         const errorClasses = this.validationState.isValid ? '' : 'border-destructive focus-visible:ring-destructive';
         
+        // Add reduced motion classes if user prefers reduced motion
+        const motionClasses = ReducedMotion.prefersReducedMotion() 
+            ? 'transition-none' 
+            : 'transition-colors duration-200';
+        
         return cn(
             baseClasses,
+            motionClasses,
             errorClasses,
             this.options.className
         );
@@ -158,6 +184,25 @@ export class Input {
         
         // Set ARIA attributes
         this.element.setAttribute('aria-invalid', this.validationState.isValid ? 'false' : 'true');
+        
+        // Set aria-required for required fields
+        if (this.options.required) {
+            this.element.setAttribute('aria-required', 'true');
+        }
+        
+        // Set custom aria-label if provided
+        if (this.options.ariaLabel) {
+            this.element.setAttribute('aria-label', this.options.ariaLabel);
+        }
+        
+        // Set custom aria-describedby if provided
+        if (this.options.ariaDescribedBy) {
+            const existingDescribedBy = this.element.getAttribute('aria-describedby');
+            const newDescribedBy = existingDescribedBy 
+                ? `${existingDescribedBy} ${this.options.ariaDescribedBy}`
+                : this.options.ariaDescribedBy;
+            this.element.setAttribute('aria-describedby', newDescribedBy);
+        }
     }
     
     /**
@@ -190,6 +235,11 @@ export class Input {
         
         // Focus event
         this.element.addEventListener('focus', (event) => {
+            // Announce field information to screen readers on focus
+            if (this.options.description) {
+                announceToScreenReader(this.options.description, 'polite');
+            }
+            
             if (this.options.onFocus) {
                 this.options.onFocus(event);
             }
@@ -213,6 +263,43 @@ export class Input {
                     this.element.blur();
                 }
             });
+        }
+    }
+    
+    /**
+     * Set up accessibility attributes and features
+     */
+    setupAccessibility() {
+        // Ensure proper labeling
+        if (!this.options.ariaLabel && !this.labelElement) {
+            console.warn('Input should have either a label or aria-label for accessibility');
+        }
+        
+        // Set up describedby relationships
+        let describedBy = '';
+        if (this.descriptionElement) {
+            describedBy = this.descriptionElement.id;
+        }
+        if (this.options.ariaDescribedBy) {
+            describedBy = describedBy 
+                ? `${describedBy} ${this.options.ariaDescribedBy}`
+                : this.options.ariaDescribedBy;
+        }
+        
+        if (describedBy) {
+            this.element.setAttribute('aria-describedby', describedBy);
+        }
+        
+        // Ensure minimum touch target size for mobile
+        this.element.style.minHeight = '44px';
+        
+        // Add input mode for better mobile keyboards
+        if (this.options.type === 'email') {
+            this.element.setAttribute('inputmode', 'email');
+        } else if (this.options.type === 'tel') {
+            this.element.setAttribute('inputmode', 'tel');
+        } else if (this.options.type === 'number') {
+            this.element.setAttribute('inputmode', 'numeric');
         }
     }
     
@@ -341,7 +428,20 @@ export class Input {
         
         // Update ARIA attributes
         this.element.setAttribute('aria-invalid', 'true');
-        this.element.setAttribute('aria-describedby', this.errorElement.id);
+        
+        // Update aria-describedby to include error
+        const existingDescribedBy = this.element.getAttribute('aria-describedby') || '';
+        const errorId = this.errorElement.id;
+        
+        if (!existingDescribedBy.includes(errorId)) {
+            const newDescribedBy = existingDescribedBy 
+                ? `${existingDescribedBy} ${errorId}`
+                : errorId;
+            this.element.setAttribute('aria-describedby', newDescribedBy);
+        }
+        
+        // Announce error to screen readers
+        announceToScreenReader(`Error: ${message}`, 'assertive');
     }
     
     /**
@@ -360,7 +460,21 @@ export class Input {
         // Show description if it exists
         if (this.descriptionElement) {
             this.descriptionElement.style.display = 'block';
-            this.element.setAttribute('aria-describedby', this.descriptionElement.id);
+        }
+        
+        // Update aria-describedby to remove error and restore description
+        let describedBy = '';
+        if (this.descriptionElement) {
+            describedBy = this.descriptionElement.id;
+        }
+        if (this.options.ariaDescribedBy) {
+            describedBy = describedBy 
+                ? `${describedBy} ${this.options.ariaDescribedBy}`
+                : this.options.ariaDescribedBy;
+        }
+        
+        if (describedBy) {
+            this.element.setAttribute('aria-describedby', describedBy);
         } else {
             this.element.removeAttribute('aria-describedby');
         }

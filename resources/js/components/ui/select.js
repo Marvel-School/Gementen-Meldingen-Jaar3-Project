@@ -1,8 +1,16 @@
 import { cn } from '../../lib/cn.js';
+import { 
+    generateId, 
+    announceToScreenReader, 
+    createScreenReaderText,
+    AriaUtils,
+    KeyboardNavigation,
+    ReducedMotion
+} from '../../lib/accessibility.js';
 
 /**
  * Select component class for enhanced dropdown functionality
- * Provides single and multi-select capabilities with search and keyboard navigation
+ * Provides single and multi-select capabilities with search and keyboard navigation with full accessibility support
  */
 export class Select {
     constructor(element, options = {}) {
@@ -43,6 +51,66 @@ export class Select {
     }
     
     /**
+     * Set up accessibility attributes and features
+     */
+    setupAccessibility() {
+        if (this.trigger) {
+            // Generate unique IDs if not present
+            if (!this.trigger.id) {
+                this.trigger.id = generateId('select-trigger');
+            }
+            
+            // Set ARIA attributes
+            AriaUtils.setAttributes(this.trigger, {
+                'aria-expanded': 'false',
+                'aria-haspopup': 'listbox',
+                'role': 'combobox',
+                'aria-autocomplete': this.options.searchable ? 'list' : 'none'
+            });
+            
+            // Ensure minimum touch target size
+            this.trigger.style.minHeight = '44px';
+        }
+        
+        if (this.content) {
+            if (!this.content.id) {
+                this.content.id = generateId('select-content');
+            }
+            
+            AriaUtils.setAttributes(this.content, {
+                'role': 'listbox',
+                'aria-multiselectable': this.options.multiple ? 'true' : 'false'
+            });
+        }
+        
+        if (this.trigger && this.content) {
+            this.trigger.setAttribute('aria-controls', this.content.id);
+            this.content.setAttribute('aria-labelledby', this.trigger.id);
+        }
+        
+        // Set up items with proper ARIA attributes
+        if (this.items) {
+            this.items.forEach((item, index) => {
+                AriaUtils.setAttributes(item, {
+                    'role': 'option',
+                    'aria-selected': 'false',
+                    'id': item.id || generateId(`select-option-${index}`)
+                });
+            });
+        }
+        
+        // Set up search input if present
+        if (this.searchInput) {
+            AriaUtils.setAttributes(this.searchInput, {
+                'role': 'searchbox',
+                'aria-label': 'Search options',
+                'aria-autocomplete': 'list',
+                'aria-controls': this.content.id
+            });
+        }
+    }
+    
+    /**
      * Initialize the select component
      */
     init() {
@@ -51,25 +119,7 @@ export class Select {
         this.updateItems();
         
         // Set initial ARIA attributes
-        if (this.trigger) {
-            this.trigger.setAttribute('aria-expanded', 'false');
-            
-            // Generate unique IDs if not present
-            if (!this.trigger.id) {
-                this.trigger.id = 'select-trigger-' + Math.random().toString(36).substr(2, 9);
-            }
-        }
-        
-        if (this.content) {
-            if (!this.content.id) {
-                this.content.id = 'select-content-' + Math.random().toString(36).substr(2, 9);
-            }
-        }
-        
-        if (this.trigger && this.content) {
-            this.trigger.setAttribute('aria-controls', this.content.id);
-            this.content.setAttribute('aria-labelledby', this.trigger.id);
-        }
+        this.setupAccessibility();
     }
     
     /**
@@ -157,32 +207,24 @@ export class Select {
         
         // Global keyboard shortcuts
         if (this.isOpen) {
-            switch (key) {
-                case 'ArrowDown':
-                    event.preventDefault();
-                    this.focusNextItem();
-                    break;
-                case 'ArrowUp':
-                    event.preventDefault();
-                    this.focusPreviousItem();
-                    break;
-                case 'Enter':
-                case ' ':
-                    event.preventDefault();
-                    this.selectFocusedItem();
-                    break;
-                case 'Escape':
-                    event.preventDefault();
-                    this.close();
-                    break;
-                case 'Home':
-                    event.preventDefault();
-                    this.focusFirstItem();
-                    break;
-                case 'End':
-                    event.preventDefault();
-                    this.focusLastItem();
-                    break;
+            const newIndex = KeyboardNavigation.handleArrowNavigation(
+                event,
+                this.filteredItems,
+                this.focusedIndex,
+                {
+                    onFocus: (index, item) => {
+                        this.focusedIndex = index;
+                        this.updateFocus();
+                        this.announceOption(item);
+                    },
+                    onSelect: (index, item) => {
+                        this.selectFocusedItem();
+                    }
+                }
+            );
+            
+            if (newIndex !== this.focusedIndex) {
+                this.focusedIndex = newIndex;
             }
         }
     }
@@ -260,10 +302,18 @@ export class Select {
             this.trigger.setAttribute('aria-expanded', 'true');
         }
         
-        // Rotate chevron icon
+        // Rotate chevron icon with reduced motion support
         if (this.icon) {
-            this.icon.style.transform = 'rotate(180deg)';
+            if (ReducedMotion.prefersReducedMotion()) {
+                this.icon.style.transform = 'rotate(180deg)';
+            } else {
+                this.icon.style.transition = 'transform 0.2s ease';
+                this.icon.style.transform = 'rotate(180deg)';
+            }
         }
+        
+        // Announce state change
+        announceToScreenReader('Options expanded');
         
         // Focus search input if available, otherwise focus first item
         if (this.searchInput) {
@@ -303,6 +353,9 @@ export class Select {
         if (this.icon) {
             this.icon.style.transform = 'rotate(0deg)';
         }
+        
+        // Announce state change
+        announceToScreenReader('Options collapsed');
         
         // Return focus to trigger
         if (this.trigger) {
@@ -541,18 +594,40 @@ export class Select {
      * Announce selection to screen readers
      */
     announceSelection(label) {
-        const announcement = document.createElement('div');
-        announcement.setAttribute('aria-live', 'polite');
-        announcement.setAttribute('aria-atomic', 'true');
-        announcement.className = 'sr-only';
-        announcement.textContent = `Selected ${label}`;
+        const message = this.options.multiple 
+            ? `${label} ${this.selectedValues.includes(this.getItemValue(label)) ? 'selected' : 'deselected'}`
+            : `Selected ${label}`;
+        announceToScreenReader(message);
+    }
+    
+    /**
+     * Announce option focus to screen readers
+     */
+    announceOption(item) {
+        if (!item) return;
         
-        document.body.appendChild(announcement);
+        const label = item.dataset.label || item.textContent.trim();
+        const isSelected = this.selectedValues.includes(item.dataset.value);
+        const position = this.filteredItems.indexOf(item) + 1;
+        const total = this.filteredItems.length;
         
-        // Remove after announcement
-        setTimeout(() => {
-            document.body.removeChild(announcement);
-        }, 1000);
+        let message = `${label}`;
+        if (this.options.multiple) {
+            message += isSelected ? ', selected' : ', not selected';
+        }
+        message += `, ${position} of ${total}`;
+        
+        announceToScreenReader(message, 'polite');
+    }
+    
+    /**
+     * Get item value from label (helper method)
+     */
+    getItemValue(label) {
+        const item = Array.from(this.items).find(item => 
+            (item.dataset.label || item.textContent.trim()) === label
+        );
+        return item ? item.dataset.value : null;
     }
     
     /**

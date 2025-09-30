@@ -6,17 +6,17 @@
 ])
 
 @php
-    $baseClasses = 'rounded-lg border bg-card text-card-foreground shadow-sm';
+    $baseClasses = 'rounded-lg border border-neutral-200 bg-white text-neutral-900 transition-all duration-200';
     
     $variantClasses = [
-        'default' => '',
-        'elevated' => 'shadow-md',
-        'outlined' => 'border-2',
+        'default' => 'shadow-sm hover:shadow-md',
+        'elevated' => 'shadow-md hover:shadow-lg',
+        'outlined' => 'border-2 border-neutral-300 shadow-none hover:border-neutral-400',
     ];
     
     $classes = collect([
         $baseClasses,
-        $variantClasses[$variant] ?? '',
+        $variantClasses[$variant] ?? $variantClasses['default'],
         $class
     ])->filter()->implode(' ');
 @endphp

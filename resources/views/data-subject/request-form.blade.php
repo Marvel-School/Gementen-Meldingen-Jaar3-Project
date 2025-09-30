@@ -5,29 +5,25 @@
 @section('meta-keywords', $metaTags['keywords'])
 
 @section('content')
-<div class="min-h-screen bg-gray-50 py-16">
+<div class="min-h-screen bg-background py-16">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-white rounded-lg shadow-sm p-8">
-            <div class="mb-8">
-                <h1 class="text-3xl font-bold text-gray-900 mb-4">Gegevensverzoek (AVG/GDPR)</h1>
-                <p class="text-gray-600 leading-relaxed">
+        <x-ui.card class="p-8">
+            <x-slot name="cardHeader">
+                <h1 class="text-3xl font-bold text-foreground mb-4">Gegevensverzoek (AVG/GDPR)</h1>
+                <p class="text-muted-foreground leading-relaxed">
                     Op basis van de Algemene Verordening Gegevensbescherming (AVG) heeft u verschillende rechten betreffende uw persoonlijke gegevens. 
                     Gebruik dit formulier om een verzoek in te dienen voor inzage, correctie, verwijdering of andere rechten.
                 </p>
-            </div>
+            </x-slot>
 
             @if(session('success'))
-                <div class="bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-md mb-6" role="alert">
-                    <div class="flex">
-                        <div class="flex-shrink-0">
-                            <svg class="h-5 w-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-                            </svg>
-                        </div>
-                        <div class="ml-3">
-                            <p class="text-sm font-medium">{{ session('success') }}</p>
-                        </div>
-                    </div>
+                <div class="mb-6">
+                    <x-ui.alert variant="success">
+                        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                        </svg>
+                        <p class="text-sm font-medium">{{ session('success') }}</p>
+                    </x-ui.alert>
                 </div>
             @endif
 

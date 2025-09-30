@@ -1,19 +1,34 @@
 /**
- * Service Worker for Gemeente Klachtensysteem
- * Provides offline functionality and caching for better performance
+ * Enhanced Service Worker for Gemeente Klachtensysteem
+ * Provides optimized caching, offline functionality, and performance monitoring
  */
 
-const CACHE_NAME = 'gemeente-klachten-v1';
-const STATIC_CACHE = 'static-v1';
-const DYNAMIC_CACHE = 'dynamic-v1';
+const CACHE_NAME = 'gemeente-klachten-v2';
+const STATIC_CACHE = 'static-v2';
+const DYNAMIC_CACHE = 'dynamic-v2';
+const IMAGE_CACHE = 'images-v2';
+const API_CACHE = 'api-v2';
+
+// Cache versioning for updates
+const CACHE_VERSION = '2.0.0';
 
 // Assets to cache immediately
 const STATIC_ASSETS = [
     '/',
     '/klacht/create',
     '/manifest.json',
-    // Add critical CSS and JS files here when built
+    '/build/assets/app.css',
+    '/build/assets/app.js',
+    '/offline.html'
 ];
+
+// Cache strategies configuration
+const CACHE_STRATEGIES = {
+    static: { maxAge: 7 * 24 * 60 * 60 * 1000 }, // 7 days
+    dynamic: { maxAge: 24 * 60 * 60 * 1000 }, // 1 day
+    images: { maxAge: 30 * 24 * 60 * 60 * 1000 }, // 30 days
+    api: { maxAge: 5 * 60 * 1000 } // 5 minutes
+};
 
 // Install event - cache static assets
 self.addEventListener('install', event => {

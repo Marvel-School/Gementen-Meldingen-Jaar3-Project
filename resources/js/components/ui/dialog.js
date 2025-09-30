@@ -1,8 +1,17 @@
 import { cn } from '../../lib/cn.js';
+import { 
+    generateId, 
+    announceToScreenReader, 
+    createScreenReaderText,
+    AriaUtils,
+    FocusManager,
+    globalFocusManager,
+    ReducedMotion
+} from '../../lib/accessibility.js';
 
 /**
  * Dialog component class for modal dialogs and confirmations
- * Provides focus management, keyboard navigation, and accessibility features
+ * Provides focus management, keyboard navigation, and accessibility features with WCAG 2.1 AA compliance
  */
 export class Dialog {
     constructor(options = {}) {
@@ -33,6 +42,8 @@ export class Dialog {
         this.previousActiveElement = null;
         this.focusableElements = [];
         this.currentFocusIndex = 0;
+        this.focusManager = new FocusManager();
+        this.dialogId = generateId('dialog');
         
         this.element = this.createElement();
         this.overlay = this.element.querySelector('[data-dialog-overlay]');
@@ -47,13 +58,12 @@ export class Dialog {
      * Create the dialog element structure
      */
     createElement() {
-        const dialogId = 'dialog-' + Math.random().toString(36).substr(2, 9);
-        const titleId = this.options.title ? dialogId + '-title' : null;
-        const descriptionId = this.options.description ? dialogId + '-description' : null;
+        const titleId = this.options.title ? this.dialogId + '-title' : null;
+        const descriptionId = this.options.description ? this.dialogId + '-description' : null;
         
         const dialog = document.createElement('div');
         dialog.className = 'dialog-root';
-        dialog.setAttribute('data-dialog', dialogId);
+        dialog.setAttribute('data-dialog', this.dialogId);
         dialog.setAttribute('data-variant', this.options.variant);
         dialog.setAttribute('data-size', this.options.size);
         dialog.setAttribute('data-modal', this.options.modal.toString());
@@ -61,15 +71,27 @@ export class Dialog {
         dialog.setAttribute('data-state', 'closed');
         dialog.style.display = 'none';
         
+        // Add accessibility attributes to root
+        dialog.setAttribute('role', 'presentation');
+        dialog.setAttribute('aria-hidden', 'true');
+        
         // Create overlay
         const overlay = document.createElement('div');
+        const animationClasses = ReducedMotion.prefersReducedMotion() 
+            ? '' 
+            : 'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0';
+            
         overlay.className = cn(
-            'fixed inset-0 z-50 bg-black/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
+            'fixed inset-0 z-50 bg-black/80',
+            animationClasses,
             this.options.overlayClassName
         );
         overlay.setAttribute('data-dialog-overlay', '');
+        overlay.setAttribute('aria-hidden', 'true');
+        
         if (this.options.modal && this.options.closable && this.options.closeOnOverlayClick) {
             overlay.setAttribute('data-close-on-click', '');
+            overlay.setAttribute('aria-label', 'Close dialog');
         }
         
         // Create content container
@@ -79,20 +101,31 @@ export class Dialog {
         content.setAttribute('role', 'dialog');
         content.setAttribute('aria-modal', this.options.modal.toString());
         content.setAttribute('tabindex', '-1');
+        content.id = this.dialogId + '-content';
         
         if (titleId) content.setAttribute('aria-labelledby', titleId);
         if (descriptionId) content.setAttribute('aria-describedby', descriptionId);
         
+        // Add live region for dynamic announcements
+        const liveRegion = document.createElement('div');
+        liveRegion.setAttribute('aria-live', 'polite');
+        liveRegion.setAttribute('aria-atomic', 'true');
+        liveRegion.className = 'sr-only';
+        liveRegion.id = this.dialogId + '-live';
+        content.appendChild(liveRegion);
+        
         // Create close button
         let closeButtonHtml = '';
         if (this.options.closable) {
+            const transitionClass = ReducedMotion.prefersReducedMotion() ? '' : 'transition-opacity';
             closeButtonHtml = `
                 <button
-                    class="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none"
+                    class="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background ${transitionClass} hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none"
                     data-dialog-close
                     aria-label="Close dialog"
+                    type="button"
                 >
-                    <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" role="img" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                     </svg>
                     <span class="sr-only">Close</span>
@@ -136,7 +169,11 @@ export class Dialog {
      * Get computed classes for the content container
      */
     getContentClasses() {
-        const baseClasses = 'fixed left-[50%] top-[50%] z-50 grid w-full translate-x-[-50%] translate-y-[-50%] gap-4 border bg-background p-6 shadow-lg duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] sm:rounded-lg';
+        const animationClasses = ReducedMotion.prefersReducedMotion() 
+            ? '' 
+            : 'duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%]';
+            
+        const baseClasses = `fixed left-[50%] top-[50%] z-50 grid w-full translate-x-[-50%] translate-y-[-50%] gap-4 border bg-background p-6 shadow-lg sm:rounded-lg ${animationClasses}`;
         
         const sizeClasses = {
             sm: 'max-w-sm',
@@ -249,13 +286,19 @@ export class Dialog {
                 
             case 'Tab':
                 event.preventDefault();
-                this.handleTabNavigation(event.shiftKey);
+                this.focusManager.trapFocus(this.content, event);
                 break;
                 
             case 'Enter':
                 if (event.target.tagName === 'BUTTON') {
                     event.target.click();
                 }
+                break;
+                
+            case 'F6':
+                // Allow F6 to cycle through dialog sections
+                event.preventDefault();
+                this.cycleFocusSections(event.shiftKey);
                 break;
         }
     }
@@ -283,20 +326,37 @@ export class Dialog {
      * Update the list of focusable elements
      */
     updateFocusableElements() {
-        const focusableSelectors = [
-            'button:not([disabled])',
-            'input:not([disabled])',
-            'select:not([disabled])',
-            'textarea:not([disabled])',
-            'a[href]',
-            '[tabindex]:not([tabindex="-1"])'
-        ];
+        this.focusableElements = this.focusManager.getFocusableElements(this.content);
+    }
+    
+    /**
+     * Cycle focus through dialog sections (header, body, footer)
+     */
+    cycleFocusSections(reverse = false) {
+        const sections = [
+            this.content.querySelector('.flex.flex-col.space-y-1\\.5'), // header
+            this.content.querySelector('[data-dialog-body]'), // body
+            this.content.querySelector('.flex.flex-col-reverse') // footer
+        ].filter(Boolean);
         
-        this.focusableElements = Array.from(
-            this.content.querySelectorAll(focusableSelectors.join(', '))
-        ).filter(el => {
-            return el.offsetWidth > 0 && el.offsetHeight > 0 && !el.hidden;
-        });
+        if (sections.length === 0) return;
+        
+        const currentSection = sections.find(section => section.contains(document.activeElement));
+        let nextSectionIndex = 0;
+        
+        if (currentSection) {
+            const currentIndex = sections.indexOf(currentSection);
+            nextSectionIndex = reverse 
+                ? (currentIndex - 1 + sections.length) % sections.length
+                : (currentIndex + 1) % sections.length;
+        }
+        
+        const nextSection = sections[nextSectionIndex];
+        const focusableInSection = this.focusManager.getFocusableElements(nextSection);
+        
+        if (focusableInSection.length > 0) {
+            focusableInSection[0].focus();
+        }
     }
     
     /**
@@ -318,8 +378,12 @@ export class Dialog {
         // Show the dialog
         this.element.style.display = 'block';
         this.element.setAttribute('data-state', 'open');
+        this.element.setAttribute('aria-hidden', 'false');
         this.overlay.style.display = 'block';
         this.content.style.display = 'grid';
+        
+        // Set inert attribute on other content
+        this.setInertOnOtherContent(true);
         
         // Update focusable elements
         this.updateFocusableElements();
@@ -361,7 +425,10 @@ export class Dialog {
         }
         
         // Announce to screen readers
-        this.announceToScreenReader('Dialog opened');
+        const announcement = this.options.title 
+            ? `Dialog opened: ${this.options.title}`
+            : 'Dialog opened';
+        this.announceToScreenReader(announcement);
     }
     
     /**
@@ -372,6 +439,10 @@ export class Dialog {
         
         // Hide the dialog
         this.element.setAttribute('data-state', 'closed');
+        this.element.setAttribute('aria-hidden', 'true');
+        
+        // Remove inert attribute from other content
+        this.setInertOnOtherContent(false);
         
         // Remove keyboard event listener
         document.removeEventListener('keydown', this.handleKeydown);
@@ -453,17 +524,37 @@ export class Dialog {
      * Announce message to screen readers
      */
     announceToScreenReader(message) {
-        const announcement = document.createElement('div');
-        announcement.setAttribute('aria-live', 'polite');
-        announcement.setAttribute('aria-atomic', 'true');
-        announcement.className = 'sr-only';
-        announcement.textContent = message;
+        // Use the dialog's live region if available
+        const liveRegion = this.element.querySelector(`#${this.dialogId}-live`);
+        if (liveRegion) {
+            liveRegion.textContent = message;
+            setTimeout(() => {
+                liveRegion.textContent = '';
+            }, 1000);
+        } else {
+            // Fallback to global announcement
+            announceToScreenReader(message);
+        }
+    }
+    
+    /**
+     * Set inert attribute on other page content
+     */
+    setInertOnOtherContent(inert) {
+        if (!this.options.modal) return;
         
-        document.body.appendChild(announcement);
-        
-        setTimeout(() => {
-            document.body.removeChild(announcement);
-        }, 1000);
+        const allElements = document.body.children;
+        Array.from(allElements).forEach(element => {
+            if (element !== this.element && element.tagName !== 'SCRIPT') {
+                if (inert) {
+                    element.setAttribute('inert', '');
+                    element.setAttribute('aria-hidden', 'true');
+                } else {
+                    element.removeAttribute('inert');
+                    element.removeAttribute('aria-hidden');
+                }
+            }
+        });
     }
     
     /**

@@ -34,12 +34,25 @@
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700" rel="stylesheet" />
     
+    <!-- Theme initialization script (prevent FOUC) -->
+    <script>
+        (function() {
+            const theme = localStorage.getItem('gemeente-theme') || 'system';
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            const effectiveTheme = theme === 'system' ? systemTheme : theme;
+            
+            if (effectiveTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    
     <!-- Scripts and Styles -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     
     @stack('styles')
 </head>
-<body class="font-sans antialiased">
+<body class="font-sans antialiased bg-background text-foreground transition-colors duration-200">
     <div id="app">
         <!-- Navigation -->
         @php
@@ -70,7 +83,10 @@
             brand="Gemeente Klachtensysteem"
             :brand-href="route('home')"
             variant="default"
-        />
+        >
+            <!-- Theme toggle button in desktop navigation -->
+            <x-ui.theme-toggle size="default" variant="ghost" class="ml-4" />
+        </x-ui.navigation-menu>
         
         <!-- Main Content -->
         <main role="main" id="main-content">
@@ -86,38 +102,38 @@
         </main>
         
         <!-- Footer -->
-        <footer class="bg-gray-800 text-white" role="contentinfo">
+        <footer class="bg-card text-card-foreground border-t border-border" role="contentinfo">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                     <div>
-                        <h3 class="text-lg font-semibold mb-4">Gemeente Klachtensysteem</h3>
-                        <p class="text-gray-300">
+                        <h3 class="text-lg font-semibold mb-4 text-foreground">Gemeente Klachtensysteem</h3>
+                        <p class="text-muted-foreground leading-relaxed">
                             Meld eenvoudig problemen in uw omgeving. 
                             Wij zorgen ervoor dat uw klacht bij de juiste personen terechtkomt.
                         </p>
                     </div>
                     
                     <div>
-                        <h3 class="text-lg font-semibold mb-4">Snelle links</h3>
+                        <h3 class="text-lg font-semibold mb-4 text-foreground">Snelle links</h3>
                         <nav aria-label="Footer navigatie">
-                            <ul class="space-y-2">
+                            <ul class="space-y-3">
                                 <li>
-                                    <a href="{{ route('home') }}" class="text-gray-300 hover:text-white transition-colors duration-200" aria-label="Ga naar homepage">
+                                    <a href="{{ route('home') }}" class="text-muted-foreground hover:text-foreground transition-colors duration-200 focus-ring" aria-label="Ga naar homepage">
                                         Home
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="{{ route('klacht.create') }}" class="text-gray-300 hover:text-white transition-colors duration-200" aria-label="Meld een probleem bij de gemeente">
+                                    <a href="{{ route('klacht.create') }}" class="text-muted-foreground hover:text-foreground transition-colors duration-200 focus-ring" aria-label="Meld een probleem bij de gemeente">
                                         Meld een probleem
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="{{ route('privacy') }}" class="text-gray-300 hover:text-white transition-colors duration-200" aria-label="Lees onze privacyverklaring">
+                                    <a href="{{ route('privacy') }}" class="text-muted-foreground hover:text-foreground transition-colors duration-200 focus-ring" aria-label="Lees onze privacyverklaring">
                                         Privacyverklaring
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="{{ route('data-subject.request-form') }}" class="text-gray-300 hover:text-white transition-colors duration-200" aria-label="Dien een gegevensverzoek in">
+                                    <a href="{{ route('data-subject.request-form') }}" class="text-muted-foreground hover:text-foreground transition-colors duration-200 focus-ring" aria-label="Dien een gegevensverzoek in">
                                         Gegevensverzoek (AVG)
                                     </a>
                                 </li>
@@ -126,8 +142,8 @@
                     </div>
                     
                     <div>
-                        <h3 class="text-lg font-semibold mb-4">Contact</h3>
-                        <div class="text-gray-300 space-y-2">
+                        <h3 class="text-lg font-semibold mb-4 text-foreground">Contact</h3>
+                        <div class="text-muted-foreground space-y-2">
                             <p>Telefoon: 14 [gemeente-nummer]</p>
                             <p>E-mail: info@gemeente.nl</p>
                             <p>Website: www.gemeente.nl</p>
@@ -135,7 +151,7 @@
                     </div>
                 </div>
                 
-                <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-300">
+                <div class="border-t border-border mt-8 pt-8 text-center text-muted-foreground">
                     <p>&copy; {{ date('Y') }} Gemeente. Alle rechten voorbehouden.</p>
                 </div>
             </div>

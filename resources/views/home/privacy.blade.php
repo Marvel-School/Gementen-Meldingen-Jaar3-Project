@@ -5,10 +5,12 @@
 @section('meta-keywords', $metaTags['keywords'])
 
 @section('content')
-<div class="min-h-screen bg-gray-50">
+<div class="min-h-screen bg-background">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div class="bg-white rounded-lg shadow-sm p-8">
-            <h1 class="text-3xl font-bold text-gray-900 mb-8">Privacyverklaring</h1>
+        <x-ui.card class="p-8">
+            <x-slot name="cardHeader">
+                <h1 class="text-3xl font-bold text-foreground">Privacyverklaring</h1>
+            </x-slot>
             
             <div class="prose prose-lg max-w-none">
                 <h2>Inleiding</h2>
@@ -90,31 +92,29 @@
                 <p>
                     Wilt u gebruik maken van uw rechten? U kunt eenvoudig een verzoek indienen via ons online formulier:
                 </p>
-                <div class="bg-gemeente-blauw/5 border border-gemeente-blauw/20 p-4 rounded-lg mt-4 mb-6">
-                    <div class="flex items-center">
-                        <svg class="w-5 h-5 text-gemeente-blauw mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                        <div>
-                            <p class="font-medium text-gemeente-blauw mb-1">Online gegevensverzoek indienen</p>
-                            <a href="{{ route('data-subject.request-form') }}" 
-                               class="text-gemeente-blauw hover:underline text-sm">
-                                Ga naar het gegevensverzoek formulier →
-                            </a>
-                        </div>
+                <x-ui.alert variant="default" class="mt-4 mb-6 border-primary/20 bg-primary/5">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <div>
+                        <p class="font-medium text-primary mb-1">Online gegevensverzoek indienen</p>
+                        <a href="{{ route('data-subject.request-form') }}" 
+                           class="text-primary hover:underline text-sm">
+                            Ga naar het gegevensverzoek formulier →
+                        </a>
                     </div>
-                </div>
+                </x-ui.alert>
 
                 <h2>Contact</h2>
                 <p>
                     Heeft u vragen over deze privacyverklaring of wilt u telefonisch contact opnemen? 
                     Neem dan contact op met onze functionaris gegevensbescherming:
                 </p>
-                <div class="bg-gray-50 p-4 rounded-lg mt-4">
+                <x-ui.card variant="outlined" class="p-4 mt-4 bg-muted">
                     <p class="mb-2"><strong>E-mail:</strong> privacy@gemeente.nl</p>
                     <p class="mb-2"><strong>Telefoon:</strong> 14 [gemeente-nummer]</p>
                     <p><strong>Post:</strong> Gemeente [Naam], t.a.v. Functionaris Gegevensbescherming, [Adres], [Postcode] [Plaats]</p>
-                </div>
+                </x-ui.card>
 
                 <h2>Klachten</h2>
                 <p>
@@ -131,21 +131,23 @@
                     De meest actuele versie vindt u altijd op deze pagina.
                 </p>
 
-                <p class="text-sm text-gray-600 mt-8">
+                <p class="text-sm text-muted-foreground mt-8">
                     <strong>Laatst bijgewerkt:</strong> {{ date('d-m-Y') }}
                 </p>
             </div>
 
-            <div class="mt-8 pt-8 border-t border-gray-200">
-                <a href="{{ route('home') }}" 
-                   class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-gemeente-blauw bg-blue-50 hover:bg-blue-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gemeente-blauw transition-colors duration-200">
+            <div class="mt-8 pt-8 border-t border-border">
+                <x-ui.button 
+                    href="{{ route('home') }}"
+                    variant="outline"
+                >
                     <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
                     </svg>
                     Terug naar homepage
-                </a>
+                </x-ui.button>
             </div>
-        </div>
+        </x-ui.card>
     </div>
 </div>
 @endsection

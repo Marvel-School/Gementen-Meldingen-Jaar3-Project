@@ -1,5 +1,9 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { Button, initializeButtons, buttonVariants, buttonSizes } from '../../../../resources/js/components/ui/button.js';
+/**
+ * Unit tests for Button component
+ */
+
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { Button } from '@/components/ui/button.js';
 
 describe('Button Component', () => {
   let container;
@@ -9,326 +13,279 @@ describe('Button Component', () => {
     document.body.appendChild(container);
   });
 
-  describe('Button Class', () => {
-    it('creates a button element with default properties', () => {
-      const button = new Button();
-      
+  describe('Initialization', () => {
+    it('should create button with default variant', () => {
+      const button = new Button(container, {
+        children: 'Test Button'
+      });
+
       expect(button.element.tagName).toBe('BUTTON');
-      expect(button.element.type).toBe('button');
-      expect(button.element.disabled).toBe(false);
-      expect(button.options.variant).toBe('default');
-      expect(button.options.size).toBe('default');
+      expect(button.element.textContent).toBe('Test Button');
+      expect(button.element.classList.contains('btn')).toBe(true);
+      expect(button.element.classList.contains('btn-default')).toBe(true);
     });
 
-    it('applies correct variant classes', () => {
-      const button = new Button({ variant: 'destructive' });
-      
-      expect(button.element.className).toContain('bg-destructive');
-      expect(button.element.className).toContain('text-destructive-foreground');
-      expect(button.element.className).toContain('hover:bg-destructive/90');
+    it('should create button with specified variant', () => {
+      const button = new Button(container, {
+        variant: 'destructive',
+        children: 'Delete'
+      });
+
+      expect(button.element.classList.contains('btn-destructive')).toBe(true);
     });
 
-    it('applies correct size classes', () => {
-      const button = new Button({ size: 'lg' });
-      
-      expect(button.element.className).toContain('h-11');
-      expect(button.element.className).toContain('px-8');
+    it('should create button with specified size', () => {
+      const button = new Button(container, {
+        size: 'lg',
+        children: 'Large Button'
+      });
+
+      expect(button.element.classList.contains('btn-lg')).toBe(true);
     });
 
-    it('handles disabled state correctly', () => {
-      const button = new Button({ disabled: true });
-      
+    it('should handle disabled state', () => {
+      const button = new Button(container, {
+        disabled: true,
+        children: 'Disabled Button'
+      });
+
       expect(button.element.disabled).toBe(true);
-      expect(button.element.className).toContain('disabled:pointer-events-none');
-      expect(button.element.className).toContain('disabled:opacity-50');
-    });
-
-    it('handles loading state correctly', () => {
-      const button = new Button({ loading: true });
-      
-      expect(button.element.disabled).toBe(true);
-      expect(button.element.innerHTML).toContain('animate-spin');
-    });
-
-    it('sets button text content', () => {
-      const button = new Button({ children: 'Click me' });
-      
-      expect(button.element.textContent.trim()).toBe('Click me');
-    });
-
-    it('handles click events', () => {
-      const mockClick = vi.fn();
-      const button = new Button({ onClick: mockClick });
-      
-      button.element.click();
-      
-      expect(mockClick).toHaveBeenCalledOnce();
-    });
-
-    it('prevents click when disabled', () => {
-      const mockClick = vi.fn();
-      const button = new Button({ disabled: true, onClick: mockClick });
-      
-      button.element.click();
-      
-      expect(mockClick).not.toHaveBeenCalled();
-    });
-
-    it('prevents click when loading', () => {
-      const mockClick = vi.fn();
-      const button = new Button({ loading: true, onClick: mockClick });
-      
-      button.element.click();
-      
-      expect(mockClick).not.toHaveBeenCalled();
-    });
-
-    it('updates state correctly', () => {
-      const button = new Button();
-      
-      button.updateState({ variant: 'destructive', loading: true });
-      
-      expect(button.options.variant).toBe('destructive');
-      expect(button.options.loading).toBe(true);
-      expect(button.element.disabled).toBe(true);
-      expect(button.element.className).toContain('bg-destructive');
-    });
-
-    it('sets loading state', () => {
-      const button = new Button();
-      
-      button.setLoading(true);
-      
-      expect(button.options.loading).toBe(true);
-      expect(button.element.disabled).toBe(true);
-      expect(button.element.innerHTML).toContain('animate-spin');
-    });
-
-    it('sets disabled state', () => {
-      const button = new Button();
-      
-      button.setDisabled(true);
-      
-      expect(button.options.disabled).toBe(true);
-      expect(button.element.disabled).toBe(true);
-    });
-
-    it('sets button text', () => {
-      const button = new Button();
-      
-      button.setText('New text');
-      
-      expect(button.options.children).toBe('New text');
-      expect(button.element.textContent.trim()).toBe('New text');
-    });
-
-    it('focuses the button', () => {
-      const button = new Button();
-      container.appendChild(button.element);
-      
-      button.focus();
-      
-      expect(document.activeElement).toBe(button.element);
-    });
-
-    it('programmatically clicks when enabled', () => {
-      const mockClick = vi.fn();
-      const button = new Button({ onClick: mockClick });
-      
-      button.click();
-      
-      expect(mockClick).toHaveBeenCalledOnce();
-    });
-
-    it('does not programmatically click when disabled', () => {
-      const mockClick = vi.fn();
-      const button = new Button({ disabled: true, onClick: mockClick });
-      
-      button.click();
-      
-      expect(mockClick).not.toHaveBeenCalled();
-    });
-
-    it('destroys the button correctly', () => {
-      const button = new Button();
-      container.appendChild(button.element);
-      
-      expect(container.contains(button.element)).toBe(true);
-      
-      button.destroy();
-      
-      expect(container.contains(button.element)).toBe(false);
+      expect(button.element.classList.contains('btn-disabled')).toBe(true);
     });
   });
 
-  describe('Button Variants', () => {
-    it('has all required variants', () => {
-      const expectedVariants = ['default', 'destructive', 'outline', 'secondary', 'ghost', 'link'];
-      
-      expectedVariants.forEach(variant => {
-        expect(buttonVariants).toHaveProperty(variant);
-        expect(typeof buttonVariants[variant]).toBe('string');
-      });
-    });
+  describe('Variants', () => {
+    const variants = ['default', 'destructive', 'outline', 'secondary', 'ghost', 'link'];
 
-    it('applies variant classes correctly', () => {
-      Object.keys(buttonVariants).forEach(variant => {
-        const button = new Button({ variant });
-        const variantClass = buttonVariants[variant];
-        
-        // Check if at least part of the variant class is applied
-        const hasVariantClass = variantClass.split(' ').some(cls => 
-          button.element.className.includes(cls)
-        );
-        
-        expect(hasVariantClass).toBe(true);
+    variants.forEach(variant => {
+      it(`should apply ${variant} variant classes correctly`, () => {
+        const button = new Button(container, {
+          variant,
+          children: `${variant} button`
+        });
+
+        expect(button.element.classList.contains(`btn-${variant}`)).toBe(true);
       });
     });
   });
 
-  describe('Button Sizes', () => {
-    it('has all required sizes', () => {
-      const expectedSizes = ['default', 'sm', 'lg', 'icon'];
-      
-      expectedSizes.forEach(size => {
-        expect(buttonSizes).toHaveProperty(size);
-        expect(typeof buttonSizes[size]).toBe('string');
+  describe('Sizes', () => {
+    const sizes = ['default', 'sm', 'lg', 'icon'];
+
+    sizes.forEach(size => {
+      it(`should apply ${size} size classes correctly`, () => {
+        const button = new Button(container, {
+          size: size === 'default' ? undefined : size,
+          children: size === 'icon' ? '' : `${size} button`
+        });
+
+        if (size !== 'default') {
+          expect(button.element.classList.contains(`btn-${size}`)).toBe(true);
+        }
       });
-    });
-
-    it('applies size classes correctly', () => {
-      Object.keys(buttonSizes).forEach(size => {
-        const button = new Button({ size });
-        const sizeClass = buttonSizes[size];
-        
-        // Check if at least part of the size class is applied
-        const hasSizeClass = sizeClass.split(' ').some(cls => 
-          button.element.className.includes(cls)
-        );
-        
-        expect(hasSizeClass).toBe(true);
-      });
-    });
-  });
-
-  describe('initializeButtons', () => {
-    it('initializes buttons with data-button attribute', () => {
-      container.innerHTML = `
-        <button data-button data-variant="destructive" data-size="lg">Test Button</button>
-      `;
-      
-      initializeButtons();
-      
-      const button = container.querySelector('button');
-      expect(button.className).toContain('bg-destructive');
-      expect(button.className).toContain('h-11');
-    });
-
-    it('preserves existing attributes', () => {
-      container.innerHTML = `
-        <button data-button id="test-btn" class="custom-class" data-custom="value">Test</button>
-      `;
-      
-      initializeButtons();
-      
-      const button = container.querySelector('button');
-      expect(button.id).toBe('test-btn');
-      expect(button.dataset.custom).toBe('value');
-    });
-
-    it('handles loading state from data attribute', () => {
-      container.innerHTML = `
-        <button data-button data-loading="true">Loading Button</button>
-      `;
-      
-      initializeButtons();
-      
-      const button = container.querySelector('button');
-      expect(button.disabled).toBe(true);
-      expect(button.innerHTML).toContain('animate-spin');
-    });
-  });
-
-  describe('Accessibility', () => {
-    it('has proper focus styles', () => {
-      const button = new Button();
-      
-      expect(button.element.className).toContain('focus-visible:outline-none');
-      expect(button.element.className).toContain('focus-visible:ring-2');
-      expect(button.element.className).toContain('focus-visible:ring-ring');
-    });
-
-    it('has proper disabled styles', () => {
-      const button = new Button({ disabled: true });
-      
-      expect(button.element.className).toContain('disabled:pointer-events-none');
-      expect(button.element.className).toContain('disabled:opacity-50');
-    });
-
-    it('maintains semantic button element', () => {
-      const button = new Button();
-      
-      expect(button.element.tagName).toBe('BUTTON');
-      expect(button.element.type).toBe('button');
-    });
-
-    it('supports different button types', () => {
-      const submitButton = new Button({ type: 'submit' });
-      const resetButton = new Button({ type: 'reset' });
-      
-      expect(submitButton.element.type).toBe('submit');
-      expect(resetButton.element.type).toBe('reset');
     });
   });
 
   describe('Loading State', () => {
-    it('shows loading spinner when loading', () => {
-      const button = new Button({ loading: true, children: 'Submit' });
-      
-      expect(button.element.innerHTML).toContain('animate-spin');
-      expect(button.element.innerHTML).toContain('Submit');
+    it('should show loading spinner when loading is true', () => {
+      const button = new Button(container, {
+        loading: true,
+        children: 'Loading Button'
+      });
+
+      expect(button.element.disabled).toBe(true);
+      expect(button.element.querySelector('.animate-spin')).toBeTruthy();
     });
 
-    it('disables button when loading', () => {
-      const button = new Button({ loading: true });
-      
-      expect(button.element.disabled).toBe(true);
+    it('should hide original content when loading', () => {
+      const button = new Button(container, {
+        loading: true,
+        children: 'Submit'
+      });
+
+      const textSpan = button.element.querySelector('.btn-text');
+      expect(textSpan.style.opacity).toBe('0');
     });
 
-    it('can toggle loading state', () => {
-      const button = new Button();
-      
-      expect(button.element.disabled).toBe(false);
-      expect(button.element.innerHTML).not.toContain('animate-spin');
-      
-      button.setLoading(true);
-      
-      expect(button.element.disabled).toBe(true);
-      expect(button.element.innerHTML).toContain('animate-spin');
-      
+    it('should restore content when loading is disabled', () => {
+      const button = new Button(container, {
+        loading: true,
+        children: 'Submit'
+      });
+
       button.setLoading(false);
-      
+
       expect(button.element.disabled).toBe(false);
-      expect(button.element.innerHTML).not.toContain('animate-spin');
+      expect(button.element.querySelector('.animate-spin')).toBeFalsy();
+      
+      const textSpan = button.element.querySelector('.btn-text');
+      expect(textSpan.style.opacity).toBe('1');
     });
   });
 
-  describe('Custom Classes', () => {
-    it('applies custom classes', () => {
-      const button = new Button({ className: 'custom-class another-class' });
-      
-      expect(button.element.className).toContain('custom-class');
-      expect(button.element.className).toContain('another-class');
+  describe('Event Handling', () => {
+    it('should call onClick handler when clicked', () => {
+      const mockClick = vi.fn();
+      const button = new Button(container, {
+        onClick: mockClick,
+        children: 'Click Me'
+      });
+
+      button.element.click();
+
+      expect(mockClick).toHaveBeenCalledTimes(1);
     });
 
-    it('merges classes properly with cn utility', () => {
-      const button = new Button({ 
-        variant: 'destructive', 
-        className: 'bg-blue-500' // This should be overridden by variant
+    it('should not call onClick when disabled', () => {
+      const mockClick = vi.fn();
+      const button = new Button(container, {
+        onClick: mockClick,
+        disabled: true,
+        children: 'Disabled'
       });
-      
-      // The cn utility should properly merge and resolve conflicts
-      expect(button.element.className).toContain('bg-destructive');
+
+      button.element.click();
+
+      expect(mockClick).not.toHaveBeenCalled();
+    });
+
+    it('should not call onClick when loading', () => {
+      const mockClick = vi.fn();
+      const button = new Button(container, {
+        onClick: mockClick,
+        loading: true,
+        children: 'Loading'
+      });
+
+      button.element.click();
+
+      expect(mockClick).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('Accessibility', () => {
+    it('should have proper button role', () => {
+      const button = new Button(container, {
+        children: 'Accessible Button'
+      });
+
+      expect(button.element.getAttribute('role')).toBe('button');
+      expect(button.element.tagName).toBe('BUTTON');
+    });
+
+    it('should be keyboard accessible', () => {
+      const mockClick = vi.fn();
+      const button = new Button(container, {
+        onClick: mockClick,
+        children: 'Keyboard Button'
+      });
+
+      // Simulate Enter key press
+      const enterEvent = new KeyboardEvent('keydown', { key: 'Enter' });
+      button.element.dispatchEvent(enterEvent);
+
+      expect(mockClick).toHaveBeenCalledTimes(1);
+
+      // Simulate Space key press
+      const spaceEvent = new KeyboardEvent('keydown', { key: ' ' });
+      button.element.dispatchEvent(spaceEvent);
+
+      expect(mockClick).toHaveBeenCalledTimes(2);
+    });
+
+    it('should have proper ARIA attributes when loading', () => {
+      const button = new Button(container, {
+        loading: true,
+        children: 'Loading Button'
+      });
+
+      expect(button.element.getAttribute('aria-disabled')).toBe('true');
+      expect(button.element.getAttribute('aria-busy')).toBe('true');
+    });
+
+    it('should be focusable when not disabled', () => {
+      const button = new Button(container, {
+        children: 'Focusable Button'
+      });
+
+      expect(button.element.tabIndex).toBe(0);
+    });
+
+    it('should not be focusable when disabled', () => {
+      const button = new Button(container, {
+        disabled: true,
+        children: 'Disabled Button'
+      });
+
+      expect(button.element.tabIndex).toBe(-1);
+    });
+  });
+
+  describe('Dynamic Updates', () => {
+    it('should update variant dynamically', () => {
+      const button = new Button(container, {
+        variant: 'default',
+        children: 'Dynamic Button'
+      });
+
+      button.setVariant('destructive');
+
+      expect(button.element.classList.contains('btn-default')).toBe(false);
+      expect(button.element.classList.contains('btn-destructive')).toBe(true);
+    });
+
+    it('should update disabled state dynamically', () => {
+      const button = new Button(container, {
+        children: 'Dynamic Button'
+      });
+
+      button.setDisabled(true);
+
+      expect(button.element.disabled).toBe(true);
+      expect(button.element.classList.contains('btn-disabled')).toBe(true);
+
+      button.setDisabled(false);
+
+      expect(button.element.disabled).toBe(false);
+      expect(button.element.classList.contains('btn-disabled')).toBe(false);
+    });
+
+    it('should update text content dynamically', () => {
+      const button = new Button(container, {
+        children: 'Original Text'
+      });
+
+      button.setText('Updated Text');
+
+      expect(button.element.textContent).toBe('Updated Text');
+    });
+  });
+
+  describe('Cleanup', () => {
+    it('should remove event listeners on destroy', () => {
+      const mockClick = vi.fn();
+      const button = new Button(container, {
+        onClick: mockClick,
+        children: 'Test Button'
+      });
+
+      button.destroy();
+      button.element.click();
+
+      expect(mockClick).not.toHaveBeenCalled();
+    });
+
+    it('should remove element from DOM on destroy', () => {
+      const button = new Button(container, {
+        children: 'Test Button'
+      });
+
+      const element = button.element;
+      expect(container.contains(element)).toBe(true);
+
+      button.destroy();
+
+      expect(container.contains(element)).toBe(false);
     });
   });
 });

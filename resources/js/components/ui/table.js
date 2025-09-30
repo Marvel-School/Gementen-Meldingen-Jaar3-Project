@@ -1,8 +1,15 @@
 import { cn } from '../../lib/cn.js';
+import { 
+    generateId, 
+    announceToScreenReader, 
+    createScreenReaderText,
+    AriaUtils,
+    KeyboardNavigation
+} from '../../lib/accessibility.js';
 
 /**
  * Table component class for enhanced functionality
- * Provides sorting, filtering, searching, and row selection capabilities
+ * Provides sorting, filtering, searching, and row selection capabilities with full accessibility support
  */
 export class Table {
     constructor(element, options = {}) {
@@ -32,6 +39,7 @@ export class Table {
 
         // Initialize component
         this.init();
+        this.setupAccessibility();
     }
 
     /**
@@ -56,12 +64,21 @@ export class Table {
             'w-full caption-bottom text-sm',
             this.element.className
         );
+        
+        // Set table role and accessibility attributes
+        this.element.setAttribute('role', 'table');
+        if (!this.element.id) {
+            this.element.id = generateId('table');
+        }
 
         // Wrap table in responsive container if needed
         if (this.options.responsive && !this.element.parentElement.classList.contains('table-container')) {
             const container = document.createElement('div');
             container.className = 'relative w-full overflow-auto';
             container.classList.add('table-container');
+            container.setAttribute('role', 'region');
+            container.setAttribute('aria-label', 'Data table');
+            container.setAttribute('tabindex', '0');
             this.element.parentElement.insertBefore(container, this.element);
             container.appendChild(this.element);
         }
@@ -103,23 +120,37 @@ export class Table {
             'h-12 px-4 text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0',
             cell.className
         );
+        
+        // Set column header role
+        cell.setAttribute('role', 'columnheader');
+        cell.setAttribute('scope', 'col');
 
         const sortable = this.options.sortable && !cell.hasAttribute('data-no-sort');
         
         if (sortable) {
             cell.style.cursor = 'pointer';
-            cell.setAttribute('role', 'button');
             cell.setAttribute('tabindex', '0');
+            cell.setAttribute('aria-sort', 'none');
             
-            // Add sort indicator
-            const sortIndicator = document.createElement('span');
-            sortIndicator.className = 'ml-2 inline-block w-4 h-4 opacity-50';
-            sortIndicator.innerHTML = '↕️';
-            cell.appendChild(sortIndicator);
+            // Add accessible sort button
+            const sortButton = document.createElement('button');
+            sortButton.className = 'flex items-center gap-2 w-full text-left';
+            sortButton.setAttribute('type', 'button');
+            
+            const cellText = cell.textContent.trim();
+            sortButton.innerHTML = `
+                <span>${cellText}</span>
+                <span class="ml-2 inline-block w-4 h-4 opacity-50" aria-hidden="true">↕️</span>
+            `;
             
             // Store column key
-            const columnKey = cell.getAttribute('data-column') || cell.textContent.toLowerCase().replace(/\s+/g, '_');
+            const columnKey = cell.getAttribute('data-column') || cellText.toLowerCase().replace(/\s+/g, '_');
             cell.setAttribute('data-column', columnKey);
+            sortButton.setAttribute('aria-label', `Sort by ${cellText}`);
+            
+            // Replace cell content with button
+            cell.innerHTML = '';
+            cell.appendChild(sortButton);
         }
 
         // Add selection checkbox for first column if selectable
@@ -154,6 +185,12 @@ export class Table {
         checkbox.type = 'checkbox';
         checkbox.className = 'h-4 w-4 rounded border border-primary text-primary focus:ring-2 focus:ring-primary focus:ring-offset-2';
         checkbox.setAttribute('aria-label', 'Select all rows');
+        checkbox.id = generateId('select-all');
+        
+        // Add screen reader description
+        const description = createScreenReaderText('Select or deselect all rows in the table');
+        container.appendChild(description);
+        checkbox.setAttribute('aria-describedby', description.id || generateId('select-all-desc'));
         
         container.appendChild(checkbox);
         
@@ -171,18 +208,21 @@ export class Table {
         // Header click events for sorting
         const headerCells = this.element.querySelectorAll('thead th[data-column]');
         headerCells.forEach(cell => {
-            cell.addEventListener('click', (e) => {
-                const column = e.currentTarget.getAttribute('data-column');
-                this.sort(column);
-            });
-            
-            cell.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    const column = e.currentTarget.getAttribute('data-column');
+            const sortButton = cell.querySelector('button');
+            if (sortButton) {
+                sortButton.addEventListener('click', (e) => {
+                    const column = cell.getAttribute('data-column');
                     this.sort(column);
-                }
-            });
+                });
+                
+                sortButton.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        const column = cell.getAttribute('data-column');
+                        this.sort(column);
+                    }
+                });
+            }
         });
 
         // Row selection events
@@ -250,6 +290,10 @@ export class Table {
         this.updateSortIndicators();
         this.render();
         
+        // Announce sort change to screen readers
+        const direction = this.currentSort.direction === 'asc' ? 'ascending' : 'descending';
+        announceToScreenReader(`Table sorted by ${column} in ${direction} order`);
+        
         // Emit sort event
         this.emit('sort', { column, direction: this.currentSort.direction });
     }
@@ -260,16 +304,26 @@ export class Table {
     updateSortIndicators() {
         const headerCells = this.element.querySelectorAll('thead th[data-column]');
         headerCells.forEach(cell => {
-            const indicator = cell.querySelector('span');
+            const button = cell.querySelector('button');
+            const indicator = cell.querySelector('span[aria-hidden="true"]');
             const column = cell.getAttribute('data-column');
             
-            if (indicator) {
+            if (indicator && button) {
                 if (column === this.currentSort.column) {
-                    indicator.innerHTML = this.currentSort.direction === 'asc' ? '↑' : '↓';
+                    const direction = this.currentSort.direction;
+                    indicator.innerHTML = direction === 'asc' ? '↑' : '↓';
                     indicator.style.opacity = '1';
+                    
+                    // Update ARIA attributes
+                    cell.setAttribute('aria-sort', direction === 'asc' ? 'ascending' : 'descending');
+                    button.setAttribute('aria-label', 
+                        `Sort by ${button.querySelector('span').textContent} ${direction === 'asc' ? 'descending' : 'ascending'}`
+                    );
                 } else {
                     indicator.innerHTML = '↕️';
                     indicator.style.opacity = '0.5';
+                    cell.setAttribute('aria-sort', 'none');
+                    button.setAttribute('aria-label', `Sort by ${button.querySelector('span').textContent}`);
                 }
             }
         });
@@ -294,6 +348,13 @@ export class Table {
         this.currentPage = 1;
         this.render();
         
+        // Announce search results to screen readers
+        const resultCount = this.filteredData.length;
+        const message = resultCount === 1 
+            ? `1 result found for "${this.searchTerm}"`
+            : `${resultCount} results found for "${this.searchTerm}"`;
+        announceToScreenReader(message);
+        
         // Emit search event
         this.emit('search', { term: this.searchTerm, results: this.filteredData.length });
     }
@@ -313,6 +374,11 @@ export class Table {
         }
         
         this.updateSelectAllCheckbox();
+        
+        // Announce selection change
+        const selectedCount = this.selectedRows.size;
+        const totalRows = this.element.querySelectorAll('tbody tr').length;
+        announceToScreenReader(`${selectedCount} of ${totalRows} rows selected`);
         
         // Emit selection event
         this.emit('rowSelect', { 
@@ -425,6 +491,7 @@ export class Table {
         const row = document.createElement('tr');
         row.className = 'border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted';
         row.setAttribute('data-row-index', index);
+        row.setAttribute('role', 'row');
 
         // Get column definitions from header
         const headerCells = this.element.querySelectorAll('thead th');
@@ -432,6 +499,7 @@ export class Table {
         headerCells.forEach((headerCell, cellIndex) => {
             const cell = document.createElement('td');
             cell.className = 'p-4 align-middle [&:has([role=checkbox])]:pr-0';
+            cell.setAttribute('role', 'cell');
             
             // Add selection checkbox for first column
             if (cellIndex === 0 && this.options.selectable) {
@@ -439,6 +507,7 @@ export class Table {
                 checkbox.type = 'checkbox';
                 checkbox.className = 'h-4 w-4 rounded border border-primary text-primary focus:ring-2 focus:ring-primary focus:ring-offset-2 mr-2';
                 checkbox.checked = this.selectedRows.has(index);
+                checkbox.setAttribute('aria-label', `Select row ${index + 1}`);
                 cell.appendChild(checkbox);
             }
             
@@ -454,6 +523,94 @@ export class Table {
         });
 
         return row;
+    }
+    
+    /**
+     * Set up accessibility attributes and features
+     */
+    setupAccessibility() {
+        // Add table caption if not present
+        if (!this.element.querySelector('caption')) {
+            const caption = document.createElement('caption');
+            caption.className = 'sr-only';
+            caption.textContent = 'Data table with sortable columns and row selection';
+            this.element.insertBefore(caption, this.element.firstChild);
+        }
+        
+        // Add live region for announcements
+        if (!document.getElementById('table-live-region')) {
+            const liveRegion = document.createElement('div');
+            liveRegion.id = 'table-live-region';
+            liveRegion.setAttribute('aria-live', 'polite');
+            liveRegion.setAttribute('aria-atomic', 'true');
+            liveRegion.className = 'sr-only';
+            document.body.appendChild(liveRegion);
+        }
+        
+        // Set up keyboard navigation for table
+        this.element.addEventListener('keydown', (event) => {
+            this.handleTableKeyboard(event);
+        });
+    }
+    
+    /**
+     * Handle keyboard navigation within table
+     */
+    handleTableKeyboard(event) {
+        const { key, target } = event;
+        
+        // Only handle navigation for interactive elements
+        if (!['BUTTON', 'INPUT'].includes(target.tagName)) return;
+        
+        const currentRow = target.closest('tr');
+        const currentCell = target.closest('td, th');
+        
+        if (!currentRow || !currentCell) return;
+        
+        const rows = Array.from(this.element.querySelectorAll('tr'));
+        const cells = Array.from(currentRow.querySelectorAll('td, th'));
+        
+        const currentRowIndex = rows.indexOf(currentRow);
+        const currentCellIndex = cells.indexOf(currentCell);
+        
+        let targetElement = null;
+        
+        switch (key) {
+            case 'ArrowUp':
+                if (currentRowIndex > 0) {
+                    const targetRow = rows[currentRowIndex - 1];
+                    const targetCell = targetRow.querySelectorAll('td, th')[currentCellIndex];
+                    targetElement = targetCell?.querySelector('button, input');
+                }
+                break;
+                
+            case 'ArrowDown':
+                if (currentRowIndex < rows.length - 1) {
+                    const targetRow = rows[currentRowIndex + 1];
+                    const targetCell = targetRow.querySelectorAll('td, th')[currentCellIndex];
+                    targetElement = targetCell?.querySelector('button, input');
+                }
+                break;
+                
+            case 'ArrowLeft':
+                if (currentCellIndex > 0) {
+                    const targetCell = cells[currentCellIndex - 1];
+                    targetElement = targetCell?.querySelector('button, input');
+                }
+                break;
+                
+            case 'ArrowRight':
+                if (currentCellIndex < cells.length - 1) {
+                    const targetCell = cells[currentCellIndex + 1];
+                    targetElement = targetCell?.querySelector('button, input');
+                }
+                break;
+        }
+        
+        if (targetElement) {
+            event.preventDefault();
+            targetElement.focus();
+        }
     }
 
     /**

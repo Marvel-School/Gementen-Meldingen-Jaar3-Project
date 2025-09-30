@@ -28,11 +28,11 @@
     $hasError = $error || ($errors && $name && $errors->has($name));
     $errorMessage = $error ?? ($errors && $name ? $errors->first($name) : null);
     
-    // Base input classes
-    $baseClasses = 'flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50';
+    // Base input classes with enhanced design tokens
+    $baseClasses = 'flex h-10 w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 placeholder:text-neutral-500 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 hover:border-neutral-400 disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-neutral-50';
     
     // Error state classes
-    $errorClasses = $hasError ? 'border-destructive focus-visible:ring-destructive' : '';
+    $errorClasses = $hasError ? 'border-error-500 focus:ring-error-500 focus:border-error-500' : '';
     
     // Combine all classes
     $inputClasses = collect([
@@ -68,10 +68,10 @@
 
 <div class="space-y-2">
     @if($label)
-        <label for="{{ $inputId }}" class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+        <label for="{{ $inputId }}" class="text-sm font-medium text-neutral-900 leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
             {{ $label }}
             @if($required)
-                <span class="text-destructive ml-1">*</span>
+                <span class="text-error-600 ml-1">*</span>
             @endif
         </label>
     @endif
@@ -92,13 +92,13 @@
     />
     
     @if($description && !$hasError)
-        <p id="{{ $inputId }}-description" class="text-sm text-muted-foreground">
+        <p id="{{ $inputId }}-description" class="text-sm text-neutral-600">
             {{ $description }}
         </p>
     @endif
     
     @if($hasError)
-        <p id="{{ $inputId }}-error" class="text-sm text-destructive" role="alert">
+        <p id="{{ $inputId }}-error" class="text-sm text-error-600" role="alert">
             {{ $errorMessage }}
         </p>
     @endif

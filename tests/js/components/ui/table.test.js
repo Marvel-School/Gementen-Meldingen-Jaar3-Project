@@ -1,8 +1,8 @@
-import { Table } from '../../../../resources/js/components/ui/table.js';
+/**
+ * Unit tests for Table component
+ */
 
-// Mock the cn utility
-jest.mock('../../../../resources/js/lib/cn.js', () => ({
-    cn: (...classes) => classes.filter(Boolean).join(' ')
+import { describe, it=> classes.filter(Boolean).join(' ')
 }));
 
 describe('Table Component', () => {

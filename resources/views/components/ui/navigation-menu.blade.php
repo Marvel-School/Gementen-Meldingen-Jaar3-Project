@@ -166,6 +166,12 @@
                 @endif
             @endforeach
             
+            <!-- Theme toggle in mobile menu -->
+            <div class="px-3 py-2 flex items-center justify-between">
+                <span class="text-base font-medium {{ $variant === 'admin' ? 'text-blue-100' : 'text-gray-700' }}">Thema</span>
+                <x-ui.theme-toggle size="default" variant="ghost" />
+            </div>
+            
             <!-- Mobile slot for additional content -->
             @isset($mobileSlot)
                 {{ $mobileSlot }}

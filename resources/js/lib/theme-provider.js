@@ -109,10 +109,16 @@ class ThemeProvider {
     // Apply theme attribute for dark theme
     if (effectiveTheme === 'dark') {
       root.setAttribute('data-theme', 'dark');
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
     }
     
     // Update current theme
     this.currentTheme = theme;
+    
+    // Log theme change for debugging
+    console.log(`Theme applied: ${theme} (effective: ${effectiveTheme})`);
     
     // Dispatch theme change event
     this.dispatchThemeEvent('theme-changed', { 

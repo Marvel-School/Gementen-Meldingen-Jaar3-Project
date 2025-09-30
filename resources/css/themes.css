@@ -1,50 +1,45 @@
-/* Theme Configuration for shadcn/ui Components */
+/* Enhanced Theme Configuration using Design Tokens */
 
-/* Base theme variables - Light theme (default) */
+/* Light theme (default) - Using design tokens */
 :root {
-  /* Existing gemeente colors */
-  --color-gemeente-blauw: #003E7E;
-  --color-gemeente-groen: #00A651;
-  --color-gemeente-oranje: #FF6600;
+  /* shadcn/ui compatibility layer - converting OKLCH to HSL for existing components */
+  --background: 0 0% 98.2%;  /* Converted from --color-background */
+  --foreground: 240 15% 21.5%; /* Converted from --color-text */
   
-  /* shadcn/ui theme variables - Light theme */
-  --background: 0 0% 100%;
-  --foreground: 222.2 84% 4.9%;
-  
-  --card: 0 0% 100%;
-  --card-foreground: 222.2 84% 4.9%;
+  --card: 0 0% 100%; /* --color-surface */
+  --card-foreground: 240 15% 21.5%;
   
   --popover: 0 0% 100%;
-  --popover-foreground: 222.2 84% 4.9%;
+  --popover-foreground: 240 15% 21.5%;
   
-  --primary: 210 100% 25%; /* Based on gemeente-blauw */
-  --primary-foreground: 210 40% 98%;
+  --primary: 240 100% 54.8%; /* Converted from --color-primary-500 */
+  --primary-foreground: 0 0% 100%;
   
-  --secondary: 210 40% 96%;
-  --secondary-foreground: 222.2 84% 4.9%;
+  --secondary: 65 100% 66.8%; /* Converted from --color-secondary-500 */
+  --secondary-foreground: 240 15% 21.5%;
   
-  --muted: 210 40% 96%;
-  --muted-foreground: 215.4 16.3% 46.9%;
+  --muted: 240 6% 96.1%; /* --color-neutral-100 */
+  --muted-foreground: 240 25% 45.1%; /* --color-neutral-600 */
   
-  --accent: 210 40% 96%;
-  --accent-foreground: 222.2 84% 4.9%;
+  --accent: 240 12% 92.4%; /* --color-neutral-200 */
+  --accent-foreground: 240 15% 21.5%;
   
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 210 40% 98%;
+  --destructive: 15 100% 62.5%; /* --color-error-500 */
+  --destructive-foreground: 0 0% 100%;
   
-  --border: 214.3 31.8% 91.4%;
-  --input: 214.3 31.8% 91.4%;
-  --ring: 210 100% 25%; /* Based on gemeente-blauw */
+  --border: 240 12% 92.4%; /* --color-border */
+  --input: 240 12% 92.4%;
+  --ring: 240 100% 54.8%; /* --color-focus-ring */
   
   --radius: 0.5rem;
   
-  /* Success color based on gemeente-groen */
-  --success: 142 76% 36%;
-  --success-foreground: 210 40% 98%;
+  /* Success color */
+  --success: 142 100% 58.5%; /* --color-success-500 */
+  --success-foreground: 0 0% 100%;
   
-  /* Warning color based on gemeente-oranje */
-  --warning: 24 100% 50%;
-  --warning-foreground: 210 40% 98%;
+  /* Warning color */
+  --warning: 85 100% 67.8%; /* --color-warning-500 */
+  --warning-foreground: 0 0% 100%;
 }
 
 /* Dark theme variables */
@@ -52,14 +47,14 @@
   --background: 222.2 84% 4.9%;
   --foreground: 210 40% 98%;
   
-  --card: 222.2 84% 4.9%;
+  --card: 217.2 32.6% 17.5%;
   --card-foreground: 210 40% 98%;
   
-  --popover: 222.2 84% 4.9%;
+  --popover: 217.2 32.6% 17.5%;
   --popover-foreground: 210 40% 98%;
   
-  --primary: 210 40% 98%;
-  --primary-foreground: 222.2 84% 4.9%;
+  --primary: 240 100% 54.8%; /* Keep primary blue for better contrast */
+  --primary-foreground: 210 40% 98%;
   
   --secondary: 217.2 32.6% 17.5%;
   --secondary-foreground: 210 40% 98%;
@@ -75,7 +70,7 @@
   
   --border: 217.2 32.6% 17.5%;
   --input: 217.2 32.6% 17.5%;
-  --ring: 212.7 26.8% 83.9%;
+  --ring: 240 100% 54.8%; /* Use primary blue for focus ring */
   
   --success: 142 70% 45%;
   --success-foreground: 210 40% 98%;
@@ -179,4 +174,87 @@
 
 .focus-visible\:ring-offset-2:focus-visible {
   --tw-ring-offset-width: 2px;
+}
+
+/* Ensure proper contrast for white text elements */
+[data-theme="dark"] .text-white {
+  color: hsl(var(--foreground));
+}
+
+/* Fix button contrast issues */
+[data-theme="dark"] .bg-primary-600 {
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+[data-theme="dark"] .hover\:bg-primary-700:hover {
+  background-color: hsl(var(--primary) / 0.9);
+}
+
+/* Ensure location button has proper contrast */
+[data-theme="dark"] button[data-gps-enabled] {
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+[data-theme="dark"] button[data-gps-enabled]:hover {
+  background-color: hsl(var(--primary) / 0.9);
+}
+
+/* Fix any remaining white text on white background issues */
+[data-theme="dark"] .text-neutral-900 {
+  color: hsl(var(--foreground));
+}
+
+[data-theme="dark"] .text-gray-900 {
+  color: hsl(var(--foreground));
+}
+
+/* Ensure form elements have proper contrast */
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+  background-color: hsl(var(--input));
+  color: hsl(var(--foreground));
+  border-color: hsl(var(--border));
+}
+
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+  color: hsl(var(--muted-foreground));
+}
+
+/* Theme toggle icon animations */
+[data-theme-toggle] svg {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Ensure proper icon visibility in theme toggle */
+[data-theme="dark"] [data-theme-toggle] .dark\:rotate-0 {
+  transform: rotate(0deg);
+}
+
+[data-theme="dark"] [data-theme-toggle] .dark\:scale-100 {
+  transform: scale(1);
+}
+
+[data-theme="dark"] [data-theme-toggle] .dark\:-rotate-90 {
+  transform: rotate(-90deg);
+}
+
+[data-theme="dark"] [data-theme-toggle] .dark\:scale-0 {
+  transform: scale(0);
+}
+
+/* Fix navigation menu contrast in dark mode */
+[data-theme="dark"] nav[data-navigation-menu] {
+  background-color: hsl(var(--card));
+  border-color: hsl(var(--border));
+}
+
+/* Ensure dropdown menus have proper contrast */
+[data-theme="dark"] [data-dropdown-menu] {
+  background-color: hsl(var(--popover));
+  color: hsl(var(--popover-foreground));
+  border-color: hsl(var(--border));
 }
