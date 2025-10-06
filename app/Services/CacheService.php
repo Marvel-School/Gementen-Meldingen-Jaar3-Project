@@ -26,14 +26,18 @@ class CacheService
      */
     public static function getDashboardStatistics(): array
     {
-        return Cache::remember(self::DASHBOARD_STATISTICS, self::STATISTICS_TTL, function () {
-            return [
-                'total' => Klacht::nietGearchiveerd()->count(),
-                'nieuw' => Klacht::nietGearchiveerd()->where('status', 'open')->count(),
-                'in_behandeling' => Klacht::nietGearchiveerd()->where('status', 'in_behandeling')->count(),
-                'opgelost' => Klacht::nietGearchiveerd()->where('status', 'gesloten')->count(),
-            ];
-        });
+        return Cache::remember(
+            self::DASHBOARD_STATISTICS, 
+            self::STATISTICS_TTL, 
+            function () {
+                return [
+                    'total' => Klacht::nietGearchiveerd()->count(),
+                    'nieuw' => Klacht::nietGearchiveerd()->where('status', 'open')->count(),
+                    'in_behandeling' => Klacht::nietGearchiveerd()->where('status', 'in_behandeling')->count(),
+                    'opgelost' => Klacht::nietGearchiveerd()->where('status', 'gesloten')->count(),
+                ];
+            }
+        );
     }
 
     /**
@@ -41,9 +45,13 @@ class CacheService
      */
     public static function getMapMarkers(): \Illuminate\Database\Eloquent\Collection
     {
-        return Cache::remember(self::MAP_MARKERS, self::MAP_MARKERS_TTL, function () {
-            return Klacht::nietGearchiveerd()->forMap()->get();
-        });
+        return Cache::remember(
+            self::MAP_MARKERS, 
+            self::MAP_MARKERS_TTL, 
+            function () {
+                return Klacht::nietGearchiveerd()->forMap()->get();
+            }
+        );
     }
 
     /**
@@ -53,13 +61,17 @@ class CacheService
     {
         $cacheKey = self::RECENT_COMPLAINTS . "_{$limit}";
         
-        return Cache::remember($cacheKey, self::RECENT_COMPLAINTS_TTL, function () use ($limit) {
-            return Klacht::nietGearchiveerd()
-                ->forDashboard()
-                ->orderBy('created_at', 'desc')
-                ->limit($limit)
-                ->get();
-        });
+        return Cache::remember(
+            $cacheKey, 
+            self::RECENT_COMPLAINTS_TTL, 
+            function () use ($limit) {
+                return Klacht::nietGearchiveerd()
+                    ->forDashboard()
+                    ->orderBy('created_at', 'desc')
+                    ->limit($limit)
+                    ->get();
+            }
+        );
     }
 
     /**

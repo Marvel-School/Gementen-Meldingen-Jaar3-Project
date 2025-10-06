@@ -5,146 +5,336 @@
 @section('meta-keywords', $metaTags['keywords'])
 
 @section('content')
-<div class="min-h-screen bg-gray-50">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div class="bg-white rounded-lg shadow-sm p-8">
-            <h1 class="text-3xl font-bold text-gray-900 mb-8">Privacyverklaring</h1>
-            
-            <div class="prose prose-lg max-w-none">
-                <h2>Inleiding</h2>
-                <p>
-                    Deze privacyverklaring legt uit hoe wij omgaan met uw persoonlijke gegevens wanneer u gebruik maakt van het Gemeente Klachtensysteem. 
-                    Wij respecteren uw privacy en handelen conform de Algemene Verordening Gegevensbescherming (AVG/GDPR).
-                </p>
+<!-- Modern Privacy Page -->
+<div class="min-h-screen bg-gradient-to-b from-gray-50 to-white">
+    <!-- Hero Header -->
+    <div class="bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 text-white py-16">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-center mb-6">
+                <div class="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                    </svg>
+                </div>
+            </div>
+            <h1 class="text-4xl lg:text-5xl font-black text-center mb-4">Privacyverklaring</h1>
+            <p class="text-xl text-blue-100 text-center max-w-3xl mx-auto">
+                Uw privacy is belangrijk voor ons. Lees hoe wij uw gegevens beschermen conform de AVG/GDPR.
+            </p>
+            <div class="flex justify-center mt-8">
+                <div class="inline-flex items-center px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full text-white text-sm font-semibold border border-white/30">
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    AVG/GDPR Compliant
+                </div>
+            </div>
+        </div>
+    </div>
 
-                <h2>Welke gegevens verzamelen wij?</h2>
-                <p>Wij verzamelen alleen de gegevens die noodzakelijk zijn voor het behandelen van uw klacht:</p>
-                <ul>
-                    <li><strong>Contactgegevens:</strong> Uw naam en e-mailadres</li>
-                    <li><strong>Klachtgegevens:</strong> Categorie, beschrijving en eventuele foto's</li>
-                    <li><strong>Locatiegegevens:</strong> GPS-coördinaten of handmatig ingevoerd adres</li>
-                    <li><strong>Technische gegevens:</strong> IP-adres (wordt na 30 dagen gehashed)</li>
-                </ul>
+    <!-- Quick Navigation -->
+    <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-sm border-b border-gray-200 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex items-center justify-between overflow-x-auto">
+                <div class="flex space-x-4 text-sm">
+                    <a href="#gegevens" class="text-gray-600 hover:text-blue-600 font-medium whitespace-nowrap transition-colors">📊 Gegevens</a>
+                    <a href="#rechten" class="text-gray-600 hover:text-blue-600 font-medium whitespace-nowrap transition-colors">⚖️ Uw Rechten</a>
+                    <a href="#beveiliging" class="text-gray-600 hover:text-blue-600 font-medium whitespace-nowrap transition-colors">🔒 Beveiliging</a>
+                    <a href="#contact" class="text-gray-600 hover:text-blue-600 font-medium whitespace-nowrap transition-colors">📧 Contact</a>
+                </div>
+            </div>
+        </div>
+    </div>
 
-                <h2>Waarom verzamelen wij deze gegevens?</h2>
-                <p>Wij gebruiken uw gegevens uitsluitend voor:</p>
-                <ul>
-                    <li>Het behandelen en opvolgen van uw klacht</li>
-                    <li>Contact opnemen indien nodig voor verduidelijking</li>
-                    <li>Het verbeteren van onze dienstverlening</li>
-                    <li>Het voorkomen van misbruik van het systeem</li>
-                </ul>
-
-                <h2>Hoe lang bewaren wij uw gegevens?</h2>
-                <p>
-                    Wij bewaren uw gegevens niet langer dan noodzakelijk:
-                </p>
-                <ul>
-                    <li><strong>Klachtgegevens:</strong> Automatisch gearchiveerd na 6 maanden</li>
-                    <li><strong>IP-adressen:</strong> Gehashed na 30 dagen voor privacybescherming</li>
-                    <li><strong>Foto's:</strong> Bewaard zolang de klacht actief is</li>
-                </ul>
-
-                <h2>Delen wij uw gegevens?</h2>
-                <p>
-                    Wij delen uw persoonlijke gegevens niet met derden, behalve:
-                </p>
-                <ul>
-                    <li>Binnen de gemeente met medewerkers die uw klacht behandelen</li>
-                    <li>Wanneer wij wettelijk verplicht zijn gegevens te verstrekken</li>
-                </ul>
-
-                <h2>Uw rechten</h2>
-                <p>U heeft de volgende rechten betreffende uw persoonlijke gegevens:</p>
-                <ul>
-                    <li><strong>Inzage:</strong> U kunt opvragen welke gegevens wij van u hebben</li>
-                    <li><strong>Rectificatie:</strong> U kunt onjuiste gegevens laten corrigeren</li>
-                    <li><strong>Verwijdering:</strong> U kunt verzoeken uw gegevens te laten verwijderen</li>
-                    <li><strong>Beperking:</strong> U kunt de verwerking van uw gegevens laten beperken</li>
-                    <li><strong>Overdraagbaarheid:</strong> U kunt uw gegevens in een gestructureerd formaat opvragen</li>
-                    <li><strong>Bezwaar:</strong> U kunt bezwaar maken tegen de verwerking van uw gegevens</li>
-                </ul>
-
-                <h2>Beveiliging</h2>
-                <p>
-                    Wij nemen passende technische en organisatorische maatregelen om uw gegevens te beschermen tegen:
-                </p>
-                <ul>
-                    <li>Ongeautoriseerde toegang</li>
-                    <li>Verlies of diefstal</li>
-                    <li>Ongewenste wijziging</li>
-                    <li>Onrechtmatige verwerking</li>
-                </ul>
-
-                <h2>Cookies</h2>
-                <p>
-                    Onze website gebruikt alleen technisch noodzakelijke cookies voor:
-                </p>
-                <ul>
-                    <li>Het functioneren van het klachtenformulier</li>
-                    <li>Beveiliging tegen misbruik (CSRF-bescherming)</li>
-                    <li>Sessiemanagement voor beheerders</li>
-                </ul>
-
-                <h2>Uw rechten uitoefenen</h2>
-                <p>
-                    Wilt u gebruik maken van uw rechten? U kunt eenvoudig een verzoek indienen via ons online formulier:
-                </p>
-                <div class="bg-gemeente-blauw/5 border border-gemeente-blauw/20 p-4 rounded-lg mt-4 mb-6">
-                    <div class="flex items-center">
-                        <svg class="w-5 h-5 text-gemeente-blauw mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+    <!-- Main Content -->
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <!-- Introduction Card -->
+        <div class="bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl p-8 mb-8 border-2 border-blue-100">
+            <div class="flex items-start space-x-4">
+                <div class="flex-shrink-0">
+                    <div class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                         </svg>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-3">Inleiding</h2>
+                    <p class="text-gray-700 leading-relaxed">
+                        Deze privacyverklaring legt uit hoe wij omgaan met uw persoonlijke gegevens wanneer u gebruik maakt van het Gemeente Klachtensysteem. 
+                        Wij respecteren uw privacy en handelen conform de Algemene Verordening Gegevensbescherming (AVG/GDPR).
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Collection Section -->
+        <div id="gegevens" class="mb-12 scroll-mt-24">
+            <div class="flex items-center mb-6">
+                <div class="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center mr-4">
+                    <span class="text-2xl">📊</span>
+                </div>
+                <h2 class="text-3xl font-black text-gray-900">Welke Gegevens Verzamelen Wij?</h2>
+            </div>
+            
+            <p class="text-gray-700 mb-6 text-lg">Wij verzamelen alleen de gegevens die noodzakelijk zijn voor het behandelen van uw klacht:</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-white rounded-xl p-6 border-2 border-gray-100 hover:border-green-300 hover:shadow-lg transition-all">
+                    <div class="flex items-start">
+                        <div class="text-3xl mr-4">👤</div>
                         <div>
-                            <p class="font-medium text-gemeente-blauw mb-1">Online gegevensverzoek indienen</p>
-                            <a href="{{ route('data-subject.request-form') }}" 
-                               class="text-gemeente-blauw hover:underline text-sm">
-                                Ga naar het gegevensverzoek formulier →
-                            </a>
+                            <h3 class="font-bold text-gray-900 mb-2">Contactgegevens</h3>
+                            <p class="text-gray-600 text-sm">Uw naam en e-mailadres</p>
                         </div>
                     </div>
                 </div>
+                
+                <div class="bg-white rounded-xl p-6 border-2 border-gray-100 hover:border-green-300 hover:shadow-lg transition-all">
+                    <div class="flex items-start">
+                        <div class="text-3xl mr-4">📝</div>
+                        <div>
+                            <h3 class="font-bold text-gray-900 mb-2">Klachtgegevens</h3>
+                            <p class="text-gray-600 text-sm">Categorie, beschrijving en foto's</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 border-2 border-gray-100 hover:border-green-300 hover:shadow-lg transition-all">
+                    <div class="flex items-start">
+                        <div class="text-3xl mr-4">📍</div>
+                        <div>
+                            <h3 class="font-bold text-gray-900 mb-2">Locatiegegevens</h3>
+                            <p class="text-gray-600 text-sm">GPS-coördinaten of adres</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 border-2 border-gray-100 hover:border-green-300 hover:shadow-lg transition-all">
+                    <div class="flex items-start">
+                        <div class="text-3xl mr-4">💻</div>
+                        <div>
+                            <h3 class="font-bold text-gray-900 mb-2">Technische gegevens</h3>
+                            <p class="text-gray-600 text-sm">IP-adres (gehashed na 30 dagen)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-                <h2>Contact</h2>
-                <p>
-                    Heeft u vragen over deze privacyverklaring of wilt u telefonisch contact opnemen? 
+        <!-- Data Retention -->
+        <div class="mb-12">
+            <div class="flex items-center mb-6">
+                <div class="w-10 h-10 bg-gradient-to-br from-amber-500 to-orange-600 rounded-xl flex items-center justify-center mr-4">
+                    <span class="text-2xl">⏱️</span>
+                </div>
+                <h2 class="text-3xl font-black text-gray-900">Hoe Lang Bewaren Wij Uw Gegevens?</h2>
+            </div>
+            
+            <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl p-8 border-2 border-amber-200">
+                <div class="space-y-4">
+                    <div class="flex items-center">
+                        <div class="w-2 h-2 bg-amber-600 rounded-full mr-3"></div>
+                        <p class="text-gray-800"><strong class="text-gray-900">Klachtgegevens:</strong> Automatisch gearchiveerd na 6 maanden</p>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="w-2 h-2 bg-amber-600 rounded-full mr-3"></div>
+                        <p class="text-gray-800"><strong class="text-gray-900">IP-adressen:</strong> Gehashed na 30 dagen voor privacybescherming</p>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="w-2 h-2 bg-amber-600 rounded-full mr-3"></div>
+                        <p class="text-gray-800"><strong class="text-gray-900">Foto's:</strong> Bewaard zolang de klacht actief is</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Your Rights Section -->
+        <div id="rechten" class="mb-12 scroll-mt-24">
+            <div class="flex items-center mb-6">
+                <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl flex items-center justify-center mr-4">
+                    <span class="text-2xl">⚖️</span>
+                </div>
+                <h2 class="text-3xl font-black text-gray-900">Uw Rechten</h2>
+            </div>
+            
+            <p class="text-gray-700 mb-6 text-lg">U heeft de volgende rechten betreffende uw persoonlijke gegevens:</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white rounded-xl p-6 border-l-4 border-purple-500 shadow-sm hover:shadow-md transition-shadow">
+                    <h3 class="font-bold text-gray-900 mb-2 flex items-center">
+                        <span class="text-xl mr-2">👁️</span> Inzage
+                    </h3>
+                    <p class="text-gray-600 text-sm">Opvragen welke gegevens wij van u hebben</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 border-l-4 border-blue-500 shadow-sm hover:shadow-md transition-shadow">
+                    <h3 class="font-bold text-gray-900 mb-2 flex items-center">
+                        <span class="text-xl mr-2">✏️</span> Rectificatie
+                    </h3>
+                    <p class="text-gray-600 text-sm">Onjuiste gegevens laten corrigeren</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 border-l-4 border-red-500 shadow-sm hover:shadow-md transition-shadow">
+                    <h3 class="font-bold text-gray-900 mb-2 flex items-center">
+                        <span class="text-xl mr-2">🗑️</span> Verwijdering
+                    </h3>
+                    <p class="text-gray-600 text-sm">Verzoeken uw gegevens te laten verwijderen</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 border-l-4 border-yellow-500 shadow-sm hover:shadow-md transition-shadow">
+                    <h3 class="font-bold text-gray-900 mb-2 flex items-center">
+                        <span class="text-xl mr-2">⏸️</span> Beperking
+                    </h3>
+                    <p class="text-gray-600 text-sm">Verwerking van uw gegevens beperken</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 border-l-4 border-green-500 shadow-sm hover:shadow-md transition-shadow">
+                    <h3 class="font-bold text-gray-900 mb-2 flex items-center">
+                        <span class="text-xl mr-2">📦</span> Overdraagbaarheid
+                    </h3>
+                    <p class="text-gray-600 text-sm">Gegevens in gestructureerd formaat opvragen</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 border-l-4 border-orange-500 shadow-sm hover:shadow-md transition-shadow">
+                    <h3 class="font-bold text-gray-900 mb-2 flex items-center">
+                        <span class="text-xl mr-2">🚫</span> Bezwaar
+                    </h3>
+                    <p class="text-gray-600 text-sm">Bezwaar maken tegen verwerking</p>
+                </div>
+            </div>
+
+            <!-- CTA for Data Request -->
+            <div class="mt-8 bg-gradient-to-r from-blue-700 to-cyan-600 rounded-2xl p-8 text-white">
+                <div class="flex flex-col md:flex-row items-center justify-between">
+                    <div class="mb-4 md:mb-0">
+                        <h3 class="text-2xl font-bold mb-2">Uw Rechten Uitoefenen?</h3>
+                        <p class="text-purple-100">Dien eenvoudig een verzoek in via ons online formulier</p>
+                    </div>
+                    <a href="{{ route('data-subject.request-form') }}" 
+                       class="inline-flex items-center px-6 py-3 bg-white text-blue-700 font-bold rounded-xl hover:bg-blue-50 transition-all shadow-lg hover:shadow-xl hover:scale-105">
+                        Gegevensverzoek Indienen
+                        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Security Section -->
+        <div id="beveiliging" class="mb-12 scroll-mt-24">
+            <div class="flex items-center mb-6">
+                <div class="w-10 h-10 bg-gradient-to-br from-red-500 to-pink-600 rounded-xl flex items-center justify-center mr-4">
+                    <span class="text-2xl">🔒</span>
+                </div>
+                <h2 class="text-3xl font-black text-gray-900">Beveiliging</h2>
+            </div>
+            
+            <div class="bg-gradient-to-br from-red-50 to-pink-50 rounded-2xl p-8 border-2 border-red-200">
+                <p class="text-gray-800 mb-6 text-lg font-medium">Wij nemen passende technische en organisatorische maatregelen om uw gegevens te beschermen tegen:</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex items-center">
+                        <svg class="w-6 h-6 text-red-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span class="text-gray-800 font-medium">Ongeautoriseerde toegang</span>
+                    </div>
+                    <div class="flex items-center">
+                        <svg class="w-6 h-6 text-red-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span class="text-gray-800 font-medium">Verlies of diefstal</span>
+                    </div>
+                    <div class="flex items-center">
+                        <svg class="w-6 h-6 text-red-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span class="text-gray-800 font-medium">Ongewenste wijziging</span>
+                    </div>
+                    <div class="flex items-center">
+                        <svg class="w-6 h-6 text-red-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span class="text-gray-800 font-medium">Onrechtmatige verwerking</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div id="contact" class="mb-12 scroll-mt-24">
+            <div class="flex items-center mb-6">
+                <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-cyan-600 rounded-xl flex items-center justify-center mr-4">
+                    <span class="text-2xl">📧</span>
+                </div>
+                <h2 class="text-3xl font-black text-gray-900">Contact</h2>
+            </div>
+            
+            <div class="bg-white rounded-2xl p-8 border-2 border-gray-200 shadow-lg">
+                <p class="text-gray-700 mb-6">
+                    Heeft u vragen over deze privacyverklaring of wilt u contact opnemen? 
                     Neem dan contact op met onze functionaris gegevensbescherming:
                 </p>
-                <div class="bg-gray-50 p-4 rounded-lg mt-4">
-                    <p class="mb-2"><strong>E-mail:</strong> privacy@gemeente.nl</p>
-                    <p class="mb-2"><strong>Telefoon:</strong> 14 [gemeente-nummer]</p>
-                    <p><strong>Post:</strong> Gemeente [Naam], t.a.v. Functionaris Gegevensbescherming, [Adres], [Postcode] [Plaats]</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="flex items-start">
+                        <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-3 flex-shrink-0">
+                            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600 mb-1">E-mail</p>
+                            <p class="font-bold text-gray-900">privacy@gemeente.nl</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center mr-3 flex-shrink-0">
+                            <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600 mb-1">Telefoon</p>
+                            <p class="font-bold text-gray-900">14 [gemeente]</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center mr-3 flex-shrink-0">
+                            <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600 mb-1">Post</p>
+                            <p class="font-bold text-gray-900 text-sm">Gemeente [Naam]<br>t.a.v. FG</p>
+                        </div>
+                    </div>
                 </div>
-
-                <h2>Klachten</h2>
-                <p>
-                    Bent u niet tevreden over hoe wij omgaan met uw persoonlijke gegevens? 
-                    Dan kunt u een klacht indienen bij de Autoriteit Persoonsgegevens via 
-                    <a href="https://autoriteitpersoonsgegevens.nl" class="text-gemeente-blauw hover:underline" target="_blank" rel="noopener">
-                        autoriteitpersoonsgegevens.nl
-                    </a>.
-                </p>
-
-                <h2>Wijzigingen</h2>
-                <p>
-                    Wij kunnen deze privacyverklaring van tijd tot tijd aanpassen. 
-                    De meest actuele versie vindt u altijd op deze pagina.
-                </p>
-
-                <p class="text-sm text-gray-600 mt-8">
-                    <strong>Laatst bijgewerkt:</strong> {{ date('d-m-Y') }}
-                </p>
             </div>
+        </div>
 
-            <div class="mt-8 pt-8 border-t border-gray-200">
-                <a href="{{ route('home') }}" 
-                   class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-gemeente-blauw bg-blue-50 hover:bg-blue-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gemeente-blauw transition-colors duration-200">
-                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
-                    </svg>
-                    Terug naar homepage
-                </a>
-            </div>
+        <!-- Footer Info -->
+        <div class="bg-gray-100 rounded-2xl p-6 text-center">
+            <p class="text-sm text-gray-600 mb-2">
+                <strong>Laatst bijgewerkt:</strong> {{ date('d-m-Y') }}
+            </p>
+            <p class="text-xs text-gray-500">
+                Wij kunnen deze privacyverklaring van tijd tot tijd aanpassen. De meest actuele versie vindt u altijd op deze pagina.
+            </p>
+        </div>
+
+        <!-- Back Button -->
+        <div class="mt-8 text-center">
+            <a href="{{ route('home') }}" 
+               class="inline-flex items-center px-6 py-3 bg-slate-800 text-white font-bold rounded-xl hover:bg-slate-700 transition-all shadow-lg hover:shadow-xl hover:scale-105">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                </svg>
+                Terug naar Homepage
+            </a>
         </div>
     </div>
 </div>

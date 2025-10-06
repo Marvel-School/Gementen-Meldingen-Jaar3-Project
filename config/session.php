@@ -38,6 +38,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Admin Session Timeout
+    |--------------------------------------------------------------------------
+    |
+    | Admin sessions have a separate timeout for security. This value is in
+    | seconds. Default is 1800 seconds (30 minutes).
+    |
+    */
+
+    'admin_timeout' => env('SESSION_ADMIN_TIMEOUT', 1800),
+
+    /*
+    |--------------------------------------------------------------------------
     | Session Encryption
     |--------------------------------------------------------------------------
     |

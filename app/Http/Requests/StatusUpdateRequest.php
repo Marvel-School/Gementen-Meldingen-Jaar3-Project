@@ -22,8 +22,10 @@ class StatusUpdateRequest extends FormRequest
      */
     public function rules(): array
     {
+        $statuses = implode(',', \App\Enums\KlachtStatus::values());
+        
         return [
-            'status' => 'required|in:open,in_behandeling,gesloten',
+            'status' => "required|in:{$statuses}",
         ];
     }
 

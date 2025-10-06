@@ -16,6 +16,7 @@ return Application::configure(basePath: dirname(__DIR__))
         
         $middleware->alias([
             'admin' => \App\Http\Middleware\AdminMiddleware::class,
+            'user' => \App\Http\Middleware\UserMiddleware::class,
             'rate.limit.complaints' => \App\Http\Middleware\RateLimitMiddleware::class,
             'abuse.detection' => \App\Http\Middleware\AbuseDetectionMiddleware::class,
             'csp' => \App\Http\Middleware\ContentSecurityPolicyMiddleware::class,

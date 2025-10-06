@@ -5,6 +5,8 @@ use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\KlachtController;
 use App\Http\Controllers\KlachtFotoController;
+use App\Http\Controllers\UserAuthController;
+use App\Http\Controllers\UserDashboardController;
 
 // Public Routes
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -27,7 +29,30 @@ Route::get('/examples/complaint-form', function () {
     return view('examples.complaint-form-with-select');
 })->name('examples.complaint-form');
 
-// Complaint Routes
+// Public User Authentication Routes
+Route::get('/registreren', [UserAuthController::class, 'showRegistrationForm'])
+    ->middleware('csp')
+    ->name('register');
+Route::post('/registreren', [UserAuthController::class, 'register'])
+    ->middleware('csp');
+
+Route::get('/inloggen', [UserAuthController::class, 'showLoginForm'])
+    ->middleware('csp')
+    ->name('login');
+Route::post('/inloggen', [UserAuthController::class, 'login'])
+    ->middleware('csp');
+
+Route::post('/uitloggen', [UserAuthController::class, 'logout'])
+    ->middleware('csp')
+    ->name('logout');
+
+// User Dashboard Routes (Protected)
+Route::middleware(['user', 'csp'])->prefix('mijn')->name('user.')->group(function () {
+    Route::get('/klachten', [UserDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/klacht/{id}', [UserDashboardController::class, 'show'])->name('klacht.show');
+});
+
+// Complaint Routes (Anonymous or Authenticated)
 Route::get('/klacht/indienen', [KlachtController::class, 'create'])
     ->middleware('csp')
     ->name('klacht.create');
@@ -36,9 +61,14 @@ Route::post('/klacht/indienen', [KlachtController::class, 'store'])
     ->name('klacht.store');
 Route::get('/klacht/success/{id}', [KlachtController::class, 'success'])->name('klacht.success');
 
-// Photo serving routes (secure access)
+// Photo serving routes (secure access) - using route model binding
 Route::get('/klacht/foto/{foto}', [KlachtFotoController::class, 'show'])->name('klacht.foto');
 Route::get('/klacht/foto/{foto}/download', [KlachtFotoController::class, 'download'])->name('klacht.foto.download');
+
+// Custom route model binding for active complaints
+Route::bind('activeKlacht', function ($value) {
+    return \App\Models\Klacht::nietGearchiveerd()->findOrFail($value);
+});
 
 // Admin Authentication Routes
 Route::prefix('admin')->name('admin.')->group(function () {

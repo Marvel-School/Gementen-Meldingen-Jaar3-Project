@@ -46,8 +46,19 @@ class KlachtFotoService
                     $errors = array_merge($errors, $validationErrors);
                     continue;
                 }
+            } catch (\App\Exceptions\FileUploadException $e) {
+                $errors[] = $e->getMessage();
+                \Log::warning('File validation failed', [
+                    'filename' => $file->getClientOriginalName(),
+                    'error' => $e->getMessage()
+                ]);
+                continue;
             } catch (\Exception $e) {
                 $errors[] = "Validatiefout voor {$file->getClientOriginalName()}: " . $e->getMessage();
+                \Log::error('Unexpected file validation error', [
+                    'filename' => $file->getClientOriginalName(),
+                    'error' => $e->getMessage()
+                ]);
                 continue;
             }
 

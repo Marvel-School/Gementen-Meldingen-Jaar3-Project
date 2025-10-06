@@ -5,15 +5,17 @@ namespace App\Http\Controllers;
 use App\Models\Klacht;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Response;
-use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Log;
 use Carbon\Carbon;
 
 class DataSubjectController extends Controller
 {
     /**
      * Show the data subject rights request form.
+     * 
+     * @return \Illuminate\View\View
      */
-    public function showRequestForm()
+    public function showRequestForm(): \Illuminate\View\View
     {
         $metaTags = [
             'title' => 'Gegevensverzoek - Gemeente Klachtensysteem',
@@ -26,33 +28,13 @@ class DataSubjectController extends Controller
 
     /**
      * Handle data subject rights requests.
+     * 
+     * @param \App\Http\Requests\DataSubjectRequest $request
+     * @return \Illuminate\Http\RedirectResponse
      */
-    public function handleRequest(Request $request)
+    public function handleRequest(\App\Http\Requests\DataSubjectRequest $request): \Illuminate\Http\RedirectResponse
     {
-        $validator = Validator::make($request->all(), [
-            'request_type' => 'required|in:access,rectification,erasure,portability,restriction,objection',
-            'email' => 'required|email|max:255',
-            'naam' => 'required|string|max:100',
-            'beschrijving' => 'required|string|max:1000',
-            'verificatie_info' => 'nullable|string|max:500'
-        ], [
-            'request_type.required' => 'Selecteer het type verzoek.',
-            'request_type.in' => 'Ongeldig verzoektype.',
-            'email.required' => 'E-mailadres is verplicht.',
-            'email.email' => 'Voer een geldig e-mailadres in.',
-            'naam.required' => 'Naam is verplicht.',
-            'beschrijving.required' => 'Beschrijving is verplicht.',
-            'beschrijving.max' => 'Beschrijving mag maximaal 1000 karakters bevatten.',
-            'verificatie_info.max' => 'Verificatie-informatie mag maximaal 500 karakters bevatten.'
-        ]);
-
-        if ($validator->fails()) {
-            return back()
-                ->withErrors($validator)
-                ->withInput();
-        }
-
-        $validated = $validator->validated();
+        $validated = $request->validated();
 
         // For demonstration purposes, we'll just show a success message
         // In a real implementation, this would create a ticket in a support system
@@ -68,7 +50,7 @@ class DataSubjectController extends Controller
         $requestLabel = $requestTypeLabels[$validated['request_type']] ?? 'Onbekend verzoek';
 
         // Log the request for admin follow-up (in a real system, this would go to a ticketing system)
-        \Log::info('Data Subject Rights Request', [
+        Log::info('Data Subject Rights Request', [
             'type' => $validated['request_type'],
             'email' => $validated['email'],
             'naam' => $validated['naam'],
@@ -86,17 +68,14 @@ class DataSubjectController extends Controller
 
     /**
      * Export personal data for a specific email address (admin only).
+     * 
+     * @param Request $request
+     * @return \Illuminate\Http\JsonResponse
      */
-    public function exportPersonalData(Request $request)
+    public function exportPersonalData(\App\Http\Requests\DataExportRequest $request): \Illuminate\Http\JsonResponse
     {
-        // This method should only be accessible by admins
-        if (!auth()->check()) {
-            abort(403, 'Unauthorized');
-        }
-
-        $request->validate([
-            'email' => 'required|email'
-        ]);
+        // Authorize using policy
+        $this->authorize('managePersonalData', \App\Models\Klacht::class);
 
         $email = $request->input('email');
         
@@ -167,18 +146,14 @@ class DataSubjectController extends Controller
 
     /**
      * Delete all personal data for a specific email address (admin only).
+     * 
+     * @param Request $request
+     * @return \Illuminate\Http\JsonResponse
      */
-    public function deletePersonalData(Request $request)
+    public function deletePersonalData(\App\Http\Requests\DataExportRequest $request): \Illuminate\Http\JsonResponse
     {
-        // This method should only be accessible by admins
-        if (!auth()->check()) {
-            abort(403, 'Unauthorized');
-        }
-
-        $request->validate([
-            'email' => 'required|email',
-            'confirm_deletion' => 'required|accepted'
-        ]);
+        // Authorize using policy
+        $this->authorize('managePersonalData', \App\Models\Klacht::class);
 
         $email = $request->input('email');
         
@@ -215,7 +190,7 @@ class DataSubjectController extends Controller
         }
 
         // Log the deletion for audit purposes
-        \Log::warning('Personal Data Deletion', [
+        Log::warning('Personal Data Deletion', [
             'email' => $email,
             'deleted_complaints' => $deletedCount,
             'deleted_photos' => $deletedPhotos,

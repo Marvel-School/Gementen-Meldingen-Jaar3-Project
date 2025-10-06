@@ -5,12 +5,130 @@
 
 @push('styles')
 <style>
-    .stat-card {
-        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    /* Modern gradient background */
+    .dashboard-bg {
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        min-height: 100vh;
     }
+    
+    /* Animated stat cards with glassmorphism */
+    .stat-card {
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+    
+    .stat-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+        transition: left 0.5s;
+    }
+    
+    .stat-card:hover::before {
+        left: 100%;
+    }
+    
     .stat-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 20px 40px rgba(0, 62, 126, 0.15);
+        border-color: rgba(0, 62, 126, 0.2);
+    }
+    
+    /* Animated icon containers */
+    .stat-icon {
+        position: relative;
+        transition: all 0.3s ease;
+    }
+    
+    .stat-card:hover .stat-icon {
+        transform: scale(1.1) rotate(5deg);
+    }
+    
+    /* Number ticker animation */
+    .stat-number {
+        font-variant-numeric: tabular-nums;
+        transition: all 0.3s ease;
+    }
+    
+    .stat-card:hover .stat-number {
+        color: #003e7e;
+        transform: scale(1.05);
+    }
+    
+    /* Gradient text */
+    .gradient-text {
+        background: linear-gradient(135deg, #003e7e 0%, #0066cc 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    /* Animated border beam effect */
+    @keyframes border-beam {
+        0% {
+            offset-distance: 0%;
+        }
+        100% {
+            offset-distance: 100%;
+        }
+    }
+    
+    .border-beam {
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .border-beam::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 2px;
+        background: linear-gradient(90deg, transparent, #003e7e, transparent);
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        animation: border-beam 3s linear infinite;
+    }
+    
+    /* Modern card styling */
+    .modern-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    }
+    
+    /* Smooth table row hover */
+    .table-row-hover {
+        transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    
+    .table-row-hover:hover {
+        background: linear-gradient(90deg, rgba(0, 62, 126, 0.03) 0%, rgba(0, 102, 204, 0.05) 100%);
+        box-shadow: inset 4px 0 0 0 rgba(0, 62, 126, 0.3);
+    }
+    
+    /* Pulse animation for live indicator */
+    @keyframes pulse {
+        0%, 100% {
+            opacity: 1;
+        }
+        50% {
+            opacity: 0.5;
+        }
+    }
+    
+    .animate-pulse {
+        animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
     }
     
     .status-badge {
@@ -92,286 +210,370 @@
 @endpush
 
 @section('content')
-<div class="p-6" data-admin-dashboard>
-    <!-- Page Header -->
-    <div class="mb-8">
-        <h1 class="text-3xl font-bold text-gray-900">Dashboard</h1>
-        <p class="mt-2 text-gray-600">Overzicht van alle klachten en statistieken</p>
+<div class="dashboard-bg p-6" data-admin-dashboard>
+    <!-- Modern Page Header -->
+    <div class="mb-10">
+        <div class="flex items-center justify-between">
+            <div>
+                <h1 class="text-5xl font-black text-gray-900 mb-2 tracking-tight">
+                    Dashboard
+                    <span class="inline-block w-3 h-3 bg-blue-600 rounded-full ml-2 animate-pulse"></span>
+                </h1>
+                <p class="text-lg text-gray-600 font-medium">Realtime overzicht van alle klachten en statistieken</p>
+            </div>
+            <div class="hidden lg:flex items-center space-x-3">
+                <div class="px-4 py-2 bg-white rounded-xl shadow-sm border border-gray-200">
+                    <p class="text-xs text-gray-500 font-medium">Laatste update</p>
+                    <p class="text-sm font-bold text-gray-900">{{ now()->format('H:i') }}</p>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <!-- Statistics Cards -->
+    <!-- Statistics Cards with Modern Design -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
         <!-- Total Complaints -->
-        <x-ui.card variant="elevated" class="stat-card">
-            <div class="flex items-center">
-                <div class="flex-shrink-0">
-                    <div class="w-12 h-12 bg-gemeente-blauw rounded-lg flex items-center justify-center">
-                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+        <x-ui.card variant="elevated" class="stat-card border-beam group">
+            <div class="flex flex-col p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="stat-icon w-14 h-14 bg-gradient-to-br from-blue-500 to-blue-700 rounded-2xl flex items-center justify-center shadow-lg shadow-blue-500/30">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                         </svg>
                     </div>
+                    <div class="text-right">
+                        <p class="text-xs font-semibold text-blue-600 uppercase tracking-wider">Totaal</p>
+                    </div>
                 </div>
-                <div class="ml-4">
-                    <p class="text-sm font-medium text-muted-foreground">Totaal Klachten</p>
-                    <p class="text-2xl font-bold text-foreground">{{ $statistics['total'] ?? 0 }}</p>
+                <div>
+                    <p class="text-4xl font-black stat-number gradient-text mb-1">{{ $statistics['total'] ?? 0 }}</p>
+                    <p class="text-sm text-gray-600 font-medium">Alle klachten</p>
                 </div>
             </div>
         </x-ui.card>
 
         <!-- New Complaints -->
-        <x-ui.card variant="elevated" class="stat-card">
-            <div class="flex items-center">
-                <div class="flex-shrink-0">
-                    <div class="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center">
-                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+        <x-ui.card variant="elevated" class="stat-card group">
+            <div class="flex flex-col p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="stat-icon w-14 h-14 bg-gradient-to-br from-red-500 to-pink-600 rounded-2xl flex items-center justify-center shadow-lg shadow-red-500/30">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
                         </svg>
                     </div>
+                    <div class="text-right">
+                        <p class="text-xs font-semibold text-red-600 uppercase tracking-wider">Nieuw</p>
+                    </div>
                 </div>
-                <div class="ml-4">
-                    <p class="text-sm font-medium text-muted-foreground">Nieuwe Klachten</p>
-                    <p class="text-2xl font-bold text-foreground">{{ $statistics['nieuw'] ?? 0 }}</p>
+                <div>
+                    <p class="text-4xl font-black stat-number text-red-600 mb-1">{{ $statistics['nieuw'] ?? 0 }}</p>
+                    <p class="text-sm text-gray-600 font-medium">Nieuwe meldingen</p>
                 </div>
             </div>
         </x-ui.card>
 
         <!-- In Progress -->
-        <x-ui.card variant="elevated" class="stat-card">
-            <div class="flex items-center">
-                <div class="flex-shrink-0">
-                    <div class="w-12 h-12 bg-yellow-500 rounded-lg flex items-center justify-center">
-                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        <x-ui.card variant="elevated" class="stat-card group">
+            <div class="flex flex-col p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="stat-icon w-14 h-14 bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl flex items-center justify-center shadow-lg shadow-amber-500/30">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
                         </svg>
                     </div>
+                    <div class="text-right">
+                        <p class="text-xs font-semibold text-amber-600 uppercase tracking-wider">Actief</p>
+                    </div>
                 </div>
-                <div class="ml-4">
-                    <p class="text-sm font-medium text-muted-foreground">In Behandeling</p>
-                    <p class="text-2xl font-bold text-foreground">{{ $statistics['in_behandeling'] ?? 0 }}</p>
+                <div>
+                    <p class="text-4xl font-black stat-number text-amber-600 mb-1">{{ $statistics['in_behandeling'] ?? 0 }}</p>
+                    <p class="text-sm text-gray-600 font-medium">In behandeling</p>
                 </div>
             </div>
         </x-ui.card>
 
         <!-- Resolved -->
-        <x-ui.card variant="elevated" class="stat-card">
-            <div class="flex items-center">
-                <div class="flex-shrink-0">
-                    <div class="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center">
-                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        <x-ui.card variant="elevated" class="stat-card group">
+            <div class="flex flex-col p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="stat-icon w-14 h-14 bg-gradient-to-br from-emerald-500 to-green-600 rounded-2xl flex items-center justify-center shadow-lg shadow-emerald-500/30">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                         </svg>
                     </div>
+                    <div class="text-right">
+                        <p class="text-xs font-semibold text-emerald-600 uppercase tracking-wider">Klaar</p>
+                    </div>
                 </div>
-                <div class="ml-4">
-                    <p class="text-sm font-medium text-muted-foreground">Opgelost</p>
-                    <p class="text-2xl font-bold text-foreground">{{ $statistics['opgelost'] ?? 0 }}</p>
+                <div>
+                    <p class="text-4xl font-black stat-number text-emerald-600 mb-1">{{ $statistics['opgelost'] ?? 0 }}</p>
+                    <p class="text-sm text-gray-600 font-medium">Opgelost</p>
                 </div>
             </div>
         </x-ui.card>
     </div>
 
-    <!-- Data Subject Rights Management (GDPR/AVG) -->
-    <x-ui.card class="mb-8">
-        <x-slot name="cardHeader">
-            <div class="flex items-center justify-between">
-                <div>
-                    <h2 class="text-xl font-semibold text-foreground">Gegevensbescherming (AVG/GDPR)</h2>
-                    <p class="text-sm text-muted-foreground">Beheer verzoeken voor persoonlijke gegevens</p>
+    <!-- Data Subject Rights Management (GDPR/AVG) - Modern Design -->
+    <div class="mb-8 modern-card rounded-2xl p-8 relative overflow-hidden">
+        <!-- Decorative background pattern -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-blue-500/5 to-purple-500/5 rounded-full blur-3xl"></div>
+        
+        <div class="relative">
+            <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/30">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-900">Gegevensbescherming</h2>
+                        <p class="text-sm text-gray-600 font-medium">AVG/GDPR compliance tools</p>
+                    </div>
                 </div>
-                <div class="flex items-center space-x-2">
-                    <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                    </svg>
+                <div class="hidden md:flex items-center space-x-2 px-3 py-1.5 bg-blue-50 rounded-lg border border-blue-200">
+                    <div class="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></div>
+                    <span class="text-xs font-semibold text-blue-700">Beveiligd</span>
                 </div>
             </div>
-        </x-slot>
         
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <!-- Export Personal Data -->
-            <x-ui.card variant="outlined">
-                <h3 class="font-medium text-foreground mb-2">Persoonlijke gegevens exporteren</h3>
-                <p class="text-sm text-muted-foreground mb-4">Export alle gegevens van een specifiek e-mailadres (JSON formaat)</p>
-                
-                <form action="{{ route('admin.personal-data.export') }}" method="GET" class="space-y-3">
-                    <div>
-                        <label for="export_email" class="block text-sm font-medium text-foreground mb-1">E-mailadres</label>
-                        <x-ui.input 
-                            type="email" 
-                            id="export_email" 
-                            name="email" 
-                            required
-                            placeholder="gebruiker@example.com"
-                        />
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Export Personal Data - Modern Card -->
+                <div class="bg-gradient-to-br from-white to-blue-50/30 rounded-xl p-6 border border-blue-100 hover:border-blue-300 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/10">
+                    <div class="flex items-start space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-gray-900 mb-1">Gegevens Exporteren</h3>
+                            <p class="text-sm text-gray-600">Download alle data in JSON formaat</p>
+                        </div>
                     </div>
-                    <x-ui.button type="submit" class="w-full">
-                        <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                        </svg>
-                        Exporteren
-                    </x-ui.button>
-                </form>
-            </x-ui.card>
+                    
+                    <form action="{{ route('admin.personal-data.export') }}" method="GET" class="space-y-4">
+                        <div>
+                            <label for="export_email" class="block text-sm font-semibold text-gray-700 mb-2">E-mailadres</label>
+                            <input 
+                                type="email" 
+                                id="export_email" 
+                                name="email" 
+                                required
+                                placeholder="gebruiker@example.com"
+                                class="w-full px-4 py-2.5 border-2 border-blue-200 focus:border-blue-500 rounded-lg transition-all bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                            />
+                        </div>
+                        <button type="submit" class="w-full px-4 py-2.5 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 shadow-lg shadow-blue-500/30 text-white font-semibold rounded-lg transition-all inline-flex items-center justify-center">
+                            <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"></path>
+                            </svg>
+                            Exporteren
+                        </button>
+                    </form>
+                </div>
 
-            <!-- Delete Personal Data -->
-            <x-ui.card variant="outlined" class="border-destructive/50 bg-destructive/5">
-                <h3 class="font-medium text-destructive mb-2">Persoonlijke gegevens verwijderen</h3>
-                <p class="text-sm text-destructive/80 mb-4">Permanent verwijderen van alle gegevens van een e-mailadres</p>
-                
-                <form id="delete-personal-data-form" class="space-y-3">
-                    <div>
-                        <label for="delete_email" class="block text-sm font-medium text-destructive mb-1">E-mailadres</label>
-                        <x-ui.input 
-                            type="email" 
-                            id="delete_email" 
-                            name="email" 
-                            required
-                            placeholder="gebruiker@example.com"
-                            class="border-destructive/50 focus:border-destructive focus:ring-destructive"
-                        />
+                <!-- Delete Personal Data - Modern Warning Card -->
+                <div class="bg-gradient-to-br from-white to-red-50/30 rounded-xl p-6 border-2 border-red-200 hover:border-red-400 transition-all duration-300 hover:shadow-lg hover:shadow-red-500/10">
+                    <div class="flex items-start space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-red-900 mb-1">Gegevens Verwijderen</h3>
+                            <p class="text-sm text-red-700">Permanent en onomkeerbaar</p>
+                        </div>
                     </div>
-                    <div class="flex items-center">
-                        <input type="checkbox" 
-                               id="confirm_deletion" 
-                               name="confirm_deletion" 
-                               required
-                               class="h-4 w-4 text-destructive focus:ring-destructive border-destructive/50 rounded">
-                        <label for="confirm_deletion" class="ml-2 block text-sm text-destructive">
-                            Ik bevestig dat ik alle gegevens permanent wil verwijderen
-                        </label>
-                    </div>
-                    <x-ui.button type="submit" variant="destructive" class="w-full">
-                        <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
-                        </svg>
-                        Permanent verwijderen
-                    </x-ui.button>
-                </form>
-            </x-ui.card>
+                    
+                    <form id="delete-personal-data-form" class="space-y-4">
+                        <div>
+                            <label for="delete_email" class="block text-sm font-semibold text-red-900 mb-2">E-mailadres</label>
+                            <input 
+                                type="email" 
+                                id="delete_email" 
+                                name="email" 
+                                required
+                                placeholder="gebruiker@example.com"
+                                class="w-full px-4 py-2.5 border-2 border-red-300 focus:border-red-500 rounded-lg transition-all bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500/20"
+                            />
+                        </div>
+                        <div class="flex items-start space-x-2 p-3 bg-red-50 rounded-lg border border-red-200">
+                            <input type="checkbox" 
+                                   id="confirm_deletion" 
+                                   name="confirm_deletion" 
+                                   required
+                                   class="mt-0.5 h-4 w-4 text-red-600 focus:ring-red-500 border-red-300 rounded">
+                            <label for="confirm_deletion" class="text-xs text-red-900 font-medium leading-tight">
+                                Ik bevestig dat ik alle gegevens permanent wil verwijderen. Deze actie kan niet ongedaan worden gemaakt.
+                            </label>
+                        </div>
+                        <button type="submit" class="w-full px-4 py-2.5 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 shadow-lg shadow-red-500/30 text-white font-semibold rounded-lg transition-all inline-flex items-center justify-center">
+                            <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                            </svg>
+                            Permanent Verwijderen
+                        </button>
+                    </form>
+                </div>
+            </div>
         </div>
-    </x-ui.card>
+    </div>
 
-    <!-- Search and Filter Section -->
-    <x-ui.card class="mb-6">
-        <form method="GET" action="{{ route('admin.dashboard') }}" class="space-y-4" id="filter-form">
+    <!-- Modern Search and Filter Section -->
+    <div class="modern-card rounded-2xl p-6 mb-6">
+        <div class="flex items-center space-x-3 mb-6">
+            <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl flex items-center justify-center shadow-lg shadow-purple-500/30">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.207A1 1 0 013 6.5V4z"></path>
+                </svg>
+            </div>
+            <div>
+                <h2 class="text-xl font-bold text-gray-900">Zoeken & Filteren</h2>
+                <p class="text-sm text-gray-600">Vind snel wat je zoekt</p>
+            </div>
+        </div>
+        
+        <form method="GET" action="{{ route('admin.dashboard') }}#results" class="space-y-4" id="filter-form">
             <div class="flex flex-col lg:flex-row lg:items-end lg:space-x-4 space-y-4 lg:space-y-0">
-                <!-- Search -->
+                <!-- Search with modern styling -->
                 <div class="flex-1">
-                    <label for="search" class="block text-sm font-medium text-foreground mb-2">
-                        Zoeken
+                    <label for="search" class="block text-sm font-semibold text-gray-700 mb-2">
+                        🔍 Zoeken
                     </label>
-                    <div class="relative">
-                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                            <svg class="h-5 w-5 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <div class="relative group">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none z-10">
+                            <svg class="h-5 w-5 text-gray-400 group-focus-within:text-blue-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                             </svg>
                         </div>
-                        <x-ui.input 
+                        <input 
                             type="text" 
                             id="search" 
                             name="search" 
                             value="{{ request('search') }}"
-                            class="pl-10"
+                            class="w-full pl-12 h-12 border-2 border-gray-200 focus:border-blue-500 rounded-xl transition-all bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                             placeholder="Zoek op beschrijving, naam, email of adres..."
                         />
                     </div>
                 </div>
 
                 <!-- Status Filter -->
-                <div class="lg:w-48">
-                    <label for="status" class="block text-sm font-medium text-foreground mb-2">
-                        Status
+                <div class="lg:w-56">
+                    <label for="status" class="block text-sm font-semibold text-gray-700 mb-2">
+                        📊 Status
                     </label>
-                    <x-ui.select id="status" name="status">
+                    <select 
+                        id="status" 
+                        name="status" 
+                        class="w-full h-12 px-4 border-2 border-gray-200 focus:border-blue-500 rounded-xl transition-all bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                    >
                         <option value="">Alle statussen</option>
-                        <option value="nieuw" {{ request('status') == 'nieuw' ? 'selected' : '' }}>Nieuw</option>
-                        <option value="in_behandeling" {{ request('status') == 'in_behandeling' ? 'selected' : '' }}>In behandeling</option>
-                        <option value="opgelost" {{ request('status') == 'opgelost' ? 'selected' : '' }}>Opgelost</option>
-                        <option value="gesloten" {{ request('status') == 'gesloten' ? 'selected' : '' }}>Gesloten</option>
-                    </x-ui.select>
+                        <option value="nieuw" {{ request('status') == 'nieuw' ? 'selected' : '' }}>🔴 Nieuw</option>
+                        <option value="in_behandeling" {{ request('status') == 'in_behandeling' ? 'selected' : '' }}>🟡 In behandeling</option>
+                        <option value="opgelost" {{ request('status') == 'opgelost' ? 'selected' : '' }}>🟢 Opgelost</option>
+                        <option value="gesloten" {{ request('status') == 'gesloten' ? 'selected' : '' }}>⚫ Gesloten</option>
+                    </select>
                 </div>
 
                 <!-- Category Filter -->
-                <div class="lg:w-48">
-                    <label for="categorie" class="block text-sm font-medium text-foreground mb-2">
-                        Categorie
+                <div class="lg:w-56">
+                    <label for="categorie" class="block text-sm font-semibold text-gray-700 mb-2">
+                        🏷️ Categorie
                     </label>
-                    <x-ui.select id="categorie" name="categorie">
+                    <select 
+                        id="categorie" 
+                        name="categorie" 
+                        class="w-full h-12 px-4 border-2 border-gray-200 focus:border-blue-500 rounded-xl transition-all bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                    >
                         <option value="">Alle categorieën</option>
-                        <option value="straatverlichting" {{ request('categorie') == 'straatverlichting' ? 'selected' : '' }}>Straatverlichting</option>
-                        <option value="zwerfvuil" {{ request('categorie') == 'zwerfvuil' ? 'selected' : '' }}>Zwerfvuil</option>
-                        <option value="groenvoorziening" {{ request('categorie') == 'groenvoorziening' ? 'selected' : '' }}>Groenvoorziening</option>
-                        <option value="wegdek" {{ request('categorie') == 'wegdek' ? 'selected' : '' }}>Wegdek</option>
-                        <option value="overig" {{ request('categorie') == 'overig' ? 'selected' : '' }}>Overig</option>
-                    </x-ui.select>
+                        <option value="straatverlichting" {{ request('categorie') == 'straatverlichting' ? 'selected' : '' }}>💡 Straatverlichting</option>
+                        <option value="zwerfvuil" {{ request('categorie') == 'zwerfvuil' ? 'selected' : '' }}>🗑️ Zwerfvuil</option>
+                        <option value="groenvoorziening" {{ request('categorie') == 'groenvoorziening' ? 'selected' : '' }}>🌳 Groenvoorziening</option>
+                        <option value="wegdek" {{ request('categorie') == 'wegdek' ? 'selected' : '' }}>🛣️ Wegdek</option>
+                        <option value="overig" {{ request('categorie') == 'overig' ? 'selected' : '' }}>📋 Overig</option>
+                    </select>
                 </div>
 
-                <!-- Filter Buttons -->
-                <div class="flex space-x-2">
-                    <x-ui.button type="submit">
+                <!-- Filter Buttons with modern styling -->
+                <div class="flex space-x-3">
+                    <button type="submit" class="h-12 px-6 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 shadow-lg shadow-blue-500/30 text-white font-semibold rounded-lg transition-all inline-flex items-center">
                         <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.207A1 1 0 013 6.5V4z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                         </svg>
-                        Filteren
-                    </x-ui.button>
-                    <x-ui.button variant="outline" href="{{ route('admin.dashboard') }}">
+                        Zoeken
+                    </button>
+                    <a href="{{ route('admin.dashboard') }}" class="h-12 px-6 border-2 border-gray-300 bg-white hover:bg-gray-50 text-gray-900 font-semibold rounded-lg transition-all inline-flex items-center">
                         <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                         </svg>
                         Reset
-                    </x-ui.button>
+                    </a>
                 </div>
             </div>
         </form>
-    </x-ui.card>
+    </div>
 
-    <!-- Recent Complaints Table -->
-    <x-ui.card>
-        <x-slot name="cardHeader">
+    <!-- Recent Complaints Table - Modern Design -->
+    <div id="results" class="modern-card rounded-2xl overflow-hidden scroll-mt-6">
+        <!-- Modern Table Header -->
+        <div class="p-6 bg-gradient-to-r from-gray-50 to-blue-50/30 border-b border-gray-200">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
-                <h2 class="text-lg font-semibold text-foreground">
-                    Recente Klachten
-                    @if(isset($klachten) && $klachten->total() > 0)
-                        <span class="text-sm font-normal text-muted-foreground ml-2">
-                            ({{ $klachten->total() }} {{ $klachten->total() == 1 ? 'klacht' : 'klachten' }})
-                        </span>
-                    @endif
-                </h2>
-                <div class="mt-2 sm:mt-0">
-                    <x-ui.button variant="outline" href="{{ route('admin.kaart') }}">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center shadow-lg shadow-green-500/30">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-900">
+                            Recente Klachten
+                        </h2>
+                        @if(isset($klachten) && $klachten->total() > 0)
+                            <p class="text-sm text-gray-600 font-medium">
+                                {{ $klachten->total() }} {{ $klachten->total() == 1 ? 'klacht' : 'klachten' }} gevonden
+                            </p>
+                        @endif
+                    </div>
+                </div>
+                <div class="mt-4 sm:mt-0 flex space-x-3">
+                    <a href="{{ route('admin.kaart') }}" class="inline-flex items-center px-4 py-2 border-2 border-gray-300 rounded-lg bg-white text-gray-900 font-semibold hover:bg-gray-50 hover:border-blue-500 hover:shadow-lg transition-all">
                         <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path>
                         </svg>
-                        Bekijk op kaart
-                    </x-ui.button>
+                        Kaartweergave
+                    </a>
                 </div>
             </div>
-        </x-slot>
+        </div>
 
         @if(isset($klachten) && $klachten->count() > 0)
-            <x-ui.table 
-                id="complaints-table"
-                responsive="true"
-                sortable="true"
-                class="mobile-table"
-            >
+            <div class="overflow-x-auto">
+                <x-ui.table 
+                    id="complaints-table"
+                    responsive="true"
+                    sortable="true"
+                    class="mobile-table"
+                >
                 <x-slot name="header">
                     <tr>
-                        <th scope="col" class="h-12 px-4 text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0">
+                        <th scope="col" class="h-12 px-4 text-left align-middle font-bold text-gray-700 uppercase text-xs tracking-wider">
                             ID
                         </th>
-                        <th scope="col" class="h-12 px-4 text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0">
+                        <th scope="col" class="h-12 px-4 text-left align-middle font-bold text-gray-700 uppercase text-xs tracking-wider">
                             Klacht
                         </th>
-                        <th scope="col" class="h-12 px-4 text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0">
+                        <th scope="col" class="h-12 px-4 text-left align-middle font-bold text-gray-700 uppercase text-xs tracking-wider">
                             Status
                         </th>
-                        <th scope="col" class="h-12 px-4 text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0">
+                        <th scope="col" class="h-12 px-4 text-left align-middle font-bold text-gray-700 uppercase text-xs tracking-wider">
                             Categorie
                         </th>
-                        <th scope="col" class="h-12 px-4 text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0">
+                        <th scope="col" class="h-12 px-4 text-left align-middle font-bold text-gray-700 uppercase text-xs tracking-wider">
                             Datum
                         </th>
-                        <th scope="col" class="h-12 px-4 text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0">
+                        <th scope="col" class="h-12 px-4 text-left align-middle font-bold text-gray-700 uppercase text-xs tracking-wider">
                             Acties
                         </th>
                     </tr>
@@ -379,79 +581,83 @@
                 
                 <x-slot name="body">
                     @foreach($klachten as $klacht)
-                        <tr class="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted">
-                            <td class="p-4 align-middle [&:has([role=checkbox])]:pr-0" data-label="ID">
-                                <span class="font-medium">#{{ $klacht->id }}</span>
+                        <tr class="border-b border-gray-100 table-row-hover group">
+                            <td class="p-4 align-middle" data-label="ID">
+                                <span class="inline-flex items-center justify-center w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 text-white font-bold rounded-lg shadow-sm group-hover:shadow-md group-hover:scale-105 transition-all">
+                                    {{ $klacht->id }}
+                                </span>
                             </td>
-                            <td class="p-4 align-middle [&:has([role=checkbox])]:pr-0" data-label="Klacht">
+                            <td class="p-4 align-middle" data-label="Klacht">
                                 <div class="max-w-xs">
-                                    <p class="text-sm font-medium text-foreground truncate">
+                                    <p class="text-sm font-bold text-gray-900 truncate">
                                         {{ $klacht->naam }}
                                     </p>
-                                    <p class="text-sm text-muted-foreground truncate">
+                                    <p class="text-sm text-gray-700 truncate font-medium">
                                         {{ Str::limit($klacht->beschrijving, 50) }}
                                     </p>
                                     @if($klacht->adres)
-                                        <p class="text-xs text-muted-foreground truncate">
+                                        <p class="text-xs text-gray-600 truncate font-medium">
                                             📍 {{ Str::limit($klacht->adres, 30) }}
                                         </p>
                                     @endif
                                 </div>
                             </td>
-                            <td class="p-4 align-middle [&:has([role=checkbox])]:pr-0" data-label="Status">
-                                <span class="inline-flex items-center rounded-full px-2 py-1 text-xs font-medium ring-1 ring-inset 
+                            <td class="p-4 align-middle" data-label="Status">
+                                <span class="inline-flex items-center rounded-xl px-3 py-1.5 text-xs font-bold shadow-sm
                                     @switch($klacht->status)
                                         @case('open')
-                                            bg-blue-50 text-blue-700 ring-blue-600/20
+                                            bg-gradient-to-r from-red-500 to-pink-600 text-white
                                             @break
                                         @case('in_behandeling')
-                                            bg-yellow-50 text-yellow-800 ring-yellow-600/20
+                                            bg-gradient-to-r from-amber-500 to-orange-600 text-white
                                             @break
                                         @case('gesloten')
-                                            bg-green-50 text-green-700 ring-green-600/20
+                                            bg-gradient-to-r from-emerald-500 to-green-600 text-white
                                             @break
                                         @default
-                                            bg-gray-50 text-gray-700 ring-gray-600/20
+                                            bg-gradient-to-r from-gray-500 to-gray-600 text-white
                                     @endswitch
                                 ">
                                     @switch($klacht->status)
                                         @case('open')
-                                            Nieuw
+                                            🔴 Nieuw
                                             @break
                                         @case('in_behandeling')
-                                            In Behandeling
+                                            🟡 In Behandeling
                                             @break
                                         @case('gesloten')
-                                            Gesloten
+                                            🟢 Gesloten
                                             @break
                                         @default
                                             {{ ucfirst(str_replace('_', ' ', $klacht->status)) }}
                                     @endswitch
                                 </span>
                             </td>
-                            <td class="p-4 align-middle [&:has([role=checkbox])]:pr-0" data-label="Categorie">
-                                @switch($klacht->categorie)
-                                    @case('straatverlichting')
-                                        Straatverlichting
-                                        @break
-                                    @case('zwerfvuil')
-                                        Zwerfvuil
-                                        @break
-                                    @case('groenvoorziening')
-                                        Groenvoorziening
-                                        @break
-                                    @case('wegdek')
-                                        Wegdek
-                                        @break
-                                    @case('overig')
-                                        Overig
-                                        @break
-                                    @default
-                                        {{ ucfirst($klacht->categorie) }}
-                                @endswitch
+                            <td class="p-4 align-middle" data-label="Categorie">
+                                <span class="text-sm font-semibold text-gray-900">
+                                    @switch($klacht->categorie)
+                                        @case('straatverlichting')
+                                            💡 Straatverlichting
+                                            @break
+                                        @case('zwerfvuil')
+                                            🗑️ Zwerfvuil
+                                            @break
+                                        @case('groenvoorziening')
+                                            🌳 Groenvoorziening
+                                            @break
+                                        @case('wegdek')
+                                            🛣️ Wegdek
+                                            @break
+                                        @case('overig')
+                                            📋 Overig
+                                            @break
+                                        @default
+                                            {{ ucfirst($klacht->categorie) }}
+                                    @endswitch
+                                </span>
                             </td>
-                            <td class="p-4 align-middle [&:has([role=checkbox])]:pr-0" data-label="Datum">
-                                <span class="text-sm text-muted-foreground">
+                            <td class="p-4 align-middle" data-label="Datum">
+                                <span class="text-sm font-semibold text-gray-900">
                                     {{ $klacht->created_at->format('d-m-Y H:i') }}
                                 </span>
                             </td>
@@ -488,6 +694,7 @@
                     @endforeach
                 </x-slot>
             </x-ui.table>
+            </div>
 
             <!-- Pagination -->
             @if($klachten->hasPages())
@@ -497,11 +704,11 @@
             @endif
         @else
             <div class="px-6 py-12 text-center">
-                <svg class="mx-auto h-12 w-12 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                 </svg>
-                <h3 class="mt-2 text-sm font-medium text-foreground">Geen klachten gevonden</h3>
-                <p class="mt-1 text-sm text-muted-foreground">
+                <h3 class="mt-2 text-lg font-bold text-gray-900">Geen klachten gevonden</h3>
+                <p class="mt-1 text-sm font-medium text-gray-700">
                     @if(request()->hasAny(['search', 'status', 'categorie']))
                         Probeer uw zoekcriteria aan te passen.
                     @else
@@ -510,7 +717,7 @@
                 </p>
             </div>
         @endif
-    </x-ui.card>
+    </div>
 </div>
 @endsection
 
@@ -529,7 +736,12 @@
                 clearTimeout(searchTimeout);
                 searchTimeout = setTimeout(() => {
                     if (this.value.length >= 3 || this.value.length === 0) {
-                        document.getElementById('filter-form').submit();
+                        const form = document.getElementById('filter-form');
+                        // Ensure the form action includes the #results anchor
+                        if (!form.action.includes('#results')) {
+                            form.action = form.action + '#results';
+                        }
+                        form.submit();
                     }
                 }, 500);
             });

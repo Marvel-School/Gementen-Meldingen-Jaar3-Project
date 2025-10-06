@@ -577,18 +577,14 @@ class ComplaintForm {
     }
 }
 
-// Initialize when DOM is loaded
-document.addEventListener('DOMContentLoaded', () => {
-    if (document.getElementById('klacht-form')) {
-        new ComplaintForm();
-    }
-});
-
 // Export for use in other modules
 export default ComplaintForm;
 
+// Also make available globally for debugging
+if (typeof window !== 'undefined') {
+    window.ComplaintForm = ComplaintForm;
+}
+
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = ComplaintForm;
-} else {
-    window.ComplaintForm = ComplaintForm;
 }

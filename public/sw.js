@@ -3,9 +3,9 @@
  * Provides offline functionality and caching for better performance
  */
 
-const CACHE_NAME = 'gemeente-klachten-v1';
-const STATIC_CACHE = 'static-v1';
-const DYNAMIC_CACHE = 'dynamic-v1';
+const CACHE_NAME = 'gemeente-klachten-v4';
+const STATIC_CACHE = 'static-v4';
+const DYNAMIC_CACHE = 'dynamic-v4';
 
 // Assets to cache immediately
 const STATIC_ASSETS = [
@@ -74,6 +74,19 @@ self.addEventListener('fetch', event => {
     
     // Skip API routes (they need fresh data)
     if (url.pathname.startsWith('/api')) {
+        return;
+    }
+    
+    // NEVER cache build assets (CSS/JS) - always fetch fresh from network
+    if (url.pathname.includes('/build/')) {
+        event.respondWith(
+            fetch(request, {
+                cache: 'no-store'
+            }).catch(() => {
+                // Only use cache as absolute last resort if network fails
+                return caches.match(request);
+            })
+        );
         return;
     }
     

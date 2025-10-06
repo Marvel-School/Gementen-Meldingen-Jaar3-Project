@@ -26,8 +26,14 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Only load complaint form functionality if complaint form exists
     if (document.querySelector('#klacht-form')) {
-        import('./complaint-form').then(module => {
-            if (module.default) module.default();
+        import('./complaint-form.js').then(module => {
+            if (module.default) {
+                // Instantiate the ComplaintForm class
+                new module.default();
+                console.log('ComplaintForm initialized');
+            }
+        }).catch(error => {
+            console.error('Failed to load complaint form module:', error);
         });
     }
 
@@ -58,23 +64,16 @@ document.addEventListener('DOMContentLoaded', function() {
             if (module.default) {
                 const adminMapInstance = module.default(); // This calls initializeAdminMap()
                 
-                // Initialize popover integration for admin map
+                // Use native Leaflet popups instead of custom popover integration
+                // The improved popup styling is handled in map.css
+                
+                // Initialize accessibility enhancer for admin map
                 if (adminMapInstance && adminMapInstance.map) {
-                    import('./components/compound/map-popover-integration.js').then(integrationModule => {
-                        window.adminMapPopoverIntegration = new integrationModule.MapPopoverIntegration(adminMapInstance.map, {
-                            usePopover: true,
-                            useSheet: true,
-                            sheetSide: 'right',
-                            sheetSize: 'xl'
-                        });
-                        
-                        // Initialize accessibility enhancer for admin map
-                        import('./components/compound/map-accessibility-enhancer.js').then(accessibilityModule => {
-                            window.adminMapAccessibility = new accessibilityModule.MapAccessibilityEnhancer(
-                                adminMapInstance.map, 
-                                window.adminMapPopoverIntegration
-                            );
-                        });
+                    import('./components/compound/map-accessibility-enhancer.js').then(accessibilityModule => {
+                        window.adminMapAccessibility = new accessibilityModule.MapAccessibilityEnhancer(
+                            adminMapInstance.map,
+                            null // No popover integration
+                        );
                     });
                 }
             }

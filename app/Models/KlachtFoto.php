@@ -13,6 +13,11 @@ class KlachtFoto extends Model
 
     protected $table = 'klacht_fotos';
 
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array<int, string>
+     */
     protected $fillable = [
         'klacht_id',
         'bestandsnaam',

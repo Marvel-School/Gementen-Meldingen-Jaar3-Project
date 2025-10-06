@@ -28,9 +28,9 @@ class AdminMiddleware
                 ->with('error', 'U heeft geen toegang tot het admin panel.');
         }
 
-        // Check session timeout (30 minutes = 1800 seconds)
+        // Check session timeout
         $lastActivity = $request->session()->get('last_activity', time());
-        $sessionTimeout = 30 * 60; // 30 minutes in seconds
+        $sessionTimeout = config('session.admin_timeout', 1800); // Default: 30 minutes
         
         if (time() - $lastActivity > $sessionTimeout) {
             Auth::logout();

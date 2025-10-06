@@ -6,19 +6,24 @@ use App\Http\Requests\NotitieRequest;
 use App\Http\Requests\StatusUpdateRequest;
 use App\Models\AdminNotitie;
 use App\Models\Klacht;
+use App\Repositories\KlachtRepositoryInterface;
 use App\Services\CacheService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\View\View;
 use Illuminate\Support\Facades\Response;
-use Illuminate\Support\Facades\Cache;
 use Carbon\Carbon;
 
 class AdminController extends Controller
 {
+    public function __construct(
+        protected KlachtRepositoryInterface $klachtRepository
+    ) {}
+
     /**
      * Show the admin dashboard with statistics and recent complaints.
      */
-    public function dashboard(Request $request)
+    public function dashboard(Request $request): View
     {
         // Use cached statistics if no filters are applied
         $hasFilters = $request->filled(['search', 'status', 'categorie']);
@@ -26,53 +31,13 @@ class AdminController extends Controller
         if (!$hasFilters) {
             $statistics = CacheService::getDashboardStatistics();
         } else {
-            // Calculate real statistics from database when filters are applied
-            $statistics = [
-                'total' => Klacht::nietGearchiveerd()->count(),
-                'nieuw' => Klacht::nietGearchiveerd()->where('status', 'open')->count(),
-                'in_behandeling' => Klacht::nietGearchiveerd()->where('status', 'in_behandeling')->count(),
-                'opgelost' => Klacht::nietGearchiveerd()->where('status', 'gesloten')->count(),
-            ];
+            // Calculate real statistics from repository when filters are applied
+            $statistics = $this->klachtRepository->getStatistics();
         }
 
-        // Build optimized query for complaints list
-        $query = Klacht::nietGearchiveerd()->forDashboard();
-
-        // Handle search functionality
-        if ($request->filled('search')) {
-            $search = $request->input('search');
-            $query->where(function($q) use ($search) {
-                $q->where('beschrijving', 'like', "%{$search}%")
-                  ->orWhere('naam', 'like', "%{$search}%")
-                  ->orWhere('email', 'like', "%{$search}%")
-                  ->orWhere('adres', 'like', "%{$search}%")
-                  ->orWhere('id', 'like', "%{$search}%");
-            });
-        }
-
-        // Handle status filtering
-        if ($request->filled('status')) {
-            $status = $request->input('status');
-            // Map view status names to database status names
-            $statusMap = [
-                'nieuw' => 'open',
-                'in_behandeling' => 'in_behandeling',
-                'opgelost' => 'gesloten',
-                'gesloten' => 'gesloten'
-            ];
-            
-            if (isset($statusMap[$status])) {
-                $query->where('status', $statusMap[$status]);
-            }
-        }
-
-        // Handle category filtering
-        if ($request->filled('categorie')) {
-            $query->where('categorie', $request->input('categorie'));
-        }
-
-        // Get paginated results
-        $klachten = $query->orderBy('created_at', 'desc')->paginate(15);
+        // Get complaints using repository
+        $filters = $request->only(['search', 'status', 'categorie']);
+        $klachten = $this->klachtRepository->findActive($filters, 15);
 
         return view('admin.dashboard', compact(
             'statistics',
@@ -83,44 +48,43 @@ class AdminController extends Controller
     /**
      * Show the map view with all complaints.
      */
-    public function kaart()
+    public function kaart(): View
     {
         return view('admin.kaart');
     }
 
     /**
      * API endpoint to get complaint markers for the map.
+     * 
+     * @return \Illuminate\Http\JsonResponse
      */
-    public function getKlachtenMarkers()
+    public function getKlachtenMarkers(): \Illuminate\Http\JsonResponse
     {
         $klachten = CacheService::getMapMarkers();
-
-        // Return the raw data that JavaScript expects
-        $markers = $klachten->map(function ($klacht) {
-            return [
-                'id' => $klacht->id,
-                'naam' => $klacht->naam,
-                'categorie' => $klacht->categorie,
-                'beschrijving' => $klacht->beschrijving,
-                'status' => $klacht->status,
-                'latitude' => (float) $klacht->latitude,
-                'longitude' => (float) $klacht->longitude,
-                'created_at' => $klacht->created_at->toISOString(),
-                'adres' => $klacht->adres
-            ];
-        });
-
-        return response()->json($markers);
+        
+        // Return collection without wrapping in 'data' key for backward compatibility
+        return response()->json(
+            \App\Http\Resources\KlachtMarkerResource::collection($klachten)->resolve()
+        );
     }
 
     /**
      * Show detailed view of a specific complaint.
      */
-    public function klachtDetail($id)
+    public function klachtDetail(int $id): View
     {
-        $klacht = Klacht::nietGearchiveerd()
-            ->forDetail()
-            ->findOrFail($id);
+        $klacht = $this->klachtRepository->findActiveById($id);
+        
+        if (!$klacht) {
+            abort(404);
+        }
+
+        // Load relationships
+        $klacht->load([
+            'fotos:id,klacht_id,bestandsnaam,originele_naam,created_at',
+            'notities:id,klacht_id,user_id,notitie,created_at',
+            'notities.user:id,name'
+        ]);
 
         return view('admin.klacht.show', compact('klacht'));
     }
@@ -128,16 +92,20 @@ class AdminController extends Controller
     /**
      * Update the status of a complaint.
      */
-    public function updateStatus(StatusUpdateRequest $request, $id)
+    public function updateStatus(StatusUpdateRequest $request, int $id): RedirectResponse
     {
-        $klacht = Klacht::nietGearchiveerd()->findOrFail($id);
+        $klacht = $this->klachtRepository->findActiveById($id);
         
-        $klacht->update([
+        if (!$klacht) {
+            abort(404);
+        }
+        
+        // Authorize the action
+        $this->authorize('update', $klacht);
+        
+        $this->klachtRepository->update($klacht, [
             'status' => $request->validated()['status']
         ]);
-
-        // Clear relevant caches when status changes
-        CacheService::clearComplaintCaches();
 
         return redirect()
             ->route('admin.klacht.detail', $id)
@@ -147,7 +115,7 @@ class AdminController extends Controller
     /**
      * Add a new admin note to a complaint.
      */
-    public function addNotitie(NotitieRequest $request)
+    public function addNotitie(NotitieRequest $request): RedirectResponse
     {
         $validated = $request->validated();
         
@@ -157,9 +125,6 @@ class AdminController extends Controller
             'user_id' => auth()->id()
         ]);
 
-        // Clear dashboard cache as note count may have changed
-        CacheService::clearStatisticsCache();
-
         return redirect()
             ->route('admin.klacht.detail', $validated['klacht_id'])
             ->with('success', 'Notitie succesvol toegevoegd.');
@@ -168,16 +133,18 @@ class AdminController extends Controller
     /**
      * Archive a complaint (soft delete).
      */
-    public function archiveKlacht($id)
+    public function archiveKlacht(int $id): RedirectResponse
     {
-        $klacht = Klacht::nietGearchiveerd()->findOrFail($id);
+        $klacht = $this->klachtRepository->findActiveById($id);
         
-        $klacht->update([
-            'archived_at' => now()
-        ]);
-
-        // Clear caches when archiving
-        CacheService::clearComplaintCaches();
+        if (!$klacht) {
+            abort(404);
+        }
+        
+        // Authorize the action
+        $this->authorize('archive', $klacht);
+        
+        $this->klachtRepository->archive($klacht);
 
         return redirect()
             ->route('admin.dashboard')
@@ -187,9 +154,12 @@ class AdminController extends Controller
     /**
      * Permanently delete a complaint with confirmation.
      */
-    public function deleteKlacht($id)
+    public function deleteKlacht(int $id): RedirectResponse
     {
         $klacht = Klacht::findOrFail($id);
+        
+        // Authorize the action
+        $this->authorize('delete', $klacht);
         
         // Delete associated photos from storage
         foreach ($klacht->fotos as $foto) {
@@ -198,11 +168,8 @@ class AdminController extends Controller
             }
         }
         
-        // Delete the complaint and all related data (cascade)
-        $klacht->delete();
-
-        // Clear caches when deleting
-        CacheService::clearComplaintCaches();
+        // Delete the complaint using repository
+        $this->klachtRepository->delete($klacht);
 
         return redirect()
             ->route('admin.dashboard')
@@ -211,9 +178,15 @@ class AdminController extends Controller
 
     /**
      * Export complaints data to CSV for GDPR compliance and data portability.
+     * 
+     * @param Request $request
+     * @return \Symfony\Component\HttpFoundation\StreamedResponse|\Illuminate\Http\JsonResponse
      */
     public function exportData(Request $request)
     {
+        // Authorize the action
+        $this->authorize('exportData', Klacht::class);
+
         $request->validate([
             'format' => 'required|in:csv,json',
             'include_archived' => 'boolean',
@@ -223,35 +196,9 @@ class AdminController extends Controller
             'categorie' => 'nullable|in:straatverlichting,zwerfvuil,groenvoorziening,wegdek,overig'
         ]);
 
-        // Build query based on filters
-        $query = Klacht::with(['fotos', 'notities.user']);
-
-        // Include archived complaints if requested
-        if ($request->boolean('include_archived')) {
-            $query->withTrashed();
-        } else {
-            $query->nietGearchiveerd();
-        }
-
-        // Apply date filters
-        if ($request->filled('date_from')) {
-            $query->where('created_at', '>=', $request->date_from);
-        }
-        if ($request->filled('date_to')) {
-            $query->where('created_at', '<=', $request->date_to . ' 23:59:59');
-        }
-
-        // Apply status filter
-        if ($request->filled('status')) {
-            $query->where('status', $request->status);
-        }
-
-        // Apply category filter
-        if ($request->filled('categorie')) {
-            $query->where('categorie', $request->categorie);
-        }
-
-        $klachten = $query->orderBy('created_at', 'desc')->get();
+        // Get complaints using repository
+        $filters = $request->only(['include_archived', 'date_from', 'date_to', 'status', 'categorie']);
+        $klachten = $this->klachtRepository->getForExport($filters);
 
         $format = $request->input('format', 'csv');
         $timestamp = Carbon::now()->format('Y-m-d_H-i-s');
@@ -266,8 +213,12 @@ class AdminController extends Controller
 
     /**
      * Export data to CSV format.
+     * 
+     * @param \Illuminate\Database\Eloquent\Collection $klachten
+     * @param string $filename
+     * @return \Symfony\Component\HttpFoundation\StreamedResponse
      */
-    private function exportToCsv($klachten, $filename)
+    private function exportToCsv($klachten, string $filename)
     {
         $headers = [
             'Content-Type' => 'text/csv; charset=UTF-8',
@@ -332,8 +283,12 @@ class AdminController extends Controller
 
     /**
      * Export data to JSON format.
+     * 
+     * @param \Illuminate\Database\Eloquent\Collection $klachten
+     * @param string $filename
+     * @return \Illuminate\Http\JsonResponse
      */
-    private function exportToJson($klachten, $filename)
+    private function exportToJson($klachten, string $filename)
     {
         $data = [
             'export_info' => [

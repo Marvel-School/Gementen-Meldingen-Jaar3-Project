@@ -21,16 +21,21 @@ class KlachtRequest extends FormRequest
      */
     public function rules(): array
     {
+        $maxPhotos = config('complaints.max_photos', 3);
+        $maxPhotoSize = config('complaints.max_photo_size', 5120);
+        $allowedExtensions = implode(',', config('complaints.allowed_extensions', ['jpg', 'jpeg', 'png']));
+        $categories = implode(',', array_keys(config('complaints.categories', [])));
+
         return [
             'naam' => 'required|string|max:100',
             'email' => 'required|email|max:255',
-            'categorie' => 'required|in:straatverlichting,zwerfvuil,groenvoorziening,wegdek,overig',
+            'categorie' => "required|in:{$categories}",
             'beschrijving' => 'required|string|max:500',
             'adres' => 'nullable|string|max:255',
             'latitude' => 'nullable|numeric|between:-90,90',
             'longitude' => 'nullable|numeric|between:-180,180',
-            'fotos' => 'nullable|array|max:3',
-            'fotos.*' => 'nullable|image|mimes:jpg,jpeg,png|max:5120', // 5MB = 5120KB
+            'fotos' => "nullable|array|max:{$maxPhotos}",
+            'fotos.*' => "nullable|image|mimes:{$allowedExtensions}|max:{$maxPhotoSize}",
         ];
     }
 
@@ -73,10 +78,10 @@ class KlachtRequest extends FormRequest
             
             // Foto validatie berichten
             'fotos.array' => 'Foto\'s moeten in een geldige lijst worden verzonden.',
-            'fotos.max' => 'U kunt maximaal 3 foto\'s uploaden.',
+            'fotos.max' => 'U kunt maximaal ' . config('complaints.max_photos', 3) . ' foto\'s uploaden.',
             'fotos.*.image' => 'Elk bestand moet een afbeelding zijn.',
-            'fotos.*.mimes' => 'Foto\'s moeten in JPG of PNG formaat zijn.',
-            'fotos.*.max' => 'Elke foto mag maximaal 5MB groot zijn.',
+            'fotos.*.mimes' => 'Foto\'s moeten in ' . strtoupper(implode(', ', config('complaints.allowed_extensions', ['jpg', 'png']))) . ' formaat zijn.',
+            'fotos.*.max' => 'Elke foto mag maximaal ' . round(config('complaints.max_photo_size', 5120) / 1024, 1) . 'MB groot zijn.',
         ];
     }
 

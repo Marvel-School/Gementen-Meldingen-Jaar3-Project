@@ -21,103 +21,111 @@ We are committed to providing a welcoming and inclusive environment for all cont
 
 ### Expected Behavior
 
-- Use welcoming and inclusive language
-- Be respectful of differing viewpoints and experiences
-- Gracefully accept constructive criticism
-- Focus on what is best for the community
-- Show empathy towards other community members
+-   Use welcoming and inclusive language
+-   Be respectful of differing viewpoints and experiences
+-   Gracefully accept constructive criticism
+-   Focus on what is best for the community
+-   Show empathy towards other community members
 
 ### Unacceptable Behavior
 
-- Harassment, discrimination, or offensive comments
-- Personal attacks or trolling
-- Publishing private information without permission
-- Any conduct that would be inappropriate in a professional setting
+-   Harassment, discrimination, or offensive comments
+-   Personal attacks or trolling
+-   Publishing private information without permission
+-   Any conduct that would be inappropriate in a professional setting
 
 ## Getting Started
 
 ### Prerequisites
 
 Before contributing, ensure you have:
-- PHP 8.2 or higher
-- Composer 2.x
-- Node.js 18+
-- MySQL 8.0+ or PostgreSQL 13+
-- Git
-- Basic knowledge of Laravel framework
+
+-   PHP 8.2 or higher
+-   Composer 2.x
+-   Node.js 18+
+-   MySQL 8.0+ or PostgreSQL 13+
+-   Git
+-   Basic knowledge of Laravel framework
 
 ### Development Environment
 
 1. **Fork the repository** on GitHub
 2. **Clone your fork** locally:
-   ```bash
-   git clone https://github.com/your-username/gemeente-klachtensysteem.git
-   cd gemeente-klachtensysteem
-   ```
+
+    ```bash
+    git clone https://github.com/your-username/gemeente-klachtensysteem.git
+    cd gemeente-klachtensysteem
+    ```
 
 3. **Set up the development environment**:
-   ```bash
-   # Install PHP dependencies
-   composer install
-   
-   # Install Node.js dependencies
-   npm install
-   
-   # Copy environment file
-   cp .env.example .env
-   
-   # Generate application key
-   php artisan key:generate
-   
-   # Set up database
-   php artisan migrate
-   php artisan db:seed
-   ```
+
+    ```bash
+    # Install PHP dependencies
+    composer install
+
+    # Install Node.js dependencies
+    npm install
+
+    # Copy environment file
+    cp .env.example .env
+
+    # Generate application key
+    php artisan key:generate
+
+    # Set up database
+    php artisan migrate
+    php artisan db:seed
+    ```
 
 4. **Start development servers**:
-   ```bash
-   # Start Laravel development server
-   php artisan serve
-   
-   # Start Vite development server (in another terminal)
-   npm run dev
-   ```
+
+    ```bash
+    # Start Laravel development server
+    php artisan serve
+
+    # Start Vite development server (in another terminal)
+    npm run dev
+    ```
 
 ## Development Setup
 
 ### Branch Strategy
 
-- **main**: Production-ready code
-- **develop**: Integration branch for features
-- **feature/**: New features (`feature/complaint-categories`)
-- **bugfix/**: Bug fixes (`bugfix/file-upload-validation`)
-- **hotfix/**: Critical production fixes (`hotfix/security-patch`)
+-   **main**: Production-ready code
+-   **develop**: Integration branch for features
+-   **feature/**: New features (`feature/complaint-categories`)
+-   **bugfix/**: Bug fixes (`bugfix/file-upload-validation`)
+-   **hotfix/**: Critical production fixes (`hotfix/security-patch`)
 
 ### Workflow
 
 1. **Create a feature branch**:
-   ```bash
-   git checkout -b feature/your-feature-name
-   ```
+
+    ```bash
+    git checkout -b feature/your-feature-name
+    ```
 
 2. **Make your changes** following coding standards
 
 3. **Test your changes**:
-   ```bash
-   php artisan test
-   npm run test
-   ```
+
+    ```bash
+    php artisan test
+    npm run test
+    ```
 
 4. **Commit your changes**:
-   ```bash
-   git add .
-   git commit -m "feat: add new complaint category validation"
-   ```
+
+    ```bash
+    git add .
+    git commit -m "feat: add new complaint category validation"
+    ```
 
 5. **Push to your fork**:
-   ```bash
-   git push origin feature/your-feature-name
-   ```
+
+    ```bash
+    git push origin feature/your-feature-name
+    ```
 
 6. **Create a Pull Request** on GitHub
 
@@ -126,49 +134,55 @@ Before contributing, ensure you have:
 ### Types of Contributions
 
 #### Bug Reports
-- Use the bug report template
-- Include steps to reproduce
-- Provide expected vs actual behavior
-- Include relevant logs or screenshots
-- Test on latest version first
+
+-   Use the bug report template
+-   Include steps to reproduce
+-   Provide expected vs actual behavior
+-   Include relevant logs or screenshots
+-   Test on latest version first
 
 #### Feature Requests
-- Use the feature request template
-- Explain the use case and benefits
-- Consider backwards compatibility
-- Discuss implementation approach
+
+-   Use the feature request template
+-   Explain the use case and benefits
+-   Consider backwards compatibility
+-   Discuss implementation approach
 
 #### Code Contributions
-- Follow the coding standards
-- Include appropriate tests
-- Update documentation
-- Ensure CI passes
+
+-   Follow the coding standards
+-   Include appropriate tests
+-   Update documentation
+-   Ensure CI passes
 
 ### Pull Request Process
 
 1. **Before submitting**:
-   - Ensure all tests pass
-   - Update documentation if needed
-   - Follow commit message conventions
-   - Rebase on latest main branch
+
+    - Ensure all tests pass
+    - Update documentation if needed
+    - Follow commit message conventions
+    - Rebase on latest main branch
 
 2. **Pull Request Requirements**:
-   - Clear title and description
-   - Reference related issues
-   - Include testing instructions
-   - Screenshots for UI changes
+
+    - Clear title and description
+    - Reference related issues
+    - Include testing instructions
+    - Screenshots for UI changes
 
 3. **Review Process**:
-   - Code review by maintainers
-   - Automated testing via CI
-   - Security review for sensitive changes
-   - Performance impact assessment
+
+    - Code review by maintainers
+    - Automated testing via CI
+    - Security review for sensitive changes
+    - Performance impact assessment
 
 4. **Merge Requirements**:
-   - All CI checks passing
-   - At least one approving review
-   - No merge conflicts
-   - Documentation updated
+    - All CI checks passing
+    - At least one approving review
+    - No merge conflicts
+    - Documentation updated
 
 ## Coding Standards
 
@@ -208,44 +222,46 @@ class KlachtController extends Controller
 
 ### Laravel Best Practices
 
-- Use **Eloquent ORM** instead of raw queries
-- Implement **Form Requests** for validation
-- Use **Resource Controllers** for RESTful operations
-- Follow **Repository Pattern** for complex queries
-- Implement **Service Classes** for business logic
+-   Use **Eloquent ORM** instead of raw queries
+-   Implement **Form Requests** for validation
+-   Use **Resource Controllers** for RESTful operations
+-   Follow **Repository Pattern** for complex queries
+-   Implement **Service Classes** for business logic
 
 ### Frontend Standards
 
 #### CSS (Tailwind)
+
 ```html
 <!-- Use semantic class names -->
 <div class="bg-white shadow-sm border border-gray-200 rounded-lg p-6">
-    <h2 class="text-xl font-semibold text-gray-900 mb-4">
-        Klacht Details
-    </h2>
+    <h2 class="text-xl font-semibold text-gray-900 mb-4">Klacht Details</h2>
 </div>
 ```
 
 #### JavaScript
+
 ```javascript
 // Use modern ES6+ syntax
 const submitForm = async (formData) => {
     try {
-        const response = await fetch('/klacht/indienen', {
-            method: 'POST',
+        const response = await fetch("/klacht/indienen", {
+            method: "POST",
             body: formData,
             headers: {
-                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
-            }
+                "X-CSRF-TOKEN": document.querySelector(
+                    'meta[name="csrf-token"]'
+                ).content,
+            },
         });
-        
+
         if (!response.ok) {
-            throw new Error('Network response was not ok');
+            throw new Error("Network response was not ok");
         }
-        
+
         return await response.json();
     } catch (error) {
-        console.error('Error submitting form:', error);
+        console.error("Error submitting form:", error);
         throw error;
     }
 };
@@ -254,6 +270,7 @@ const submitForm = async (formData) => {
 ### Database Standards
 
 #### Migrations
+
 ```php
 <?php
 
@@ -278,7 +295,7 @@ return new class extends Migration
             $table->ipAddress('ip_adres');
             $table->timestamps();
             $table->softDeletes();
-            
+
             // Indexes for performance
             $table->index(['status', 'created_at']);
             $table->index(['categorie', 'status']);
@@ -305,15 +322,17 @@ type(scope): description
 ```
 
 **Types**:
-- `feat`: New feature
-- `fix`: Bug fix
-- `docs`: Documentation changes
-- `style`: Code style changes (formatting, etc.)
-- `refactor`: Code refactoring
-- `test`: Adding or updating tests
-- `chore`: Maintenance tasks
+
+-   `feat`: New feature
+-   `fix`: Bug fix
+-   `docs`: Documentation changes
+-   `style`: Code style changes (formatting, etc.)
+-   `refactor`: Code refactoring
+-   `test`: Adding or updating tests
+-   `chore`: Maintenance tasks
 
 **Examples**:
+
 ```
 feat(complaints): add photo upload validation
 fix(admin): resolve dashboard statistics calculation
@@ -342,7 +361,7 @@ class KlachtSubmissionTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        
+
         // Setup test data
         $this->admin = User::factory()->create(['role' => 'admin']);
     }
@@ -414,7 +433,7 @@ php artisan test --coverage-html coverage-report
  * @param Klacht $klacht The complaint to attach photos to
  * @param array|null $files Array of uploaded files
  * @return array Array containing uploaded files and any errors
- * 
+ *
  * @throws \Exception When file storage fails
  */
 public function processUploads(Klacht $klacht, ?array $files): array
@@ -432,16 +451,16 @@ Document all API endpoints:
  * @api {get} /admin/api/klachten Get complaint markers
  * @apiName GetComplaintMarkers
  * @apiGroup Admin
- * 
+ *
  * @apiDescription Retrieve all complaint markers for map display
- * 
+ *
  * @apiSuccess {Object[]} markers Array of complaint markers
  * @apiSuccess {Number} markers.id Complaint ID
  * @apiSuccess {Number} markers.latitude GPS latitude
  * @apiSuccess {Number} markers.longitude GPS longitude
  * @apiSuccess {String} markers.status Complaint status
  * @apiSuccess {String} markers.categorie Complaint category
- * 
+ *
  * @apiSuccessExample {json} Success Response:
  * [
  *   {
@@ -458,10 +477,11 @@ Document all API endpoints:
 ### README Updates
 
 When adding features, update:
-- Installation instructions
-- Configuration options
-- Usage examples
-- Troubleshooting section
+
+-   Installation instructions
+-   Configuration options
+-   Usage examples
+-   Troubleshooting section
 
 ## Security
 
@@ -477,16 +497,18 @@ When adding features, update:
 ### Security Review Process
 
 Security-sensitive changes require:
-- Security team review
-- Penetration testing (for major changes)
-- Documentation of security implications
-- Update of security guidelines if needed
+
+-   Security team review
+-   Penetration testing (for major changes)
+-   Documentation of security implications
+-   Update of security guidelines if needed
 
 ### Reporting Security Issues
 
 **DO NOT** create public issues for security vulnerabilities.
 
 Instead:
+
 1. Email security@gemeente.nl
 2. Include detailed description
 3. Provide steps to reproduce
@@ -497,47 +519,50 @@ Instead:
 ### Version Numbering
 
 Follow **Semantic Versioning**:
-- **MAJOR**: Breaking changes
-- **MINOR**: New features (backwards compatible)
-- **PATCH**: Bug fixes (backwards compatible)
+
+-   **MAJOR**: Breaking changes
+-   **MINOR**: New features (backwards compatible)
+-   **PATCH**: Bug fixes (backwards compatible)
 
 ### Release Checklist
 
 Before releasing:
-- [ ] All tests passing
-- [ ] Documentation updated
-- [ ] CHANGELOG.md updated
-- [ ] Security review completed
-- [ ] Performance testing done
-- [ ] Browser compatibility verified
-- [ ] Database migrations tested
+
+-   [ ] All tests passing
+-   [ ] Documentation updated
+-   [ ] CHANGELOG.md updated
+-   [ ] Security review completed
+-   [ ] Performance testing done
+-   [ ] Browser compatibility verified
+-   [ ] Database migrations tested
 
 ## Getting Help
 
 ### Resources
 
-- **Documentation**: Check the `docs/` folder
-- **Issues**: Search existing GitHub issues
-- **Discussions**: Use GitHub Discussions for questions
-- **Email**: Contact the development team
+-   **Documentation**: Check the `docs/` folder
+-   **Issues**: Search existing GitHub issues
+-   **Discussions**: Use GitHub Discussions for questions
+-   **Email**: Contact the development team
 
 ### Communication Channels
 
-- **GitHub Issues**: Bug reports and feature requests
-- **GitHub Discussions**: General questions and ideas
-- **Email**: security@gemeente.nl (security issues only)
-- **Slack**: #gemeente-klachten (internal team)
+-   **GitHub Issues**: Bug reports and feature requests
+-   **GitHub Discussions**: General questions and ideas
+-   **Email**: security@gemeente.nl (security issues only)
+-   **Slack**: #gemeente-klachten (internal team)
 
 ## Recognition
 
 Contributors will be recognized in:
-- CONTRIBUTORS.md file
-- Release notes
-- Project documentation
-- Annual contributor report
+
+-   CONTRIBUTORS.md file
+-   Release notes
+-   Project documentation
+-   Annual contributor report
 
 Thank you for contributing to the Gemeente Klachtensysteem project!
 
 ---
 
-*This document is living and will be updated as the project evolves.*
+_This document is living and will be updated as the project evolves._

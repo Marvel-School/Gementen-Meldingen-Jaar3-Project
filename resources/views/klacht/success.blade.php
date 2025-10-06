@@ -124,12 +124,43 @@
                 </div>
             </div>
 
+            <!-- Account Creation Prompt (for guests) -->
+            @guest
+                <div class="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-lg p-6 mb-6">
+                    <div class="flex items-start">
+                        <svg class="w-6 h-6 text-blue-600 mr-3 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <div class="flex-1">
+                            <h3 class="text-lg font-semibold text-blue-900 mb-2">Volg uw klacht online</h3>
+                            <p class="text-blue-800 mb-4">
+                                Maak een gratis account aan om de status van uw klachten te volgen en een overzicht te krijgen van al uw meldingen.
+                            </p>
+                            <a href="{{ route('register') }}" 
+                               class="inline-flex items-center px-4 py-2 bg-gemeente-blauw text-white rounded-md hover:bg-blue-700 transition">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
+                                </svg>
+                                Account aanmaken
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            @endguest
+
             <!-- Action Buttons -->
             <div class="flex flex-col sm:flex-row gap-4">
-                <a href="{{ route('home') }}" 
-                   class="flex-1 text-center bg-gemeente-blauw text-white px-6 py-3 rounded-md font-medium hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gemeente-blauw transition-colors duration-200">
-                    Terug naar homepage
-                </a>
+                @auth
+                    <a href="{{ route('user.dashboard') }}" 
+                       class="flex-1 text-center bg-gemeente-blauw text-white px-6 py-3 rounded-md font-medium hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gemeente-blauw transition-colors duration-200">
+                        Naar mijn klachten
+                    </a>
+                @else
+                    <a href="{{ route('home') }}" 
+                       class="flex-1 text-center bg-gemeente-blauw text-white px-6 py-3 rounded-md font-medium hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gemeente-blauw transition-colors duration-200">
+                        Terug naar homepage
+                    </a>
+                @endauth
                 <a href="{{ route('klacht.create') }}" 
                    class="flex-1 text-center bg-gray-200 text-gray-800 px-6 py-3 rounded-md font-medium hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition-colors duration-200">
                     Nieuwe klacht indienen

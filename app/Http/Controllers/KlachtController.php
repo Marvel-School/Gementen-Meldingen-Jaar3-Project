@@ -6,22 +6,23 @@ use App\Http\Requests\KlachtRequest;
 use App\Models\Klacht;
 use App\Models\KlachtFoto;
 use App\Services\KlachtFotoService;
-use App\Services\CacheService;
+use App\Services\GeocodingService;
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Log;
 
 class KlachtController extends Controller
 {
     protected KlachtFotoService $fotoService;
+    protected \App\Services\Contracts\GeocodingServiceInterface $geocodingService;
 
-    public function __construct(KlachtFotoService $fotoService)
-    {
+    public function __construct(
+        KlachtFotoService $fotoService,
+        \App\Services\Contracts\GeocodingServiceInterface $geocodingService
+    ) {
         $this->fotoService = $fotoService;
+        $this->geocodingService = $geocodingService;
     }
     /**
      * Display the complaint form
@@ -55,8 +56,8 @@ class KlachtController extends Controller
     public function store(KlachtRequest $request): RedirectResponse
     {
         try {
-            // Process GPS coordinates or geocode address
-            $coordinates = $this->processLocation($request);
+            // Process GPS coordinates or geocode address using service
+            $coordinates = $this->geocodingService->processLocation($request->validated());
             
             // Create the complaint
             $klacht = Klacht::create([
@@ -68,43 +69,38 @@ class KlachtController extends Controller
                 'latitude' => $coordinates['latitude'],
                 'longitude' => $coordinates['longitude'],
                 'status' => 'open',
-                'ip_adres' => $request->ip()
+                'ip_adres' => $request->ip(),
+                'user_id' => auth()->id() // Link to logged-in user if authenticated
             ]);
 
-            // Handle file uploads - temporarily simplified for debugging
+            // Handle file uploads using service
             if ($request->hasFile('fotos')) {
-                \Log::info('Files uploaded for klacht ' . $klacht->id, [
-                    'file_count' => count($request->file('fotos')),
-                    'file_names' => array_map(fn($file) => $file->getClientOriginalName(), $request->file('fotos'))
-                ]);
+                $result = $this->fotoService->processUploads($klacht, $request->file('fotos'));
                 
-                // Simple file storage without processing
-                foreach ($request->file('fotos') as $file) {
-                    if ($file && $file->isValid()) {
-                        $filename = time() . '_' . $file->getClientOriginalName();
-                        $path = $file->storeAs('klacht-fotos', $filename, 'public');
-                        
-                        if ($path) {
-                            KlachtFoto::create([
-                                'klacht_id' => $klacht->id,
-                                'bestandsnaam' => $filename,
-                                'originele_naam' => $file->getClientOriginalName()
-                            ]);
-                        }
-                    }
+                if (!empty($result['errors'])) {
+                    Log::warning('Some photos failed to upload', [
+                        'klacht_id' => $klacht->id,
+                        'errors' => $result['errors']
+                    ]);
                 }
             }
-
-            // Clear caches when new complaint is created
-            CacheService::clearComplaintCaches();
 
             return redirect()->route('klacht.success', ['id' => $klacht->id])
                 ->with('success', 'Uw klacht is succesvol ingediend. Wij nemen deze in behandeling.');
 
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            // Re-throw validation exceptions
+            throw $e;
+        } catch (\App\Exceptions\GeocodingException $e) {
+            Log::warning('Geocoding failed during complaint submission', [
+                'error' => $e->getMessage()
+            ]);
+            // Continue without coordinates - not critical
         } catch (\Exception $e) {
-            \Log::error('Error storing klacht: ' . $e->getMessage(), [
+            Log::error('Error storing klacht', [
                 'request_data' => $request->except(['fotos']),
-                'exception' => $e
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
             ]);
 
             return back()
@@ -129,126 +125,6 @@ class KlachtController extends Controller
         ];
 
         return view('klacht.success', compact('klacht', 'metaTags'));
-    }
-
-    /**
-     * Process location data from GPS coordinates or address
-     * 
-     * Requirements: 1.5, 1.6
-     */
-    private function processLocation(KlachtRequest $request): array
-    {
-        $result = [
-            'latitude' => null,
-            'longitude' => null,
-            'address' => null
-        ];
-
-        // If GPS coordinates are provided, use them
-        if ($request->latitude && $request->longitude) {
-            $result['latitude'] = $request->latitude;
-            $result['longitude'] = $request->longitude;
-            
-            // Try to get address from coordinates (reverse geocoding)
-            if (!$request->adres) {
-                $result['address'] = $this->reverseGeocode($request->latitude, $request->longitude);
-            } else {
-                $result['address'] = $request->adres;
-            }
-        }
-        // If only address is provided, try to geocode it
-        elseif ($request->adres) {
-            $result['address'] = $request->adres;
-            $coordinates = $this->geocodeAddress($request->adres);
-            
-            if ($coordinates) {
-                $result['latitude'] = $coordinates['latitude'];
-                $result['longitude'] = $coordinates['longitude'];
-            }
-        }
-
-        return $result;
-    }
-
-    /**
-     * Geocode an address to get coordinates using Nominatim API
-     * 
-     * Requirements: 1.6
-     */
-    private function geocodeAddress(string $address): ?array
-    {
-        try {
-            $response = Http::timeout(10)
-                ->get('https://nominatim.openstreetmap.org/search', [
-                    'q' => $address . ', Nederland',
-                    'format' => 'json',
-                    'limit' => 1,
-                    'countrycodes' => 'nl'
-                ]);
-
-            if ($response->successful() && !empty($response->json())) {
-                $data = $response->json()[0];
-                
-                return [
-                    'latitude' => (float) $data['lat'],
-                    'longitude' => (float) $data['lon']
-                ];
-            }
-        } catch (\Exception $e) {
-            \Log::warning('Geocoding failed for address: ' . $address, [
-                'error' => $e->getMessage()
-            ]);
-        }
-
-        return null;
-    }
-
-    /**
-     * Reverse geocode coordinates to get address using Nominatim API
-     * 
-     * Requirements: 1.5
-     */
-    private function reverseGeocode(float $latitude, float $longitude): ?string
-    {
-        try {
-            $response = Http::timeout(10)
-                ->get('https://nominatim.openstreetmap.org/reverse', [
-                    'lat' => $latitude,
-                    'lon' => $longitude,
-                    'format' => 'json',
-                    'countrycodes' => 'nl'
-                ]);
-
-            if ($response->successful() && !empty($response->json())) {
-                $data = $response->json();
-                
-                // Build a readable address
-                $addressParts = [];
-                
-                if (!empty($data['address']['house_number'])) {
-                    $addressParts[] = $data['address']['road'] ?? '';
-                    $addressParts[] = $data['address']['house_number'];
-                } elseif (!empty($data['address']['road'])) {
-                    $addressParts[] = $data['address']['road'];
-                }
-                
-                if (!empty($data['address']['city'])) {
-                    $addressParts[] = $data['address']['city'];
-                } elseif (!empty($data['address']['town'])) {
-                    $addressParts[] = $data['address']['town'];
-                } elseif (!empty($data['address']['village'])) {
-                    $addressParts[] = $data['address']['village'];
-                }
-
-                return implode(', ', array_filter($addressParts));
-            }
-        } catch (\Exception $e) {
-            \Log::warning('Reverse geocoding failed for coordinates: ' . $latitude . ', ' . $longitude, [
-                'error' => $e->getMessage()
-            ]);
-        }
-
-        return null;
     }
 
 
