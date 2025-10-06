@@ -5,8 +5,8 @@ namespace App\Http\Controllers;
 use App\Http\Requests\KlachtRequest;
 use App\Models\Klacht;
 use App\Models\KlachtFoto;
-use App\Services\KlachtFotoService;
-use App\Services\GeocodingService;
+use App\Services\Contracts\KlachtFotoServiceInterface;
+use App\Services\Contracts\GeocodingServiceInterface;
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
@@ -14,16 +14,10 @@ use Illuminate\Support\Facades\Log;
 
 class KlachtController extends Controller
 {
-    protected KlachtFotoService $fotoService;
-    protected \App\Services\Contracts\GeocodingServiceInterface $geocodingService;
-
     public function __construct(
-        KlachtFotoService $fotoService,
-        \App\Services\Contracts\GeocodingServiceInterface $geocodingService
-    ) {
-        $this->fotoService = $fotoService;
-        $this->geocodingService = $geocodingService;
-    }
+        protected KlachtFotoServiceInterface $fotoService,
+        protected GeocodingServiceInterface $geocodingService
+    ) {}
     /**
      * Display the complaint form
      * 

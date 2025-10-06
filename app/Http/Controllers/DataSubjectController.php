@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Klacht;
+use App\Services\Contracts\KlachtFotoServiceInterface;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Log;
@@ -10,6 +11,9 @@ use Carbon\Carbon;
 
 class DataSubjectController extends Controller
 {
+    public function __construct(
+        protected KlachtFotoServiceInterface $fotoService
+    ) {}
     /**
      * Show the data subject rights request form.
      * 
@@ -175,14 +179,8 @@ class DataSubjectController extends Controller
         $deletedPhotos = 0;
 
         foreach ($klachten as $klacht) {
-            // Delete associated photos from storage
-            foreach ($klacht->fotos as $foto) {
-                $photoPath = storage_path('app/public/klacht-fotos/' . $foto->bestandsnaam);
-                if (file_exists($photoPath)) {
-                    unlink($photoPath);
-                    $deletedPhotos++;
-                }
-            }
+            // Delete associated photos from storage using service
+            $deletedPhotos += $this->fotoService->deleteAllPhotos($klacht);
             
             // Force delete the complaint (this will cascade to photos and notes)
             $klacht->forceDelete();

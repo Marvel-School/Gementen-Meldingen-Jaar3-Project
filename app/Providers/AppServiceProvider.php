@@ -28,6 +28,21 @@ class AppServiceProvider extends ServiceProvider
             \App\Services\Contracts\GeocodingServiceInterface::class,
             \App\Services\GeocodingService::class
         );
+        
+        $this->app->bind(
+            \App\Services\Contracts\KlachtFotoServiceInterface::class,
+            \App\Services\KlachtFotoService::class
+        );
+        
+        $this->app->bind(
+            \App\Services\Contracts\CacheServiceInterface::class,
+            \App\Services\CacheService::class
+        );
+        
+        $this->app->bind(
+            \App\Services\Contracts\DataExportServiceInterface::class,
+            \App\Services\DataExportService::class
+        );
     }
 
     /**
@@ -37,5 +52,6 @@ class AppServiceProvider extends ServiceProvider
     {
         // Register model observers
         \App\Models\Klacht::observe(\App\Observers\KlachtObserver::class);
+        \App\Models\KlachtFoto::observe(\App\Observers\KlachtFotoObserver::class);
     }
 }

@@ -54,7 +54,7 @@ class AdminNotitie extends Model
     /**
      * Boot the model to set default values
      */
-    protected static function boot()
+    protected static function boot(): void
     {
         parent::boot();
 

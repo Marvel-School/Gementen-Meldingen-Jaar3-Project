@@ -4,7 +4,7 @@ namespace App\Observers;
 
 use App\Models\Klacht;
 use App\Models\KlachtStatusHistory;
-use App\Services\CacheService;
+use App\Services\Contracts\CacheServiceInterface;
 
 /**
  * Observer for Klacht model events.
@@ -14,6 +14,10 @@ use App\Services\CacheService;
  */
 class KlachtObserver
 {
+    public function __construct(
+        private readonly CacheServiceInterface $cacheService
+    ) {}
+
     /**
      * Handle the Klacht "creating" event.
      */
@@ -37,7 +41,7 @@ class KlachtObserver
         ]);
 
         // Clear caches when new complaint is created
-        CacheService::clearComplaintCaches();
+        $this->cacheService->clearComplaintCaches();
     }
 
     /**
@@ -62,7 +66,7 @@ class KlachtObserver
     public function updated(Klacht $klacht): void
     {
         // Clear caches when complaint is updated
-        CacheService::clearComplaintCaches();
+        $this->cacheService->clearComplaintCaches();
     }
 
     /**
@@ -71,7 +75,7 @@ class KlachtObserver
     public function deleted(Klacht $klacht): void
     {
         // Clear caches when complaint is deleted
-        CacheService::clearComplaintCaches();
+        $this->cacheService->clearComplaintCaches();
     }
 
     /**
@@ -80,7 +84,7 @@ class KlachtObserver
     public function restored(Klacht $klacht): void
     {
         // Clear caches when complaint is restored
-        CacheService::clearComplaintCaches();
+        $this->cacheService->clearComplaintCaches();
     }
 
     /**
@@ -89,6 +93,6 @@ class KlachtObserver
     public function forceDeleted(Klacht $klacht): void
     {
         // Clear caches when complaint is force deleted
-        CacheService::clearComplaintCaches();
+        $this->cacheService->clearComplaintCaches();
     }
 }

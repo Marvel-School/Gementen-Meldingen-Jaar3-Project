@@ -2,31 +2,36 @@
 
 namespace App\Services;
 
-use Illuminate\Support\Facades\Cache;
+use App\Services\Contracts\CacheServiceInterface;
+use Illuminate\Contracts\Cache\Repository as CacheRepository;
 use App\Models\Klacht;
 
-class CacheService
+class CacheService implements CacheServiceInterface
 {
     /**
      * Cache keys used throughout the application
      */
-    const DASHBOARD_STATISTICS = 'dashboard_statistics';
-    const MAP_MARKERS = 'map_markers';
-    const RECENT_COMPLAINTS = 'recent_complaints';
+    private const DASHBOARD_STATISTICS = 'dashboard_statistics';
+    private const MAP_MARKERS = 'map_markers';
+    private const RECENT_COMPLAINTS = 'recent_complaints';
     
     /**
      * Cache durations in seconds
      */
-    const STATISTICS_TTL = 300; // 5 minutes
-    const MAP_MARKERS_TTL = 600; // 10 minutes
-    const RECENT_COMPLAINTS_TTL = 180; // 3 minutes
+    private const STATISTICS_TTL = 300; // 5 minutes
+    private const MAP_MARKERS_TTL = 600; // 10 minutes
+    private const RECENT_COMPLAINTS_TTL = 180; // 3 minutes
+
+    public function __construct(
+        private readonly CacheRepository $cache
+    ) {}
 
     /**
      * Get or cache dashboard statistics
      */
-    public static function getDashboardStatistics(): array
+    public function getDashboardStatistics(): array
     {
-        return Cache::remember(
+        return $this->cache->remember(
             self::DASHBOARD_STATISTICS, 
             self::STATISTICS_TTL, 
             function () {
@@ -43,9 +48,9 @@ class CacheService
     /**
      * Get or cache map markers
      */
-    public static function getMapMarkers(): \Illuminate\Database\Eloquent\Collection
+    public function getMapMarkers(): \Illuminate\Database\Eloquent\Collection
     {
-        return Cache::remember(
+        return $this->cache->remember(
             self::MAP_MARKERS, 
             self::MAP_MARKERS_TTL, 
             function () {
@@ -57,11 +62,11 @@ class CacheService
     /**
      * Get or cache recent complaints for dashboard
      */
-    public static function getRecentComplaints(int $limit = 5): \Illuminate\Database\Eloquent\Collection
+    public function getRecentComplaints(int $limit = 5): \Illuminate\Database\Eloquent\Collection
     {
         $cacheKey = self::RECENT_COMPLAINTS . "_{$limit}";
         
-        return Cache::remember(
+        return $this->cache->remember(
             $cacheKey, 
             self::RECENT_COMPLAINTS_TTL, 
             function () use ($limit) {
@@ -77,52 +82,52 @@ class CacheService
     /**
      * Clear all complaint-related caches
      */
-    public static function clearComplaintCaches(): void
+    public function clearComplaintCaches(): void
     {
-        Cache::forget(self::DASHBOARD_STATISTICS);
-        Cache::forget(self::MAP_MARKERS);
+        $this->cache->forget(self::DASHBOARD_STATISTICS);
+        $this->cache->forget(self::MAP_MARKERS);
         
         // Clear recent complaints cache with different limits
         for ($i = 1; $i <= 20; $i++) {
-            Cache::forget(self::RECENT_COMPLAINTS . "_{$i}");
+            $this->cache->forget(self::RECENT_COMPLAINTS . "_{$i}");
         }
     }
 
     /**
      * Clear statistics cache only
      */
-    public static function clearStatisticsCache(): void
+    public function clearStatisticsCache(): void
     {
-        Cache::forget(self::DASHBOARD_STATISTICS);
+        $this->cache->forget(self::DASHBOARD_STATISTICS);
     }
 
     /**
      * Clear map cache only
      */
-    public static function clearMapCache(): void
+    public function clearMapCache(): void
     {
-        Cache::forget(self::MAP_MARKERS);
+        $this->cache->forget(self::MAP_MARKERS);
     }
 
     /**
      * Warm up caches by pre-loading data
      */
-    public static function warmUpCaches(): void
+    public function warmUpCaches(): void
     {
-        self::getDashboardStatistics();
-        self::getMapMarkers();
-        self::getRecentComplaints();
+        $this->getDashboardStatistics();
+        $this->getMapMarkers();
+        $this->getRecentComplaints();
     }
 
     /**
      * Get cache statistics for monitoring
      */
-    public static function getCacheStats(): array
+    public function getCacheStats(): array
     {
         return [
-            'dashboard_statistics_cached' => Cache::has(self::DASHBOARD_STATISTICS),
-            'map_markers_cached' => Cache::has(self::MAP_MARKERS),
-            'recent_complaints_cached' => Cache::has(self::RECENT_COMPLAINTS . '_5'),
+            'dashboard_statistics_cached' => $this->cache->has(self::DASHBOARD_STATISTICS),
+            'map_markers_cached' => $this->cache->has(self::MAP_MARKERS),
+            'recent_complaints_cached' => $this->cache->has(self::RECENT_COMPLAINTS . '_5'),
         ];
     }
 }

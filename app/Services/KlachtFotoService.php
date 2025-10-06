@@ -4,17 +4,19 @@ namespace App\Services;
 
 use App\Models\Klacht;
 use App\Models\KlachtFoto;
+use App\Services\Contracts\KlachtFotoServiceInterface;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Intervention\Image\ImageManager;
 use Intervention\Image\Drivers\Gd\Driver;
 
-class KlachtFotoService
+class KlachtFotoService implements KlachtFotoServiceInterface
 {
     private ImageManager $imageManager;
     
-    public function __construct()
-    {
+    public function __construct(
+        private readonly FileUploadHelper $fileHelper
+    ) {
         $this->imageManager = new ImageManager(new Driver());
     }
 
@@ -41,7 +43,7 @@ class KlachtFotoService
 
             // Validate the file
             try {
-                $validationErrors = FileUploadHelper::validateFile($file);
+                $validationErrors = $this->fileHelper->validateFile($file);
                 if (!empty($validationErrors)) {
                     $errors = array_merge($errors, $validationErrors);
                     continue;
@@ -89,12 +91,12 @@ class KlachtFotoService
     private function storeFile(Klacht $klacht, UploadedFile $file): ?KlachtFoto
     {
         // Generate secure filename and path
-        $filename = FileUploadHelper::generateSecureFilename($file);
-        $storagePath = FileUploadHelper::getStoragePath($filename);
+        $filename = $this->fileHelper->generateSecureFilename($file);
+        $storagePath = $this->fileHelper->getStoragePath($filename);
         
         // Ensure directory exists
         $disk = config('fileupload.disk', 'klacht_fotos');
-        FileUploadHelper::ensureDirectoryExists($disk, $storagePath);
+        $this->fileHelper->ensureDirectoryExists($disk, $storagePath);
 
         // Store the original image (temporarily disable processing)
         $stored = Storage::disk($disk)->putFileAs(
@@ -163,17 +165,21 @@ class KlachtFotoService
     /**
      * Delete all photos for a complaint
      */
-    public function deleteAllPhotos(Klacht $klacht): bool
+    public function deleteAllPhotos(Klacht $klacht): int
     {
+        $deletedCount = 0;
+        
         try {
             foreach ($klacht->fotos as $foto) {
-                $this->deletePhoto($foto);
+                if ($this->deletePhoto($foto)) {
+                    $deletedCount++;
+                }
             }
-            return true;
         } catch (\Exception $e) {
             \Log::error('Error deleting all photos for complaint ' . $klacht->id . ': ' . $e->getMessage());
-            return false;
         }
+        
+        return $deletedCount;
     }
 
     /**
@@ -216,13 +222,6 @@ class KlachtFotoService
         }
         
         $bytes = Storage::disk('klacht_fotos')->size($foto->bestandsnaam);
-        
-        if ($bytes >= 1048576) {
-            return number_format($bytes / 1048576, 2) . ' MB';
-        } elseif ($bytes >= 1024) {
-            return number_format($bytes / 1024, 2) . ' KB';
-        } else {
-            return $bytes . ' bytes';
-        }
+        return $this->fileHelper->formatFileSize($bytes);
     }
 }
