@@ -11,29 +11,12 @@ Successfully implemented a complete user authentication system for the Gemeente 
 - **resources/views/user/dashboard.blade.php** - User dashboard showing all their complaints with filters
 - **resources/views/user/klacht-detail.blade.php** - Detailed view of a single complaint
 
-### 2. Controllers (Already Created)
+### 2. Controllers
 - **app/Http/Controllers/UserAuthController.php** - Handles registration, login, logout
 - **app/Http/Controllers/UserDashboardController.php** - Manages user dashboard and complaint viewing
 
-### 3. Middleware (Already Created)
+### 3. Middleware
 - **app/Http/Middleware/UserMiddleware.php** - Protects user routes
-
-## Files Updated
-
-### 1. app/Http/Controllers/KlachtController.php
-- Added `user_id` field when creating complaints
-- Automatically links complaints to logged-in users
-- Anonymous complaints still work (user_id remains null)
-
-### 2. resources/views/klacht/success.blade.php
-- Added account creation prompt for guest users
-- Shows "Naar mijn klachten" button for authenticated users
-- Encourages users to create accounts to track their complaints
-
-### 3. resources/views/layouts/app.blade.php
-- Updated navigation to show "Mijn Klachten" for logged-in users
-- Shows "Inloggen" link for guests
-- Dynamic navigation based on authentication status
 
 ## Features Implemented
 
@@ -77,7 +60,7 @@ Successfully implemented a complete user authentication system for the Gemeente 
 - "Inloggen" for guests
 - Logout functionality in dashboard
 
-## Routes (Already Configured)
+## Routes
 
 ```php
 // Public routes
@@ -121,19 +104,6 @@ GET  /mijn/klacht/{id}    - View specific complaint
 - Users can only view their own complaints
 - Session management with "remember me" option
 
-## Testing Checklist
-
-- [ ] Register a new user account
-- [ ] Login with created account
-- [ ] Submit a complaint while logged in (should auto-link)
-- [ ] View complaint in dashboard
-- [ ] Test filters (status, category)
-- [ ] View complaint details
-- [ ] Logout functionality
-- [ ] Submit anonymous complaint (not logged in)
-- [ ] Try to access /mijn/klachten without login (should redirect)
-- [ ] Test "Create account" prompt on success page
-
 ## Next Steps (Optional Enhancements)
 
 1. **Email Verification** - Verify email addresses on registration
@@ -143,11 +113,3 @@ GET  /mijn/klacht/{id}    - View specific complaint
 5. **Profile Management** - Allow users to update their profile
 6. **Complaint History** - Show timeline of status changes
 7. **Export Complaints** - Download complaint data as PDF/CSV
-
-## Notes
-
-- Anonymous complaints are still fully supported
-- The system gracefully handles both authenticated and guest users
-- All existing functionality remains intact
-- Database migration for user_id was already run
-- Middleware is registered in bootstrap/app.php

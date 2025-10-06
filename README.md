@@ -365,6 +365,17 @@ Het systeem configureert automatisch security headers:
 - **[Admin Gebruikershandleiding](docs/admin-manual.md)** - Volledige handleiding voor het admin interface
 - **[Deployment Guide](docs/deployment-guide.md)** - Productie deployment en configuratie
 - **[Troubleshooting Guide](docs/troubleshooting.md)** - Oplossingen voor veelvoorkomende problemen
+- **[Testing Guide](docs/testing-guide.md)** - Handleiding voor het testen van de applicatie
+
+### Feature Documentatie
+
+- **[User Authentication](docs/user-authentication-feature.md)** - Gebruikersregistratie en login systeem
+- **[Status Timeline](docs/status-timeline-feature.md)** - Status wijzigingen tracking en timeline
+
+### Development Documentatie
+
+- **[Refactoring Summary](REFACTORING_SUMMARY.md)** - Overzicht van recente code verbeteringen
+- **[Migration Guide](MIGRATION_GUIDE.md)** - Handleiding voor migratie naar nieuwe structuur
 
 ### API Documentatie
 

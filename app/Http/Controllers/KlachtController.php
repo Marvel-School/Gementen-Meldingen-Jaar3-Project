@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\KlachtRequest;
 use App\Models\Klacht;
-use App\Models\KlachtFoto;
 use App\Services\Contracts\KlachtFotoServiceInterface;
 use App\Services\Contracts\GeocodingServiceInterface;
 use Illuminate\Http\Request;
@@ -16,7 +15,8 @@ class KlachtController extends Controller
 {
     public function __construct(
         protected KlachtFotoServiceInterface $fotoService,
-        protected GeocodingServiceInterface $geocodingService
+        protected GeocodingServiceInterface $geocodingService,
+        protected \App\Repositories\KlachtRepositoryInterface $klachtRepository
     ) {}
     /**
      * Display the complaint form
@@ -54,7 +54,7 @@ class KlachtController extends Controller
             $coordinates = $this->geocodingService->processLocation($request->validated());
             
             // Create the complaint
-            $klacht = Klacht::create([
+            $klacht = $this->klachtRepository->create([
                 'naam' => $request->naam,
                 'email' => $request->email,
                 'categorie' => $request->categorie,

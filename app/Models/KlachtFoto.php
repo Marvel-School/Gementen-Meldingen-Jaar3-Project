@@ -48,16 +48,5 @@ class KlachtFoto extends Model
         return route('klacht.foto.download', ['foto' => $this->id]);
     }
 
-    /**
-     * Get file size in human readable format
-     */
-    public function getFileSizeAttribute(): string
-    {
-        if (!Storage::disk('klacht_fotos')->exists($this->bestandsnaam)) {
-            return 'Onbekend';
-        }
-        
-        $bytes = Storage::disk('klacht_fotos')->size($this->bestandsnaam);
-        return app(\App\Services\FileUploadHelper::class)->formatFileSize($bytes);
-    }
+
 }

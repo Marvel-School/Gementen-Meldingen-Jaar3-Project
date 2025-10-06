@@ -666,7 +666,7 @@
                                     <x-ui.button 
                                         variant="ghost" 
                                         size="sm"
-                                        href="{{ route('admin.klacht.detail', $klacht->id) }}"
+                                        href="{{ route('admin.klacht.show', $klacht->id) }}"
                                         aria-label="Bekijk klacht #{{ $klacht->id }}"
                                     >
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

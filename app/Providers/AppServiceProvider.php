@@ -43,6 +43,11 @@ class AppServiceProvider extends ServiceProvider
             \App\Services\Contracts\DataExportServiceInterface::class,
             \App\Services\DataExportService::class
         );
+        
+        $this->app->bind(
+            \App\Services\Contracts\AdminNotitieServiceInterface::class,
+            \App\Services\AdminNotitieService::class
+        );
     }
 
     /**

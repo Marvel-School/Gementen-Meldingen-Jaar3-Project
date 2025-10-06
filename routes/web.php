@@ -83,19 +83,22 @@ Route::prefix('admin')->name('admin.')->group(function () {
     
     // Protected admin routes
     Route::middleware('admin')->group(function () {
-        Route::get('dashboard', [App\Http\Controllers\AdminController::class, 'dashboard'])->name('dashboard');
-        Route::get('kaart', [App\Http\Controllers\AdminController::class, 'kaart'])->name('kaart');
-        Route::get('api/klachten', [App\Http\Controllers\AdminController::class, 'getKlachtenMarkers'])->name('api.klachten');
+        // Dashboard routes
+        Route::get('dashboard', [App\Http\Controllers\AdminDashboardController::class, 'index'])->name('dashboard');
+        Route::get('kaart', [App\Http\Controllers\AdminDashboardController::class, 'kaart'])->name('kaart');
+        Route::get('api/klachten', [App\Http\Controllers\AdminDashboardController::class, 'getKlachtenMarkers'])->name('api.klachten');
         
-        // Klacht detail routes
-        Route::get('klacht/{id}', [App\Http\Controllers\AdminController::class, 'klachtDetail'])->name('klacht.detail');
-        Route::patch('klacht/{id}/status', [App\Http\Controllers\AdminController::class, 'updateStatus'])->name('klacht.update-status');
-        Route::post('klacht/notitie', [App\Http\Controllers\AdminController::class, 'addNotitie'])->name('klacht.add-notitie');
-        Route::patch('klacht/{id}/archive', [App\Http\Controllers\AdminController::class, 'archiveKlacht'])->name('klacht.archive');
-        Route::delete('klacht/{id}', [App\Http\Controllers\AdminController::class, 'deleteKlacht'])->name('klacht.delete');
+        // Klacht management routes
+        Route::get('klacht/{id}', [App\Http\Controllers\AdminKlachtController::class, 'show'])->name('klacht.show');
+        Route::patch('klacht/{id}/status', [App\Http\Controllers\AdminKlachtController::class, 'updateStatus'])->name('klacht.update-status');
+        Route::patch('klacht/{id}/archive', [App\Http\Controllers\AdminKlachtController::class, 'archive'])->name('klacht.archive');
+        Route::delete('klacht/{id}', [App\Http\Controllers\AdminKlachtController::class, 'destroy'])->name('klacht.delete');
+        
+        // Note management routes
+        Route::post('klacht/notitie', [App\Http\Controllers\AdminNotitieController::class, 'store'])->name('klacht.add-notitie');
         
         // Data export routes for GDPR compliance
-        Route::get('export', [App\Http\Controllers\AdminController::class, 'exportData'])->name('export.data');
+        Route::get('export', [App\Http\Controllers\AdminExportController::class, 'exportData'])->name('export.data');
         
         // Data Subject Rights Management (GDPR/AVG)
         Route::get('personal-data/export', [App\Http\Controllers\DataSubjectController::class, 'exportPersonalData'])->name('personal-data.export');

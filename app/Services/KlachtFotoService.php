@@ -217,11 +217,13 @@ class KlachtFotoService implements KlachtFotoServiceInterface
      */
     public function getFileSize(KlachtFoto $foto): string
     {
-        if (!Storage::disk('klacht_fotos')->exists($foto->bestandsnaam)) {
+        $disk = config('fileupload.disk', 'klacht_fotos');
+        
+        if (!Storage::disk($disk)->exists($foto->bestandsnaam)) {
             return 'Onbekend';
         }
         
-        $bytes = Storage::disk('klacht_fotos')->size($foto->bestandsnaam);
+        $bytes = Storage::disk($disk)->size($foto->bestandsnaam);
         return $this->fileHelper->formatFileSize($bytes);
     }
 }

@@ -54,4 +54,20 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    /**
+     * Get all complaints submitted by this user.
+     */
+    public function klachten(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Klacht::class);
+    }
+
+    /**
+     * Get all admin notes created by this user.
+     */
+    public function adminNotities(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(AdminNotitie::class);
+    }
 }
