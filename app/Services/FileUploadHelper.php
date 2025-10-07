@@ -3,15 +3,19 @@
 namespace App\Services;
 
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Contracts\Filesystem\Factory as FilesystemFactory;
 use Illuminate\Support\Str;
 
 class FileUploadHelper
 {
+    public function __construct(
+        private readonly FilesystemFactory $storage
+    ) {}
+
     /**
      * Generate a secure filename for uploaded files
      */
-    public static function generateSecureFilename(UploadedFile $file): string
+    public function generateSecureFilename(UploadedFile $file): string
     {
         $extension = $file->getClientOriginalExtension();
         $timestamp = now()->format('Y-m-d_H-i-s');
@@ -23,7 +27,7 @@ class FileUploadHelper
     /**
      * Generate a directory path based on date for organization
      */
-    public static function generateDirectoryPath(): string
+    public function generateDirectoryPath(): string
     {
         return now()->format('Y/m');
     }
@@ -31,20 +35,20 @@ class FileUploadHelper
     /**
      * Get the full storage path for a file
      */
-    public static function getStoragePath(string $filename): string
+    public function getStoragePath(string $filename): string
     {
-        $directory = self::generateDirectoryPath();
+        $directory = $this->generateDirectoryPath();
         return "{$directory}/{$filename}";
     }
 
     /**
      * Validate file type and size
      */
-    public static function validateFile(UploadedFile $file): array
+    public function validateFile(UploadedFile $file): array
     {
         $errors = [];
         $config = config('fileupload', [
-            'max_file_size' => 5120, // 5MB in KB
+            'max_file_size' => 5120,
             'allowed_mime_types' => ['image/jpeg', 'image/jpg', 'image/png'],
             'allowed_extensions' => ['jpg', 'jpeg', 'png']
         ]);
@@ -56,14 +60,14 @@ class FileUploadHelper
             $errors[] = "Bestand is te groot. Maximum grootte is {$maxSizeMB}MB.";
         }
         
-        // Check MIME type (not just extension)
+        // Check MIME type
         $allowedMimeTypes = $config['allowed_mime_types'] ?? ['image/jpeg', 'image/jpg', 'image/png'];
         if (!in_array($file->getMimeType(), $allowedMimeTypes)) {
             $allowedTypes = implode(', ', $config['allowed_extensions'] ?? ['jpg', 'jpeg', 'png']);
             $errors[] = "Alleen {$allowedTypes} bestanden zijn toegestaan.";
         }
         
-        // Additional security check - verify it's actually an image
+        // Verify it's actually an image
         $imageInfo = @getimagesize($file->getPathname());
         if ($imageInfo === false) {
             $errors[] = 'Bestand is geen geldige afbeelding.';
@@ -75,11 +79,23 @@ class FileUploadHelper
     /**
      * Create directory if it doesn't exist
      */
-    public static function ensureDirectoryExists(string $disk, string $path): void
+    public function ensureDirectoryExists(string $disk, string $path): void
     {
         $directory = dirname($path);
-        if (!Storage::disk($disk)->exists($directory)) {
-            Storage::disk($disk)->makeDirectory($directory);
+        if (!$this->storage->disk($disk)->exists($directory)) {
+            $this->storage->disk($disk)->makeDirectory($directory);
         }
+    }
+
+    /**
+     * Format file size in human readable format
+     */
+    public function formatFileSize(int $bytes): string
+    {
+        return match(true) {
+            $bytes >= 1048576 => number_format($bytes / 1048576, 2) . ' MB',
+            $bytes >= 1024 => number_format($bytes / 1024, 2) . ' KB',
+            default => $bytes . ' bytes'
+        };
     }
 }

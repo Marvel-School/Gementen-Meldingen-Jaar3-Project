@@ -23,13 +23,10 @@ class AdminAuthController extends Controller
     /**
      * Handle admin login request.
      */
-    public function login(Request $request)
+    public function login(\App\Http\Requests\AdminLoginRequest $request)
     {
-        $request->validate([
-            'email' => 'required|email',
-            'password' => 'required',
-        ]);
 
+        $validated = $request->validated();
         $credentials = $request->only('email', 'password');
         $remember = $request->boolean('remember');
 

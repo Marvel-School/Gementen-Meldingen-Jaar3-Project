@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'geocoding' => [
+        'base_url' => env('GEOCODING_BASE_URL', 'https://nominatim.openstreetmap.org'),
+        'timeout' => env('GEOCODING_TIMEOUT', 10),
+    ],
+
 ];

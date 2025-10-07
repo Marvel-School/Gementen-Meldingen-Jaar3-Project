@@ -76,6 +76,23 @@
                     'current' => request()->routeIs('privacy')
                 ]
             ];
+
+            // Add user-specific navigation items
+            if (Auth::check()) {
+                $navigationItems[] = [
+                    'text' => 'Mijn Klachten',
+                    'href' => route('user.dashboard'),
+                    'label' => 'Bekijk uw klachten',
+                    'current' => request()->routeIs('user.*')
+                ];
+            } else {
+                $navigationItems[] = [
+                    'text' => 'Inloggen',
+                    'href' => route('login'),
+                    'label' => 'Log in op uw account',
+                    'current' => request()->routeIs('login')
+                ];
+            }
         @endphp
         
         <x-ui.navigation-menu 

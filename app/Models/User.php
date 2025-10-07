@@ -15,19 +15,27 @@ class User extends Authenticatable
     /**
      * The attributes that are mass assignable.
      *
-     * @var list<string>
+     * @var array<int, string>
      */
     protected $fillable = [
         'name',
         'email',
         'password',
-        'role',
+    ];
+
+    /**
+     * The attributes that aren't mass assignable.
+     *
+     * @var array<int, string>
+     */
+    protected $guarded = [
+        'role', // Prevent mass assignment of role for security
     ];
 
     /**
      * The attributes that should be hidden for serialization.
      *
-     * @var list<string>
+     * @var array<int, string>
      */
     protected $hidden = [
         'password',
@@ -45,5 +53,21 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * Get all complaints submitted by this user.
+     */
+    public function klachten(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Klacht::class);
+    }
+
+    /**
+     * Get all admin notes created by this user.
+     */
+    public function adminNotities(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(AdminNotitie::class);
     }
 }

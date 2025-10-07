@@ -98,7 +98,7 @@ class FormValidator {
         this.clearFieldVisualError(fieldName);
     }
 
-    handleSubmit(event) {
+    async handleSubmit(event) {
         event.preventDefault();
         
         const isFormValid = this.validateAll();
@@ -106,9 +106,9 @@ class FormValidator {
         if (isFormValid) {
             // Show confirmation dialog if configured
             if (this.options.confirmSubmission) {
-                const confirmed = confirm(
+                const confirmed = await this.showConfirmDialog(
                     this.options.confirmationMessage || 
-                    'Weet u zeker dat u dit formulier wilt verzenden?'
+                    'Weet u zeker dat u deze klacht wilt indienen? Na verzending kunt u de klacht niet meer wijzigen.'
                 );
                 
                 if (!confirmed) {
@@ -127,6 +127,30 @@ class FormValidator {
         }
         
         return false;
+    }
+
+    async showConfirmDialog(message) {
+        // Dynamically import the dialog component
+        try {
+            const { confirm } = await import('./components/ui/dialog.js');
+            
+            return await confirm({
+                title: 'Klacht Indienen',
+                description: message,
+                confirmText: 'Ja, Indienen',
+                cancelText: 'Annuleren',
+                variant: 'default',
+                icon: `
+                    <svg class="w-16 h-16 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                `
+            });
+        } catch (error) {
+            console.error('Failed to load dialog component:', error);
+            // Fallback to native confirm
+            return window.confirm(message);
+        }
     }
 
     addRule(fieldName, rule) {

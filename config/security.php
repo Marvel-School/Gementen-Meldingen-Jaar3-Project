@@ -11,12 +11,12 @@ return [
     */
     'rate_limiting' => [
         'complaints' => [
-            'max_attempts' => env('RATE_LIMIT_COMPLAINTS_MAX', 5),
-            'decay_minutes' => env('RATE_LIMIT_COMPLAINTS_DECAY', 60),
+            'max_attempts' => (int) env('RATE_LIMIT_COMPLAINTS_MAX', 5),
+            'decay_minutes' => (int) env('RATE_LIMIT_COMPLAINTS_DECAY', 60),
         ],
         'login' => [
-            'max_attempts' => env('RATE_LIMIT_LOGIN_MAX', 5),
-            'decay_minutes' => env('RATE_LIMIT_LOGIN_DECAY', 15),
+            'max_attempts' => (int) env('RATE_LIMIT_LOGIN_MAX', 5),
+            'decay_minutes' => (int) env('RATE_LIMIT_LOGIN_DECAY', 15),
         ],
     ],
 
@@ -29,12 +29,12 @@ return [
     |
     */
     'abuse_detection' => [
-        'rapid_fire_threshold' => env('ABUSE_RAPID_FIRE_THRESHOLD', 10),
-        'rapid_fire_window' => env('ABUSE_RAPID_FIRE_WINDOW', 60), // seconds
-        'temporary_block_threshold' => env('ABUSE_TEMP_BLOCK_THRESHOLD', 20),
-        'temporary_block_window' => env('ABUSE_TEMP_BLOCK_WINDOW', 300), // 5 minutes
-        'temporary_block_duration' => env('ABUSE_TEMP_BLOCK_DURATION', 3600), // 1 hour
-        'max_input_length' => env('ABUSE_MAX_INPUT_LENGTH', 10000),
+        'rapid_fire_threshold' => (int) env('ABUSE_RAPID_FIRE_THRESHOLD', 10),
+        'rapid_fire_window' => (int) env('ABUSE_RAPID_FIRE_WINDOW', 60), // seconds
+        'temporary_block_threshold' => (int) env('ABUSE_TEMP_BLOCK_THRESHOLD', 20),
+        'temporary_block_window' => (int) env('ABUSE_TEMP_BLOCK_WINDOW', 300), // 5 minutes
+        'temporary_block_duration' => (int) env('ABUSE_TEMP_BLOCK_DURATION', 3600), // 1 hour
+        'max_input_length' => (int) env('ABUSE_MAX_INPUT_LENGTH', 10000),
     ],
 
     /*
@@ -46,8 +46,8 @@ return [
     |
     */
     'privacy' => [
-        'ip_hash_after_days' => env('PRIVACY_IP_HASH_DAYS', 30),
-        'data_retention_months' => env('PRIVACY_DATA_RETENTION_MONTHS', 6),
+        'ip_hash_after_days' => (int) env('PRIVACY_IP_HASH_DAYS', 30),
+        'data_retention_months' => (int) env('PRIVACY_DATA_RETENTION_MONTHS', 6),
     ],
 
     /*

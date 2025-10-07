@@ -31,8 +31,8 @@ class LocationManager {
 
             const defaultOptions = {
                 enableHighAccuracy: true,
-                timeout: 15000,
-                maximumAge: 300000 // 5 minutes
+                timeout: 30000, // Increased to 30 seconds for better accuracy
+                maximumAge: 0 // Always get fresh location, don't use cached
             };
 
             const finalOptions = { ...defaultOptions, ...options };

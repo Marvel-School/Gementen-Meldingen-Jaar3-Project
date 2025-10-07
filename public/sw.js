@@ -1,34 +1,19 @@
 /**
- * Enhanced Service Worker for Gemeente Klachtensysteem
- * Provides optimized caching, offline functionality, and performance monitoring
+ * Service Worker for Gemeente Klachtensysteem
+ * Provides offline functionality and caching for better performance
  */
 
-const CACHE_NAME = 'gemeente-klachten-v2';
-const STATIC_CACHE = 'static-v2';
-const DYNAMIC_CACHE = 'dynamic-v2';
-const IMAGE_CACHE = 'images-v2';
-const API_CACHE = 'api-v2';
-
-// Cache versioning for updates
-const CACHE_VERSION = '2.0.0';
+const CACHE_NAME = 'gemeente-klachten-v4';
+const STATIC_CACHE = 'static-v4';
+const DYNAMIC_CACHE = 'dynamic-v4';
 
 // Assets to cache immediately
 const STATIC_ASSETS = [
     '/',
     '/klacht/create',
     '/manifest.json',
-    '/build/assets/app.css',
-    '/build/assets/app.js',
-    '/offline.html'
+    // Add critical CSS and JS files here when built
 ];
-
-// Cache strategies configuration
-const CACHE_STRATEGIES = {
-    static: { maxAge: 7 * 24 * 60 * 60 * 1000 }, // 7 days
-    dynamic: { maxAge: 24 * 60 * 60 * 1000 }, // 1 day
-    images: { maxAge: 30 * 24 * 60 * 60 * 1000 }, // 30 days
-    api: { maxAge: 5 * 60 * 1000 } // 5 minutes
-};
 
 // Install event - cache static assets
 self.addEventListener('install', event => {
@@ -89,6 +74,19 @@ self.addEventListener('fetch', event => {
     
     // Skip API routes (they need fresh data)
     if (url.pathname.startsWith('/api')) {
+        return;
+    }
+    
+    // NEVER cache build assets (CSS/JS) - always fetch fresh from network
+    if (url.pathname.includes('/build/')) {
+        event.respondWith(
+            fetch(request, {
+                cache: 'no-store'
+            }).catch(() => {
+                // Only use cache as absolute last resort if network fails
+                return caches.match(request);
+            })
+        );
         return;
     }
     

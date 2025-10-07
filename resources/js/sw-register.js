@@ -3,36 +3,17 @@
  * Registers the service worker for offline functionality and caching
  */
 
-// Register service worker if supported
+// Service Worker DISABLED to prevent caching issues during development
+// Unregister any existing service workers
 if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js')
-            .then(registration => {
-                console.log('Service Worker registered successfully:', registration.scope);
-                
-                // Check for updates
-                registration.addEventListener('updatefound', () => {
-                    const newWorker = registration.installing;
-                    
-                    newWorker.addEventListener('statechange', () => {
-                        if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                            // New version available
-                            showUpdateNotification();
-                        }
-                    });
-                });
-            })
-            .catch(error => {
-                console.log('Service Worker registration failed:', error);
+    navigator.serviceWorker.getRegistrations().then(function(registrations) {
+        for(let registration of registrations) {
+            registration.unregister().then(function(success) {
+                console.log('Service Worker unregistered:', success);
             });
-    });
-
-    // Listen for service worker messages
-    navigator.serviceWorker.addEventListener('message', event => {
-        if (event.data && event.data.type === 'CACHE_UPDATED') {
-            console.log('Cache updated:', event.data.payload);
         }
     });
+    console.log('Service Worker disabled - all registrations removed');
 }
 
 /**

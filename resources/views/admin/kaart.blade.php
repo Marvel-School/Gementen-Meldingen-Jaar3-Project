@@ -13,19 +13,28 @@
     .admin-map-container {
         height: calc(100vh - 120px);
         position: relative;
+        display: flex;
+        gap: 1rem;
+        padding: 1rem;
     }
     
     .map-controls {
-        position: absolute;
-        top: 10px;
-        right: 10px;
-        z-index: 500;
+        flex-shrink: 0;
+        width: 300px;
         background: white;
         border-radius: 0.5rem;
         box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
         padding: 1rem;
-        max-width: 300px;
-        pointer-events: auto;
+        max-height: calc(100vh - 140px);
+        overflow-y: auto;
+    }
+    
+    .map-wrapper {
+        flex: 1;
+        position: relative;
+        border-radius: 0.5rem;
+        overflow: hidden;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
     }
     
     .status-filter {
@@ -92,17 +101,26 @@
         margin-bottom: 1rem;
     }
     
+    #admin-map {
+        width: 100%;
+        height: 100%;
+        min-height: 500px;
+    }
+    
     @media (max-width: 768px) {
         .admin-map-container {
-            height: calc(100vh - 200px);
+            flex-direction: column;
+            height: auto;
+            min-height: calc(100vh - 140px);
         }
         
         .map-controls {
-            position: relative;
-            top: auto;
-            right: auto;
-            margin-bottom: 1rem;
-            max-width: none;
+            width: 100%;
+            max-height: none;
+        }
+        
+        .map-wrapper {
+            min-height: 400px;
         }
         
         .map-stats {
@@ -114,7 +132,7 @@
 
 @section('content')
 <div class="admin-map-container">
-    <!-- Map Controls -->
+    <!-- Map Controls Sidebar -->
     <div class="map-controls">
         <h3 class="text-sm font-semibold text-gray-900 mb-3">Kaart Filters</h3>
         
@@ -191,8 +209,8 @@
         </div>
     </div>
 
-    <!-- Map -->
-    <div class="map-container">
+    <!-- Map Wrapper -->
+    <div class="map-wrapper">
         <div id="admin-map"></div>
     </div>
 </div>

@@ -5,6 +5,8 @@ use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\KlachtController;
 use App\Http\Controllers\KlachtFotoController;
+use App\Http\Controllers\UserAuthController;
+use App\Http\Controllers\UserDashboardController;
 
 // Public Routes
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -27,7 +29,30 @@ Route::get('/examples/complaint-form', function () {
     return view('examples.complaint-form-with-select');
 })->name('examples.complaint-form');
 
-// Complaint Routes
+// Public User Authentication Routes
+Route::get('/registreren', [UserAuthController::class, 'showRegistrationForm'])
+    ->middleware('csp')
+    ->name('register');
+Route::post('/registreren', [UserAuthController::class, 'register'])
+    ->middleware('csp');
+
+Route::get('/inloggen', [UserAuthController::class, 'showLoginForm'])
+    ->middleware('csp')
+    ->name('login');
+Route::post('/inloggen', [UserAuthController::class, 'login'])
+    ->middleware('csp');
+
+Route::post('/uitloggen', [UserAuthController::class, 'logout'])
+    ->middleware('csp')
+    ->name('logout');
+
+// User Dashboard Routes (Protected)
+Route::middleware(['user', 'csp'])->prefix('mijn')->name('user.')->group(function () {
+    Route::get('/klachten', [UserDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/klacht/{id}', [UserDashboardController::class, 'show'])->name('klacht.show');
+});
+
+// Complaint Routes (Anonymous or Authenticated)
 Route::get('/klacht/indienen', [KlachtController::class, 'create'])
     ->middleware('csp')
     ->name('klacht.create');
@@ -36,9 +61,14 @@ Route::post('/klacht/indienen', [KlachtController::class, 'store'])
     ->name('klacht.store');
 Route::get('/klacht/success/{id}', [KlachtController::class, 'success'])->name('klacht.success');
 
-// Photo serving routes (secure access)
+// Photo serving routes (secure access) - using route model binding
 Route::get('/klacht/foto/{foto}', [KlachtFotoController::class, 'show'])->name('klacht.foto');
 Route::get('/klacht/foto/{foto}/download', [KlachtFotoController::class, 'download'])->name('klacht.foto.download');
+
+// Custom route model binding for active complaints
+Route::bind('activeKlacht', function ($value) {
+    return \App\Models\Klacht::nietGearchiveerd()->findOrFail($value);
+});
 
 // Admin Authentication Routes
 Route::prefix('admin')->name('admin.')->group(function () {
@@ -53,19 +83,22 @@ Route::prefix('admin')->name('admin.')->group(function () {
     
     // Protected admin routes
     Route::middleware('admin')->group(function () {
-        Route::get('dashboard', [App\Http\Controllers\AdminController::class, 'dashboard'])->name('dashboard');
-        Route::get('kaart', [App\Http\Controllers\AdminController::class, 'kaart'])->name('kaart');
-        Route::get('api/klachten', [App\Http\Controllers\AdminController::class, 'getKlachtenMarkers'])->name('api.klachten');
+        // Dashboard routes
+        Route::get('dashboard', [App\Http\Controllers\AdminDashboardController::class, 'index'])->name('dashboard');
+        Route::get('kaart', [App\Http\Controllers\AdminDashboardController::class, 'kaart'])->name('kaart');
+        Route::get('api/klachten', [App\Http\Controllers\AdminDashboardController::class, 'getKlachtenMarkers'])->name('api.klachten');
         
-        // Klacht detail routes
-        Route::get('klacht/{id}', [App\Http\Controllers\AdminController::class, 'klachtDetail'])->name('klacht.detail');
-        Route::patch('klacht/{id}/status', [App\Http\Controllers\AdminController::class, 'updateStatus'])->name('klacht.update-status');
-        Route::post('klacht/notitie', [App\Http\Controllers\AdminController::class, 'addNotitie'])->name('klacht.add-notitie');
-        Route::patch('klacht/{id}/archive', [App\Http\Controllers\AdminController::class, 'archiveKlacht'])->name('klacht.archive');
-        Route::delete('klacht/{id}', [App\Http\Controllers\AdminController::class, 'deleteKlacht'])->name('klacht.delete');
+        // Klacht management routes
+        Route::get('klacht/{id}', [App\Http\Controllers\AdminKlachtController::class, 'show'])->name('klacht.show');
+        Route::patch('klacht/{id}/status', [App\Http\Controllers\AdminKlachtController::class, 'updateStatus'])->name('klacht.update-status');
+        Route::patch('klacht/{id}/archive', [App\Http\Controllers\AdminKlachtController::class, 'archive'])->name('klacht.archive');
+        Route::delete('klacht/{id}', [App\Http\Controllers\AdminKlachtController::class, 'destroy'])->name('klacht.delete');
+        
+        // Note management routes
+        Route::post('klacht/notitie', [App\Http\Controllers\AdminNotitieController::class, 'store'])->name('klacht.add-notitie');
         
         // Data export routes for GDPR compliance
-        Route::get('export', [App\Http\Controllers\AdminController::class, 'exportData'])->name('export.data');
+        Route::get('export', [App\Http\Controllers\AdminExportController::class, 'exportData'])->name('export.data');
         
         // Data Subject Rights Management (GDPR/AVG)
         Route::get('personal-data/export', [App\Http\Controllers\DataSubjectController::class, 'exportPersonalData'])->name('personal-data.export');

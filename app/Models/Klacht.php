@@ -15,9 +15,16 @@ class Klacht extends Model
 
     /**
      * The relationships that should always be loaded.
+     *
+     * @var array<int, string>
      */
     protected $with = [];
 
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array<int, string>
+     */
     protected $fillable = [
         'naam',
         'email',
@@ -27,9 +34,15 @@ class Klacht extends Model
         'latitude',
         'longitude',
         'status',
-        'ip_adres'
+        'ip_adres',
+        'user_id'
     ];
 
+    /**
+     * The attributes that should be cast.
+     *
+     * @var array<string, string>
+     */
     protected $casts = [
         'latitude' => 'decimal:8',
         'longitude' => 'decimal:8',
@@ -55,32 +68,45 @@ class Klacht extends Model
     }
 
     /**
+     * Get status history for this klacht
+     */
+    public function statusHistory(): HasMany
+    {
+        return $this->hasMany(KlachtStatusHistory::class);
+    }
+
+    /**
+     * Get the user who submitted this klacht (if registered)
+     */
+    public function user(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    /**
      * Scope to get only open klachten
      */
-    public function scopeOpen($query)
+    public function scopeOpen($query): void
     {
-        return $query->where('status', 'open');
+        $query->where('status', 'open');
     }
 
     /**
      * Scope to get only non-archived klachten
      */
-    public function scopeNietGearchiveerd($query)
+    public function scopeNietGearchiveerd($query): void
     {
-        return $query->whereNull('archived_at');
+        $query->whereNull('archived_at');
     }
+
+
 
     /**
      * Get the human-readable status label
      */
     public function getStatusLabelAttribute(): string
     {
-        return match($this->status) {
-            'open' => 'Open',
-            'in_behandeling' => 'In behandeling',
-            'gesloten' => 'Gesloten',
-            default => 'Onbekend'
-        };
+        return \App\Enums\KlachtStatus::tryFrom($this->status)?->label() ?? 'Onbekend';
     }
 
     /**
@@ -100,17 +126,17 @@ class Klacht extends Model
     /**
      * Scope for efficient dashboard queries with counts
      */
-    public function scopeWithCounts($query)
+    public function scopeWithCounts($query): void
     {
-        return $query->withCount(['fotos', 'notities']);
+        $query->withCount(['fotos', 'notities']);
     }
 
     /**
      * Scope for map queries with minimal data
      */
-    public function scopeForMap($query)
+    public function scopeForMap($query): void
     {
-        return $query->select('id', 'naam', 'categorie', 'beschrijving', 'status', 'latitude', 'longitude', 'created_at', 'adres')
+        $query->select('id', 'naam', 'categorie', 'beschrijving', 'status', 'latitude', 'longitude', 'created_at', 'adres')
             ->whereNotNull('latitude')
             ->whereNotNull('longitude');
     }
@@ -118,18 +144,18 @@ class Klacht extends Model
     /**
      * Scope for dashboard list with optimized loading
      */
-    public function scopeForDashboard($query)
+    public function scopeForDashboard($query): void
     {
-        return $query->with(['fotos:id,klacht_id,bestandsnaam'])
+        $query->with(['fotos:id,klacht_id,bestandsnaam'])
             ->withCount(['fotos', 'notities']);
     }
 
     /**
      * Scope for detailed view with all relationships
      */
-    public function scopeForDetail($query)
+    public function scopeForDetail($query): void
     {
-        return $query->with([
+        $query->with([
             'fotos:id,klacht_id,bestandsnaam,originele_naam,created_at',
             'notities:id,klacht_id,user_id,notitie,created_at',
             'notities.user:id,name'

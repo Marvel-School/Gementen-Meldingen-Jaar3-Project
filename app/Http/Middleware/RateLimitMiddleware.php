@@ -19,8 +19,8 @@ class RateLimitMiddleware
     {
         $ip = $request->ip();
         $key = 'rate_limit_complaints_' . $ip;
-        $maxAttempts = config('security.rate_limiting.complaints.max_attempts', 5);
-        $decayMinutes = config('security.rate_limiting.complaints.decay_minutes', 60);
+        $maxAttempts = (int) config('security.rate_limiting.complaints.max_attempts', 5);
+        $decayMinutes = (int) config('security.rate_limiting.complaints.decay_minutes', 60);
 
         // Get current attempt count
         $attempts = Cache::get($key, 0);

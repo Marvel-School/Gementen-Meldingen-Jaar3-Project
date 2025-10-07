@@ -12,13 +12,25 @@ class AdminNotitie extends Model
 
     protected $table = 'admin_notities';
 
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array<int, string>
+     */
     protected $fillable = [
         'klacht_id',
         'user_id',
-        'notitie'
+        'notitie',
+        'is_public'
     ];
 
+    /**
+     * The attributes that should be cast.
+     *
+     * @var array<string, string>
+     */
     protected $casts = [
+        'is_public' => 'boolean',
         'created_at' => 'datetime',
         'updated_at' => 'datetime'
     ];
@@ -42,7 +54,7 @@ class AdminNotitie extends Model
     /**
      * Boot the model to set default values
      */
-    protected static function boot()
+    protected static function boot(): void
     {
         parent::boot();
 

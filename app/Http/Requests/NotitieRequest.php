@@ -24,7 +24,7 @@ class NotitieRequest extends FormRequest
     {
         return [
             'notitie' => 'required|string|max:1000',
-            'klacht_id' => 'required|exists:klachten,id',
+            'klacht_id' => ['required', 'exists:klachten,id', new \App\Rules\NotArchivedKlacht],
         ];
     }
 
@@ -57,22 +57,5 @@ class NotitieRequest extends FormRequest
         ];
     }
 
-    /**
-     * Configure the validator instance.
-     *
-     * @param  \Illuminate\Validation\Validator  $validator
-     * @return void
-     */
-    public function withValidator($validator)
-    {
-        $validator->after(function ($validator) {
-            // Additional validation: check if the complaint is not archived
-            if ($this->klacht_id) {
-                $klacht = \App\Models\Klacht::find($this->klacht_id);
-                if ($klacht && $klacht->archived_at) {
-                    $validator->errors()->add('klacht_id', 'Kan geen notitie toevoegen aan een gearchiveerde klacht.');
-                }
-            }
-        });
-    }
+
 }

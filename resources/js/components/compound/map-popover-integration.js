@@ -491,6 +491,8 @@ class MapPopoverIntegration {
                 data-side="${this.options.sheetSide}" 
                 data-size="${this.options.sheetSize}"
                 id="complaint-detail-sheet"
+                style="display: none;"
+                data-state="closed"
             >
                 <div data-sheet-overlay class="fixed inset-0 z-50 bg-black/80"></div>
                 <div data-sheet-content class="fixed z-50 gap-4 bg-background p-6 shadow-lg transition ease-in-out inset-y-0 right-0 h-full w-3/4 border-l sm:max-w-lg">

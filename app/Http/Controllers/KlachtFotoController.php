@@ -14,14 +14,16 @@ class KlachtFotoController extends Controller
      */
     public function show(KlachtFoto $foto)
     {
-        // Check if file exists
-        if (!Storage::disk('klacht_fotos')->exists($foto->bestandsnaam)) {
+        $disk = config('fileupload.disk', 'klacht_fotos');
+        $path = $foto->bestandsnaam;
+        
+        if (!Storage::disk($disk)->exists($path)) {
             abort(404, 'Foto niet gevonden');
         }
 
         // Get file content and MIME type
-        $fileContent = Storage::disk('klacht_fotos')->get($foto->bestandsnaam);
-        $mimeType = Storage::disk('klacht_fotos')->mimeType($foto->bestandsnaam);
+        $fileContent = Storage::disk($disk)->get($path);
+        $mimeType = Storage::disk($disk)->mimeType($path);
 
         // Return file response with appropriate headers
         return response($fileContent)
@@ -35,14 +37,16 @@ class KlachtFotoController extends Controller
      */
     public function download(KlachtFoto $foto)
     {
-        // Check if file exists
-        if (!Storage::disk('klacht_fotos')->exists($foto->bestandsnaam)) {
+        $disk = config('fileupload.disk', 'klacht_fotos');
+        $path = $foto->bestandsnaam;
+        
+        if (!Storage::disk($disk)->exists($path)) {
             abort(404, 'Foto niet gevonden');
         }
 
         // Return download response
-        return Storage::disk('klacht_fotos')->download(
-            $foto->bestandsnaam,
+        return Storage::disk($disk)->download(
+            $path,
             $foto->originele_naam
         );
     }
