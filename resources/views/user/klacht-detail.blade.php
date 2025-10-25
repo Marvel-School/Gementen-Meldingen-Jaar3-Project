@@ -17,11 +17,11 @@
 @endpush
 
 @section('content')
-<div class="min-h-screen bg-gray-50 py-8">
+<div class="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 py-8">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Back Button -->
         <div class="mb-6">
-            <a href="{{ route('user.dashboard') }}" class="inline-flex items-center text-gemeente-blauw hover:text-blue-700">
+            <a href="{{ route('user.dashboard') }}" class="inline-flex items-center text-blue-400 hover:text-blue-300">
                 <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
                 </svg>
@@ -30,53 +30,53 @@
         </div>
 
         <!-- Complaint Details -->
-        <div class="bg-white rounded-lg shadow-sm p-6 md:p-8">
+        <div class="bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-lg shadow-sm p-6 md:p-8">
             <div class="flex justify-between items-start mb-6">
                 <div>
-                    <h1 class="text-3xl font-bold text-gray-900 mb-2">Klacht #{{ $klacht->id }}</h1>
-                    <p class="text-gray-600">Ingediend op {{ $klacht->created_at->format('d-m-Y H:i') }}</p>
+                    <h1 class="text-3xl font-bold text-white mb-2">Klacht #{{ $klacht->id }}</h1>
+                    <p class="text-gray-300">Ingediend op {{ $klacht->created_at->format('d-m-Y H:i') }}</p>
                 </div>
                 @php
                     $statusColors = [
-                        'open' => 'bg-yellow-100 text-yellow-800',
-                        'in_behandeling' => 'bg-blue-100 text-blue-800',
-                        'opgelost' => 'bg-green-100 text-green-800',
-                        'gesloten' => 'bg-gray-100 text-gray-800'
+                        'open' => 'bg-yellow-900/50 text-yellow-300 border border-yellow-600/50',
+                        'in_behandeling' => 'bg-blue-900/50 text-blue-300 border border-blue-600/50',
+                        'opgelost' => 'bg-green-900/50 text-green-300 border border-green-600/50',
+                        'gesloten' => 'bg-slate-700 text-gray-300 border border-slate-600'
                     ];
                 @endphp
-                <span class="px-3 py-1 rounded-full text-sm font-medium {{ $statusColors[$klacht->status] ?? 'bg-gray-100 text-gray-800' }}">
+                <span class="px-3 py-1 rounded-full text-sm font-medium {{ $statusColors[$klacht->status] ?? 'bg-slate-700 text-gray-300 border border-slate-600' }}">
                     {{ $klacht->status_label }}
                 </span>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                 <div>
-                    <h3 class="text-sm font-medium text-gray-500 mb-1">Categorie</h3>
-                    <p class="text-lg capitalize">{{ str_replace('_', ' ', $klacht->categorie) }}</p>
+                    <h3 class="text-sm font-medium text-gray-400 mb-1">Categorie</h3>
+                    <p class="text-lg text-white capitalize">{{ str_replace('_', ' ', $klacht->categorie) }}</p>
                 </div>
 
                 @if($klacht->adres)
                 <div>
-                    <h3 class="text-sm font-medium text-gray-500 mb-1">Locatie</h3>
-                    <p class="text-lg">{{ $klacht->adres }}</p>
+                    <h3 class="text-sm font-medium text-gray-400 mb-1">Locatie</h3>
+                    <p class="text-lg text-white">{{ $klacht->adres }}</p>
                 </div>
                 @endif
             </div>
 
             <div class="mb-6">
-                <h3 class="text-sm font-medium text-gray-500 mb-2">Beschrijving</h3>
-                <p class="text-gray-900 whitespace-pre-wrap">{{ $klacht->beschrijving }}</p>
+                <h3 class="text-sm font-medium text-gray-400 mb-2">Beschrijving</h3>
+                <p class="text-gray-200 whitespace-pre-wrap">{{ $klacht->beschrijving }}</p>
             </div>
 
             @if($klacht->fotos->count() > 0)
                 <div class="mb-6">
-                    <h3 class="text-sm font-medium text-gray-500 mb-3">Foto's</h3>
+                    <h3 class="text-sm font-medium text-gray-400 mb-3">Foto's</h3>
                     <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
                         @foreach($klacht->fotos as $foto)
                             <a href="{{ $foto->url }}" target="_blank" class="group">
                                 <img src="{{ $foto->url }}" 
                                      alt="Klacht foto" 
-                                     class="w-full h-48 object-cover rounded-lg border border-gray-200 group-hover:shadow-lg transition">
+                                     class="w-full h-48 object-cover rounded-lg border border-slate-600 group-hover:shadow-lg group-hover:border-blue-500 transition">
                             </a>
                         @endforeach
                     </div>
@@ -85,17 +85,17 @@
 
             @if($klacht->latitude && $klacht->longitude)
                 <div class="mb-6">
-                    <h3 class="text-sm font-medium text-gray-500 mb-3">Locatie op kaart</h3>
+                    <h3 class="text-sm font-medium text-gray-400 mb-3">Locatie op kaart</h3>
                     <div id="complaint-map"></div>
-                    <p class="text-xs text-gray-500 mt-2">
+                    <p class="text-xs text-gray-400 mt-2">
                         Coördinaten: {{ number_format($klacht->latitude, 6) }}, {{ number_format($klacht->longitude, 6) }}
                     </p>
                 </div>
             @endif
 
             <!-- Status Timeline -->
-            <div class="border-t pt-6 mb-6">
-                <h3 class="text-lg font-semibold text-gray-900 mb-4">Status Geschiedenis</h3>
+            <div class="border-t border-slate-700 pt-6 mb-6">
+                <h3 class="text-lg font-semibold text-white mb-4">Status Geschiedenis</h3>
                 
                 @php
                     // Combine status history and public notes into timeline

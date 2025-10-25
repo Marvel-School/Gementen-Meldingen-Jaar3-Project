@@ -14,7 +14,7 @@
         height: 200px;
         width: 100%;
         border-radius: 0.5rem;
-        border: 1px solid #e5e7eb;
+        border: 1px solid hsl(var(--border));
     }
     
     .status-badge {
@@ -29,23 +29,23 @@
     }
     
     .status-nieuw {
-        background-color: #dbeafe;
-        color: #1e40af;
+        background-color: hsl(var(--info) / 0.2);
+        color: hsl(var(--info));
     }
     
     .status-in-behandeling {
-        background-color: #fef3c7;
-        color: #92400e;
+        background-color: hsl(var(--warning) / 0.2);
+        color: hsl(var(--warning-foreground));
     }
     
     .status-opgelost {
-        background-color: #d1fae5;
-        color: #065f46;
+        background-color: hsl(var(--success) / 0.2);
+        color: hsl(var(--success));
     }
     
     .status-gesloten {
-        background-color: #f3f4f6;
-        color: #374151;
+        background-color: hsl(var(--muted) / 0.5);
+        color: hsl(var(--foreground));
     }
     
     .photo-gallery {
@@ -76,7 +76,7 @@
     .photo-overlay {
         position: absolute;
         inset: 0;
-        background: rgba(0, 0, 0, 0.5);
+        background: hsl(0 0% 0% / 0.5);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -94,11 +94,11 @@
     }
     
     .note-item {
-        border-left: 4px solid #e5e7eb;
+        border-left: 4px solid hsl(var(--border));
         padding-left: 1rem;
         margin-bottom: 1rem;
         padding-bottom: 1rem;
-        border-bottom: 1px solid #f3f4f6;
+        border-bottom: 1px solid hsl(var(--muted));
     }
     
     .note-item:last-child {
@@ -108,16 +108,16 @@
     }
     
     .note-item.system {
-        border-left-color: #6b7280;
+        border-left-color: hsl(var(--muted-foreground));
     }
     
     .note-item.admin {
-        border-left-color: #003E7E;
+        border-left-color: hsl(var(--gemeente-blue));
     }
     
     .status-change-form {
-        background: #f9fafb;
-        border: 1px solid #e5e7eb;
+        background: hsl(var(--muted) / 0.3);
+        border: 1px solid hsl(var(--border));
         border-radius: 0.5rem;
         padding: 1.5rem;
     }
@@ -128,7 +128,7 @@
         left: 0;
         width: 100%;
         height: 100%;
-        background: rgba(0, 0, 0, 0.9);
+        background: hsl(0 0% 0% / 0.9);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -160,7 +160,7 @@
         position: absolute;
         top: -40px;
         right: 0;
-        background: white;
+        background: hsl(var(--background));
         border: none;
         border-radius: 50%;
         width: 32px;
@@ -171,7 +171,7 @@
         cursor: pointer;
         font-size: 18px;
         font-weight: bold;
-        color: #374151;
+        color: hsl(var(--foreground));
     }
     
     .action-buttons {
@@ -484,23 +484,21 @@ function createModernDialog(options) {
         const colors = variantColors[options.variant] || variantColors.default;
         
         dialog.innerHTML = `
-            <div class="bg-white rounded-lg shadow-2xl border border-gray-200 p-6" style="background: white; border-radius: 0.5rem; padding: 1.5rem; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);">
+            <div class="bg-white rounded-lg shadow-2xl border border-gray-200 p-6">
                 ${options.icon ? `<div class="flex justify-center mb-4">${options.icon}</div>` : ''}
                 <div class="mb-4">
-                    <h2 class="text-xl font-bold text-gray-900" style="font-size: 1.25rem; font-weight: 700; color: #111827; margin-bottom: 0.5rem;">
+                    <h2 class="text-xl font-bold text-gray-900">
                         ${options.title}
                     </h2>
                 </div>
-                <div class="mb-6 text-gray-600" style="color: #4b5563; margin-bottom: 1.5rem; line-height: 1.5;">
+                <div class="mb-6 text-gray-600">
                     ${options.description}
                 </div>
-                <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-3" style="display: flex; flex-direction: column-reverse; gap: 0.75rem;">
-                    <button class="dialog-cancel px-4 py-2 rounded-md border border-gray-300 bg-white text-gray-700 font-medium hover:bg-gray-50 transition-colors" 
-                            style="padding: 0.5rem 1rem; border-radius: 0.375rem; border: 1px solid #d1d5db; background: white; color: #374151; font-weight: 500; cursor: pointer;">
+                <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-3">
+                    <button class="dialog-cancel px-4 py-2 rounded-md border border-gray-300 bg-white text-gray-700 font-medium hover:bg-gray-50 transition-colors">
                         ${options.cancelText}
                     </button>
-                    <button class="dialog-confirm px-4 py-2 rounded-md font-medium transition-colors ${colors.bg} ${colors.hover} text-white" 
-                            style="padding: 0.5rem 1rem; border-radius: 0.375rem; background: ${options.variant === 'destructive' ? '#dc2626' : '#2563eb'}; color: white; font-weight: 500; cursor: pointer; border: none;">
+                    <button class="dialog-confirm px-4 py-2 rounded-md font-medium transition-colors ${colors.bg} ${colors.hover} text-white">
                         ${options.confirmText}
                     </button>
                 </div>

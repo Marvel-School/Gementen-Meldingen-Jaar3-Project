@@ -1,0 +1,410 @@
+/* Enhanced Theme Configuration using Design Tokens */
+
+/* Light theme (default) - High contrast for readability */
+:root {
+  /* High contrast colors for better readability */
+  --background: 0 0% 100%;  /* Pure white background */
+  --foreground: 0 0% 9%; /* Very dark text for maximum contrast */
+  
+  --card: 0 0% 100%; /* White cards */
+  --card-foreground: 0 0% 9%; /* Very dark text on cards */
+  
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 9%;
+  
+  --primary: 210 100% 25%; /* Dark blue for primary - gemeente blauw */
+  --primary-foreground: 0 0% 100%; /* White text on primary */
+  
+  --secondary: 210 40% 96%; /* Light blue secondary */
+  --secondary-foreground: 0 0% 9%; /* Dark text on secondary */
+  
+  --muted: 210 40% 96%; /* Light muted background */
+  --muted-foreground: 0 0% 35%; /* Dark gray for muted text - high contrast */
+  
+  --accent: 210 40% 96%; /* Light accent */
+  --accent-foreground: 0 0% 9%; /* Dark text on accent */
+  
+  --destructive: 0 84% 45%; /* Darker red for better contrast */
+  --destructive-foreground: 0 0% 100%;
+  
+  --border: 214 32% 85%; /* Darker border for visibility */
+  --input: 214 32% 85%; /* Darker input borders */
+  --ring: 210 100% 25%; /* Dark blue focus ring */
+  
+  --radius: 0.5rem;
+  
+  /* Success color - darker for better contrast */
+  --success: 142 76% 36%; /* Darker green */
+  --success-foreground: 0 0% 100%;
+  
+  /* Warning color - darker for better contrast */
+  --warning: 38 92% 45%; /* Darker orange */
+  --warning-foreground: 0 0% 100%;
+}
+
+/* Dark theme variables - High contrast */
+[data-theme="dark"] {
+  --background: 0 0% 8%; /* Very dark background */
+  --foreground: 0 0% 95%; /* Very light text */
+  
+  --card: 0 0% 12%; /* Dark cards */
+  --card-foreground: 0 0% 95%; /* Light text on cards */
+  
+  --popover: 0 0% 12%;
+  --popover-foreground: 0 0% 95%;
+  
+  --primary: 210 100% 60%; /* Brighter blue for dark mode */
+  --primary-foreground: 0 0% 8%;
+  
+  --secondary: 0 0% 20%; /* Dark secondary */
+  --secondary-foreground: 0 0% 95%;
+  
+  --muted: 0 0% 15%; /* Dark muted */
+  --muted-foreground: 0 0% 70%; /* Light gray for muted text - high contrast */
+  
+  --accent: 0 0% 20%; /* Dark accent */
+  --accent-foreground: 0 0% 95%;
+  
+  --destructive: 0 84% 60%; /* Brighter red for dark mode */
+  --destructive-foreground: 0 0% 8%;
+  
+  --border: 0 0% 25%; /* Lighter border for dark mode */
+  --input: 0 0% 25%;
+  --ring: 210 100% 60%; /* Bright blue focus ring */
+  
+  --success: 142 76% 55%; /* Brighter green for dark mode */
+  --success-foreground: 0 0% 8%;
+  
+  --warning: 38 92% 60%; /* Brighter orange for dark mode */
+  --warning-foreground: 0 0% 8%;
+}
+
+/* System theme preference detection */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 84% 4.9%;
+    
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    
+    --success: 142 70% 45%;
+    --success-foreground: 210 40% 98%;
+    
+    --warning: 24 100% 60%;
+    --warning-foreground: 210 40% 98%;
+  }
+}
+
+/* Smooth transitions for theme switching */
+* {
+  transition: background-color 0.2s ease-in-out, 
+              border-color 0.2s ease-in-out, 
+              color 0.2s ease-in-out;
+}
+
+/* Base styles for shadcn/ui components */
+.bg-background { background-color: hsl(var(--background)); }
+.text-foreground { color: hsl(var(--foreground)); }
+
+.bg-card { background-color: hsl(var(--card)); }
+.text-card-foreground { color: hsl(var(--card-foreground)); }
+
+.bg-popover { background-color: hsl(var(--popover)); }
+.text-popover-foreground { color: hsl(var(--popover-foreground)); }
+
+.bg-primary { background-color: hsl(var(--primary)); }
+.text-primary { color: hsl(var(--primary)); }
+.text-primary-foreground { color: hsl(var(--primary-foreground)); }
+
+.bg-secondary { background-color: hsl(var(--secondary)); }
+.text-secondary-foreground { color: hsl(var(--secondary-foreground)); }
+
+.bg-muted { background-color: hsl(var(--muted)); }
+.text-muted-foreground { color: hsl(var(--muted-foreground)); }
+
+.bg-accent { background-color: hsl(var(--accent)); }
+.text-accent-foreground { color: hsl(var(--accent-foreground)); }
+
+.bg-destructive { background-color: hsl(var(--destructive)); }
+.text-destructive { color: hsl(var(--destructive)); }
+.text-destructive-foreground { color: hsl(var(--destructive-foreground)); }
+
+.bg-success { background-color: hsl(var(--success)); }
+.text-success { color: hsl(var(--success)); }
+.text-success-foreground { color: hsl(var(--success-foreground)); }
+
+.bg-warning { background-color: hsl(var(--warning)); }
+.text-warning { color: hsl(var(--warning)); }
+.text-warning-foreground { color: hsl(var(--warning-foreground)); }
+
+.border-border { border-color: hsl(var(--border)); }
+.border-input { border-color: hsl(var(--input)); }
+
+.ring-ring { --tw-ring-color: hsl(var(--ring)); }
+
+/* Focus ring styles */
+.focus-visible\:ring-2:focus-visible {
+  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+}
+
+.focus-visible\:ring-offset-2:focus-visible {
+  --tw-ring-offset-width: 2px;
+}
+
+/* Ensure proper contrast for white text elements */
+[data-theme="dark"] .text-white {
+  color: hsl(var(--foreground));
+}
+
+/* Fix button contrast issues */
+[data-theme="dark"] .bg-primary-600 {
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+[data-theme="dark"] .hover\:bg-primary-700:hover {
+  background-color: hsl(var(--primary) / 0.9);
+}
+
+/* Ensure location button has proper contrast */
+[data-theme="dark"] button[data-gps-enabled] {
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+[data-theme="dark"] button[data-gps-enabled]:hover {
+  background-color: hsl(var(--primary) / 0.9);
+}
+
+/* Fix any remaining white text on white background issues */
+[data-theme="dark"] .text-neutral-900 {
+  color: hsl(var(--foreground));
+}
+
+[data-theme="dark"] .text-gray-900 {
+  color: hsl(var(--foreground));
+}
+
+/* Ensure form elements have proper contrast */
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+  background-color: hsl(var(--input));
+  color: hsl(var(--foreground));
+  border-color: hsl(var(--border));
+}
+
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+  color: hsl(var(--muted-foreground));
+}
+
+/* Theme toggle icon animations */
+[data-theme-toggle] svg {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Ensure proper icon visibility in theme toggle */
+[data-theme="dark"] [data-theme-toggle] .dark\:rotate-0 {
+  transform: rotate(0deg);
+}
+
+[data-theme="dark"] [data-theme-toggle] .dark\:scale-100 {
+  transform: scale(1);
+}
+
+[data-theme="dark"] [data-theme-toggle] .dark\:-rotate-90 {
+  transform: rotate(-90deg);
+}
+
+[data-theme="dark"] [data-theme-toggle] .dark\:scale-0 {
+  transform: scale(0);
+}
+
+/* Fix navigation menu contrast in dark mode */
+[data-theme="dark"] nav[data-navigation-menu] {
+  background-color: hsl(var(--card));
+  border-color: hsl(var(--border));
+}
+
+/* Ensure dropdown menus have proper contrast */
+[data-theme="dark"] [data-dropdown-menu] {
+  background-color: hsl(var(--popover));
+  color: hsl(var(--popover-foreground));
+  border-color: hsl(var(--border));
+}
+/* H
+igh Contrast Overrides for Better Readability */
+.text-foreground {
+  color: hsl(var(--foreground)) !important;
+}
+
+.text-muted-foreground {
+  color: hsl(var(--muted-foreground)) !important;
+}
+
+.bg-background {
+  background-color: hsl(var(--background)) !important;
+}
+
+.bg-card {
+  background-color: hsl(var(--card)) !important;
+}
+
+.text-card-foreground {
+  color: hsl(var(--card-foreground)) !important;
+}
+
+/* Navigation uses component-level styling from navigation-menu.blade.php */
+/* Removed global !important rules that were overriding component styles */
+
+/* Card text contrast */
+.card h1, .card h2, .card h3, .card h4, .card h5, .card h6 {
+  color: hsl(var(--card-foreground)) !important;
+}
+
+.card p, .card span, .card div {
+  color: hsl(var(--card-foreground)) !important;
+}
+
+/* Muted text should still be readable */
+.text-muted-foreground {
+  color: hsl(0 0% 35%) !important; /* Darker gray for better contrast */
+}
+
+[data-theme="dark"] .text-muted-foreground {
+  color: hsl(0 0% 70%) !important; /* Lighter gray for dark mode */
+}
+
+/* Button text contrast */
+.btn-enhanced,
+button {
+  color: hsl(var(--foreground)) !important;
+}
+
+.btn-primary-enhanced,
+.bg-primary {
+  background-color: hsl(var(--primary)) !important;
+  color: hsl(var(--primary-foreground)) !important;
+}
+
+/* Input contrast */
+input, textarea, select {
+  background-color: hsl(var(--background)) !important;
+  color: hsl(var(--foreground)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+/* Status badge contrast */
+.status-badge-enhanced {
+  font-weight: 600 !important;
+}
+
+.status-new {
+  background-color: hsl(210 100% 90%) !important;
+  color: hsl(210 100% 25%) !important;
+  border: 1px solid hsl(210 100% 25%) !important;
+}
+
+.status-in-progress {
+  background-color: hsl(38 100% 90%) !important;
+  color: hsl(38 92% 30%) !important;
+  border: 1px solid hsl(38 92% 30%) !important;
+}
+
+.status-resolved {
+  background-color: hsl(142 100% 90%) !important;
+  color: hsl(142 76% 25%) !important;
+  border: 1px solid hsl(142 76% 25%) !important;
+}
+
+/* Dark mode status badges */
+[data-theme="dark"] .status-new {
+  background-color: hsl(210 100% 20%) !important;
+  color: hsl(210 100% 80%) !important;
+  border: 1px solid hsl(210 100% 60%) !important;
+}
+
+[data-theme="dark"] .status-in-progress {
+  background-color: hsl(38 100% 20%) !important;
+  color: hsl(38 100% 80%) !important;
+  border: 1px solid hsl(38 92% 60%) !important;
+}
+
+[data-theme="dark"] .status-resolved {
+  background-color: hsl(142 100% 20%) !important;
+  color: hsl(142 100% 80%) !important;
+  border: 1px solid hsl(142 76% 60%) !important;
+}
+
+/* Ensure all headings are high contrast */
+h1, h2, h3, h4, h5, h6 {
+  color: hsl(var(--foreground)) !important;
+}
+
+/* Ensure all paragraphs are high contrast */
+p {
+  color: hsl(var(--foreground)) !important;
+}
+
+/* Links should be clearly visible */
+a {
+  color: hsl(var(--primary)) !important;
+}
+
+a:hover {
+  color: hsl(var(--primary)) !important;
+  opacity: 0.8;
+}
+
+/* Table text contrast */
+table th, table td {
+  color: hsl(var(--foreground)) !important;
+}
+
+table th {
+  background-color: hsl(var(--muted)) !important;
+  color: hsl(var(--foreground)) !important;
+  font-weight: 600 !important;
+}
+
+/* Form labels */
+label {
+  color: hsl(var(--foreground)) !important;
+  font-weight: 500 !important;
+}
+
+/* Ensure destructive elements are clearly visible */
+.text-destructive {
+  color: hsl(var(--destructive)) !important;
+}
+
+.bg-destructive {
+  background-color: hsl(var(--destructive)) !important;
+  color: hsl(var(--destructive-foreground)) !important;
+}

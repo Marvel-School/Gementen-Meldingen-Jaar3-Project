@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="nl" data-theme="dark" class="dark">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,6 +18,13 @@
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700" rel="stylesheet" />
     
+    <!-- Dark theme permanently enabled -->
+    <script>
+        // Force dark mode immediately to prevent FOUC
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.documentElement.classList.add('dark');
+    </script>
+    
     <!-- Scripts and Styles -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     
@@ -26,7 +33,7 @@
     
     @stack('styles')
 </head>
-<body class="font-sans antialiased bg-gray-50 admin-layout">
+<body class="bg-gradient-to-b from-slate-900 to-slate-800 admin-layout" data-admin-layout>
     <div id="app">
         <!-- Admin Navigation -->
         @php

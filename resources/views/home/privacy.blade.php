@@ -6,9 +6,9 @@
 
 @section('content')
 <!-- Modern Privacy Page -->
-<div class="min-h-screen bg-gradient-to-b from-gray-50 to-white">
+<div class="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800">
     <!-- Hero Header -->
-    <div class="bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 text-white py-16">
+    <div class="bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 text-white py-16">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-center mb-6">
                 <div class="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center">
@@ -33,14 +33,14 @@
     </div>
 
     <!-- Quick Navigation -->
-    <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-sm border-b border-gray-200 shadow-sm">
+    <div class="sticky top-0 z-10 bg-slate-800/95 backdrop-blur-sm border-b border-slate-700 shadow-sm">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <div class="flex items-center justify-between overflow-x-auto">
                 <div class="flex space-x-4 text-sm">
-                    <a href="#gegevens" class="text-gray-600 hover:text-blue-600 font-medium whitespace-nowrap transition-colors">📊 Gegevens</a>
-                    <a href="#rechten" class="text-gray-600 hover:text-blue-600 font-medium whitespace-nowrap transition-colors">⚖️ Uw Rechten</a>
-                    <a href="#beveiliging" class="text-gray-600 hover:text-blue-600 font-medium whitespace-nowrap transition-colors">🔒 Beveiliging</a>
-                    <a href="#contact" class="text-gray-600 hover:text-blue-600 font-medium whitespace-nowrap transition-colors">📧 Contact</a>
+                    <a href="#gegevens" class="text-gray-300 hover:text-blue-400 font-medium whitespace-nowrap transition-colors">📊 Gegevens</a>
+                    <a href="#rechten" class="text-gray-300 hover:text-blue-400 font-medium whitespace-nowrap transition-colors">⚖️ Uw Rechten</a>
+                    <a href="#beveiliging" class="text-gray-300 hover:text-blue-400 font-medium whitespace-nowrap transition-colors">🔒 Beveiliging</a>
+                    <a href="#contact" class="text-gray-300 hover:text-blue-400 font-medium whitespace-nowrap transition-colors">📧 Contact</a>
                 </div>
             </div>
         </div>
@@ -50,7 +50,7 @@
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         
         <!-- Introduction Card -->
-        <div class="bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl p-8 mb-8 border-2 border-blue-100">
+        <div class="bg-gradient-to-br from-blue-900/30 to-purple-900/30 border border-blue-600/50 rounded-2xl p-8 mb-8">
             <div class="flex items-start space-x-4">
                 <div class="flex-shrink-0">
                     <div class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center">
@@ -60,8 +60,8 @@
                     </div>
                 </div>
                 <div>
-                    <h2 class="text-2xl font-bold text-gray-900 mb-3">Inleiding</h2>
-                    <p class="text-gray-700 leading-relaxed">
+                    <h2 class="text-2xl font-bold text-white mb-3">Inleiding</h2>
+                    <p class="text-gray-300 leading-relaxed">
                         Deze privacyverklaring legt uit hoe wij omgaan met uw persoonlijke gegevens wanneer u gebruik maakt van het Gemeente Klachtensysteem. 
                         Wij respecteren uw privacy en handelen conform de Algemene Verordening Gegevensbescherming (AVG/GDPR).
                     </p>
@@ -75,7 +75,7 @@
                 <div class="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center mr-4">
                     <span class="text-2xl">📊</span>
                 </div>
-                <h2 class="text-3xl font-black text-gray-900">Welke Gegevens Verzamelen Wij?</h2>
+                <h2 class="text-3xl font-black text-white">Welke Gegevens Verzamelen Wij?</h2>
             </div>
             
             <p class="text-gray-700 mb-6 text-lg">Wij verzamelen alleen de gegevens die noodzakelijk zijn voor het behandelen van uw klacht:</p>

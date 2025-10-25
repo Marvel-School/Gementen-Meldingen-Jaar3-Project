@@ -6,28 +6,29 @@
 
 @push('styles')
 <style>
-    /* Fix input text colors */
+    /* Fix input text colors for dark theme */
     input[type="text"],
     input[type="email"],
     input[type="file"],
     select,
     textarea {
-        background-color: #ffffff !important;
-        color: #1f2937 !important;
+        background-color: hsl(0 0% 12%) !important;
+        color: hsl(0 0% 95%) !important;
+        border-color: hsl(0 0% 25%) !important;
     }
     
     /* Fix file input specifically */
     input[type="file"] {
-        background-color: #ffffff !important;
-        color: #1f2937 !important;
-        border: 2px solid #e5e7eb !important;
+        background-color: hsl(0 0% 12%) !important;
+        color: hsl(0 0% 95%) !important;
+        border: 2px solid hsl(0 0% 25%) !important;
         padding: 0.75rem !important;
         border-radius: 0.5rem !important;
     }
     
     input[type="file"]::file-selector-button {
-        background-color: #3b82f6 !important;
-        color: #ffffff !important;
+        background-color: hsl(var(--primary)) !important;
+        color: hsl(var(--primary-foreground)) !important;
         border: none !important;
         padding: 0.5rem 1rem !important;
         border-radius: 0.375rem !important;
@@ -37,29 +38,29 @@
     }
     
     input[type="file"]::file-selector-button:hover {
-        background-color: #2563eb !important;
+        background-color: hsl(var(--primary) / 0.9) !important;
     }
     
     input::placeholder,
     textarea::placeholder {
-        color: #9ca3af !important;
+        color: hsl(0 0% 60%) !important;
     }
     
     select option {
-        background-color: #ffffff !important;
-        color: #1f2937 !important;
+        background-color: hsl(0 0% 12%) !important;
+        color: hsl(0 0% 95%) !important;
     }
     
     .character-counter {
         font-size: 0.875rem;
-        color: #6b7280;
+        color: hsl(0 0% 70%);
         transition: color 0.2s ease;
     }
     .character-counter.warning {
-        color: #f59e0b;
+        color: hsl(var(--warning));
     }
     .character-counter.danger {
-        color: #ef4444;
+        color: hsl(var(--destructive));
     }
     
     .photo-preview {
@@ -73,15 +74,15 @@
         height: 100px;
         object-fit: cover;
         border-radius: 0.5rem;
-        border: 2px solid #e5e7eb;
+        border: 2px solid hsl(var(--border));
     }
     
     .photo-preview .remove-photo {
         position: absolute;
         top: -8px;
         right: -8px;
-        background: #ef4444;
-        color: #ffffff;
+        background: hsl(var(--destructive));
+        color: hsl(var(--destructive-foreground));
         border: none;
         border-radius: 50%;
         width: 24px;
@@ -100,7 +101,7 @@
     
     /* Fix label colors */
     label {
-        color: #374151 !important;
+        color: hsl(var(--foreground)) !important;
         font-weight: 600 !important;
     }
 </style>

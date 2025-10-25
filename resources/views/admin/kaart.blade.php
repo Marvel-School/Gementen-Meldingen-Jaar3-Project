@@ -10,20 +10,33 @@
       crossorigin="" />
 
 <style>
+    /* Prevent page scroll on map page */
+    body.map-page {
+        overflow: hidden;
+        height: 100vh;
+    }
+    
+    body.map-page main {
+        height: 100vh;
+        overflow: hidden;
+    }
+    
     .admin-map-container {
         height: calc(100vh - 120px);
         position: relative;
         display: flex;
         gap: 1rem;
         padding: 1rem;
+        overflow: hidden;
     }
     
     .map-controls {
         flex-shrink: 0;
         width: 300px;
-        background: white;
+        background: hsl(var(--card) / 0.5);
+        border: 1px solid hsl(var(--border) / 0.3);
         border-radius: 0.5rem;
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 4px 6px -1px hsl(var(--border) / 0.5);
         padding: 1rem;
         max-height: calc(100vh - 140px);
         overflow-y: auto;
@@ -34,7 +47,7 @@
         position: relative;
         border-radius: 0.5rem;
         overflow: hidden;
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 4px 6px -1px hsl(var(--border) / 0.3);
     }
     
     .status-filter {
@@ -42,10 +55,10 @@
         align-items: center;
         padding: 0.5rem 1rem;
         margin: 0.25rem;
-        border: 2px solid #e5e7eb;
+        border: 2px solid hsl(var(--border) / 0.5);
         border-radius: 0.5rem;
-        background: white;
-        color: #374151;
+        background: hsl(var(--primary) / 0.2);
+        color: hsl(var(--foreground));
         font-size: 0.875rem;
         font-weight: 500;
         cursor: pointer;
@@ -53,14 +66,14 @@
     }
     
     .status-filter:hover {
-        border-color: #003e7e;
-        background-color: #f0f9ff;
+        border-color: hsl(var(--primary));
+        background-color: hsl(var(--primary) / 0.3);
     }
     
     .status-filter.active {
-        border-color: #003e7e;
-        background-color: #003e7e;
-        color: white;
+        border-color: hsl(var(--primary));
+        background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary) / 0.8) 100%);
+        color: hsl(var(--primary-foreground));
     }
     
     .map-stats {
@@ -73,7 +86,8 @@
     .stat-item {
         text-align: center;
         padding: 0.5rem;
-        background: #f9fafb;
+        background: hsl(var(--primary) / 0.2);
+        border: 1px solid hsl(var(--border));
         border-radius: 0.375rem;
     }
     
@@ -81,19 +95,20 @@
         display: block;
         font-size: 1.25rem;
         font-weight: 700;
-        color: #111827;
+        color: hsl(var(--primary));
     }
     
     .stat-label {
         font-size: 0.75rem;
-        color: #6b7280;
+        color: hsl(var(--muted-foreground));
         text-transform: uppercase;
         letter-spacing: 0.05em;
     }
     
     #filter-indicator {
-        background: #fef3c7;
-        color: #92400e;
+        background: hsl(var(--warning) / 0.2);
+        color: hsl(var(--warning-foreground));
+        border: 1px solid hsl(var(--warning) / 0.5);
         padding: 0.5rem;
         border-radius: 0.375rem;
         font-size: 0.75rem;
@@ -107,34 +122,187 @@
         min-height: 500px;
     }
     
+    /* Dark mode button overrides */
+    .map-controls button[id] {
+        background: hsl(var(--primary) / 0.3) !important;
+        border: 2px solid hsl(var(--primary) / 0.5) !important;
+        color: hsl(var(--foreground)) !important;
+    }
+    
+    .map-controls button[id]:hover {
+        background: hsl(var(--primary) / 0.4) !important;
+        border-color: hsl(var(--primary)) !important;
+        color: hsl(var(--primary-foreground)) !important;
+    }
+    
+    /* Dark mode select dropdown */
+    .map-controls select {
+        background-color: hsl(var(--primary) / 0.3) !important;
+        border: 2px solid hsl(var(--primary) / 0.5) !important;
+        color: hsl(var(--foreground)) !important;
+    }
+    
+    .map-controls select:focus {
+        border-color: hsl(var(--primary-light)) !important;
+        box-shadow: 0 0 0 3px hsl(var(--primary) / 0.2) !important;
+    }
+    
+    .map-controls select option {
+        background-color: hsl(var(--card)) !important;
+        color: hsl(var(--card-foreground)) !important;
+    }
+    
+    /* Hide mobile-only elements on desktop */
+    .map-controls-header {
+        display: none;
+    }
+    
+    /* Mobile filter toggle button */
+    .filter-toggle-btn {
+        display: none;
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 1000;
+        background: hsl(var(--primary));
+        color: hsl(var(--primary-foreground));
+        border: none;
+        border-radius: 50%;
+        width: 56px;
+        height: 56px;
+        box-shadow: 0 4px 12px hsl(0 0% 0% / 0.3);
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    
+    .filter-toggle-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 16px hsl(0 0% 0% / 0.4);
+    }
+    
+    .filter-toggle-btn svg {
+        width: 24px;
+        height: 24px;
+    }
+    
     @media (max-width: 768px) {
         .admin-map-container {
             flex-direction: column;
-            height: auto;
-            min-height: calc(100vh - 140px);
+            height: 100vh;
+            min-height: 100vh;
+            padding: 0;
+            gap: 0;
+            overflow: hidden;
+        }
+        
+        .filter-toggle-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         
         .map-controls {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
             width: 100%;
-            max-height: none;
+            max-height: 100vh;
+            z-index: 999;
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+            padding: 1rem;
+            padding-top: 3.5rem;
+            border-radius: 0;
+            overflow-y: auto;
+        }
+        
+        .map-controls.active {
+            transform: translateY(0);
+        }
+        
+        .map-controls-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid hsl(var(--border));
+        }
+        
+        .map-controls-close {
+            background: hsl(var(--destructive) / 0.2);
+            color: hsl(var(--destructive-foreground));
+            border: 1px solid hsl(var(--destructive));
+            border-radius: 0.375rem;
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .map-controls-close:hover {
+            background: hsl(var(--destructive) / 0.3);
         }
         
         .map-wrapper {
-            min-height: 400px;
+            height: 100vh;
+            width: 100%;
+            flex: 1;
+        }
+        
+        .map-wrapper #map {
+            height: 100% !important;
         }
         
         .map-stats {
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+        }
+        
+        .stat-item {
+            padding: 0.75rem 0.5rem;
+        }
+        
+        .stat-number {
+            font-size: 1.5rem;
+        }
+        
+        .stat-label {
+            font-size: 0.7rem;
+        }
+        
+        .status-filter {
+            padding: 0.625rem 1rem;
+            font-size: 0.9rem;
         }
     }
+
 </style>
 @endpush
 
 @section('content')
 <div class="admin-map-container">
+    <!-- Mobile Filter Toggle Button -->
+    <button class="filter-toggle-btn" id="filter-toggle" aria-label="Open filters">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.707A1 1 0 013 7V4z"></path>
+        </svg>
+    </button>
+
     <!-- Map Controls Sidebar -->
-    <div class="map-controls">
-        <h3 class="text-sm font-semibold text-gray-900 mb-3">Kaart Filters</h3>
+    <div class="map-controls" id="map-controls">
+        <div class="map-controls-header">
+            <h3 class="text-sm font-semibold text-white">Kaart Filters</h3>
+            <button class="map-controls-close" id="filter-close">
+                <svg class="inline w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+                Sluiten
+            </button>
+        </div>
         
         <!-- Statistics -->
         <div class="map-stats">
@@ -163,7 +331,7 @@
         
         <!-- Status Filters -->
         <div class="mb-3">
-            <label class="block text-xs font-medium text-gray-700 mb-2">Status Filter</label>
+            <label class="block text-xs font-medium text-gray-300 mb-2">Status Filter</label>
             <div class="flex flex-wrap">
                 <button class="status-filter" data-status="open">Open</button>
                 <button class="status-filter" data-status="in_behandeling">In behandeling</button>
@@ -173,7 +341,7 @@
         
         <!-- Category Filter -->
         <div class="mb-3">
-            <label for="category-filter" class="block text-xs font-medium text-foreground mb-1">Categorie</label>
+            <label for="category-filter" class="block text-xs font-medium text-gray-300 mb-1">Categorie</label>
             <x-ui.select id="category-filter">
                 <option value="">Alle categorieën</option>
                 <option value="straatverlichting">Straatverlichting</option>
@@ -221,6 +389,37 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" 
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" 
         crossorigin=""></script>
+
+<script>
+    // Add map-page class to body to prevent scrolling
+    document.body.classList.add('map-page');
+    
+    // Mobile filter toggle functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const filterToggle = document.getElementById('filter-toggle');
+        const filterClose = document.getElementById('filter-close');
+        const mapControls = document.getElementById('map-controls');
+        
+        if (filterToggle && mapControls) {
+            filterToggle.addEventListener('click', function() {
+                mapControls.classList.add('active');
+            });
+            
+            filterClose.addEventListener('click', function() {
+                mapControls.classList.remove('active');
+            });
+            
+            // Close on clicking outside (only on mobile)
+            if (window.innerWidth <= 768) {
+                mapControls.addEventListener('click', function(e) {
+                    if (e.target === mapControls) {
+                        mapControls.classList.remove('active');
+                    }
+                });
+            }
+        }
+    });
+</script>
 
 {{-- The AdminMapPage class will be initialized automatically by admin-map.js --}}
 @endpush

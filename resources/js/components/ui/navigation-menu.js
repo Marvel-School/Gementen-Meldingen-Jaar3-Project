@@ -34,6 +34,30 @@ export class NavigationMenu {
     init() {
         this.bindEvents();
         this.setupAccessibility();
+        this.setupScrollBehavior();
+    }
+    
+    /**
+     * Setup scroll behavior for sticky navigation
+     */
+    setupScrollBehavior() {
+        let lastScroll = 0;
+        const nav = this.element;
+        
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            // Add shadow when scrolled
+            if (currentScroll > 10) {
+                nav.setAttribute('data-nav-scrolled', 'true');
+                nav.classList.add('shadow-md');
+            } else {
+                nav.setAttribute('data-nav-scrolled', 'false');
+                nav.classList.remove('shadow-md');
+            }
+            
+            lastScroll = currentScroll;
+        }, { passive: true });
     }
     
     /**
@@ -165,8 +189,21 @@ export class NavigationMenu {
         this.isOpen = true;
         this.mobileMenu.classList.remove('hidden');
         
-        if (this.hamburgerIcon) this.hamburgerIcon.classList.add('hidden');
-        if (this.closeIcon) this.closeIcon.classList.remove('hidden');
+        // Smooth slide-down animation
+        requestAnimationFrame(() => {
+            this.mobileMenu.classList.remove('opacity-0');
+            this.mobileMenu.classList.add('opacity-100');
+            this.mobileMenu.style.maxHeight = this.mobileMenu.scrollHeight + 'px';
+        });
+        
+        if (this.hamburgerIcon) {
+            this.hamburgerIcon.classList.add('hidden');
+            this.hamburgerIcon.classList.add('rotate-90');
+        }
+        if (this.closeIcon) {
+            this.closeIcon.classList.remove('hidden');
+            this.closeIcon.classList.remove('rotate-90');
+        }
         
         if (this.mobileMenuButton) {
             this.mobileMenuButton.setAttribute('aria-expanded', 'true');
@@ -182,7 +219,7 @@ export class NavigationMenu {
             }
         }
         
-        // Prevent body scroll on mobile
+        // Prevent body scroll when mobile menu is open
         document.body.style.overflow = 'hidden';
         
         this.element.dispatchEvent(new CustomEvent('mobile-menu-opened'));
@@ -195,10 +232,24 @@ export class NavigationMenu {
         if (!this.mobileMenu || !this.isOpen) return;
         
         this.isOpen = false;
-        this.mobileMenu.classList.add('hidden');
         
-        if (this.hamburgerIcon) this.hamburgerIcon.classList.remove('hidden');
-        if (this.closeIcon) this.closeIcon.classList.add('hidden');
+        // Smooth slide-up animation
+        this.mobileMenu.classList.add('opacity-0');
+        this.mobileMenu.classList.remove('opacity-100');
+        this.mobileMenu.style.maxHeight = '0';
+        
+        setTimeout(() => {
+            this.mobileMenu.classList.add('hidden');
+        }, 300);
+        
+        if (this.hamburgerIcon) {
+            this.hamburgerIcon.classList.remove('hidden');
+            this.hamburgerIcon.classList.remove('rotate-90');
+        }
+        if (this.closeIcon) {
+            this.closeIcon.classList.add('hidden');
+            this.closeIcon.classList.add('rotate-90');
+        }
         
         if (this.mobileMenuButton) {
             this.mobileMenuButton.setAttribute('aria-expanded', 'false');
@@ -240,6 +291,7 @@ export class NavigationMenu {
     openDropdown(dropdown) {
         const menu = dropdown.querySelector('[data-dropdown-menu]');
         const trigger = dropdown.querySelector('[data-dropdown-trigger]');
+        const icon = trigger?.querySelector('[data-dropdown-icon]');
         
         if (!menu || !trigger) return;
         
@@ -247,10 +299,22 @@ export class NavigationMenu {
         menu.classList.remove('hidden');
         trigger.setAttribute('aria-expanded', 'true');
         
+        // Animate dropdown appearance
+        requestAnimationFrame(() => {
+            menu.classList.remove('opacity-0', 'scale-95');
+            menu.classList.add('opacity-100', 'scale-100');
+        });
+        
+        // Rotate arrow icon
+        if (icon) {
+            icon.classList.add('rotate-180');
+        }
+        
         // Focus management
         if (this.options.focusManagement) {
             const firstMenuItem = menu.querySelector('[role="menuitem"]');
             if (firstMenuItem) {
+                firstMenuItem.setAttribute('tabindex', '0');
                 firstMenuItem.focus();
             }
         }
@@ -264,11 +328,24 @@ export class NavigationMenu {
     closeDropdown(dropdown) {
         const menu = dropdown.querySelector('[data-dropdown-menu]');
         const trigger = dropdown.querySelector('[data-dropdown-trigger]');
+        const icon = trigger?.querySelector('[data-dropdown-icon]');
         
         if (!menu || !trigger) return;
         
-        menu.classList.add('hidden');
+        // Animate dropdown disappearance
+        menu.classList.add('opacity-0', 'scale-95');
+        menu.classList.remove('opacity-100', 'scale-100');
+        
+        setTimeout(() => {
+            menu.classList.add('hidden');
+        }, 200);
+        
         trigger.setAttribute('aria-expanded', 'false');
+        
+        // Reset arrow icon
+        if (icon) {
+            icon.classList.remove('rotate-180');
+        }
         
         if (this.activeDropdown === dropdown) {
             this.activeDropdown = null;
@@ -292,14 +369,21 @@ export class NavigationMenu {
     toggleMobileDropdown(dropdown) {
         const menu = dropdown.querySelector('[data-mobile-dropdown-menu]');
         const trigger = dropdown.querySelector('[data-mobile-dropdown-trigger]');
-        const icon = trigger?.querySelector('svg');
+        const icon = trigger?.querySelector('[data-mobile-dropdown-icon]') || trigger?.querySelector('svg');
         
         if (!menu || !trigger) return;
         
         const isOpen = !menu.classList.contains('hidden');
         
         if (isOpen) {
-            menu.classList.add('hidden');
+            // Close with smooth animation
+            menu.style.maxHeight = '0';
+            menu.style.opacity = '0';
+            
+            setTimeout(() => {
+                menu.classList.add('hidden');
+            }, 300);
+            
             trigger.setAttribute('aria-expanded', 'false');
             if (icon) icon.classList.remove('rotate-180');
             
@@ -310,7 +394,14 @@ export class NavigationMenu {
             // Close other mobile dropdowns
             this.closeAllMobileDropdowns();
             
+            // Open with smooth animation
             menu.classList.remove('hidden');
+            
+            requestAnimationFrame(() => {
+                menu.style.maxHeight = menu.scrollHeight + 'px';
+                menu.style.opacity = '1';
+            });
+            
             trigger.setAttribute('aria-expanded', 'true');
             if (icon) icon.classList.add('rotate-180');
             

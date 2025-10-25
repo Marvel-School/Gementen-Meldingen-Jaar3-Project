@@ -11,9 +11,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // Security headers middleware (applied selectively)
-        // Note: CSP is applied via route middleware instead of globally
+        // Apply security headers globally
+        $middleware->append(\App\Http\Middleware\SecurityHeadersMiddleware::class);
         
+        // Middleware aliases
         $middleware->alias([
             'admin' => \App\Http\Middleware\AdminMiddleware::class,
             'user' => \App\Http\Middleware\UserMiddleware::class,

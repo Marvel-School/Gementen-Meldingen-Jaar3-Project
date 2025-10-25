@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="nl" data-theme="dark" class="dark">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,7 +18,7 @@
     <!-- Additional SEO and Accessibility Meta Tags -->
     <meta name="robots" content="index, follow">
     <meta name="author" content="Gemeente">
-    <meta name="theme-color" content="#003E7E">
+    <meta name="theme-color" content="#1a1f2e">
     
     <!-- Open Graph Meta Tags -->
     <meta property="og:title" content="@yield('title', 'Gemeente Klachtensysteem')">
@@ -34,17 +34,11 @@
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700" rel="stylesheet" />
     
-    <!-- Theme initialization script (prevent FOUC) -->
+    <!-- Dark theme permanently enabled -->
     <script>
-        (function() {
-            const theme = localStorage.getItem('gemeente-theme') || 'system';
-            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-            const effectiveTheme = theme === 'system' ? systemTheme : theme;
-            
-            if (effectiveTheme === 'dark') {
-                document.documentElement.setAttribute('data-theme', 'dark');
-            }
-        })();
+        // Force dark mode immediately to prevent FOUC
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.documentElement.classList.add('dark');
     </script>
     
     <!-- Scripts and Styles -->
@@ -101,8 +95,6 @@
             :brand-href="route('home')"
             variant="default"
         >
-            <!-- Theme toggle button in desktop navigation -->
-            <x-ui.theme-toggle size="default" variant="ghost" class="ml-4" />
         </x-ui.navigation-menu>
         
         <!-- Main Content -->

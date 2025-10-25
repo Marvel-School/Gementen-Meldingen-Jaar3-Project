@@ -1,46 +1,55 @@
 /**
- * Admin High Contrast CSS
- * Ensures maximum readability for admin interface
+ * Admin High Contrast CSS - DARK MODE
+ * Uses CSS variables from themes.css for consistency
+ * NO !important rules - proper cascade instead
  */
 
-/* Admin Navigation - Force high contrast */
+/* Remove all !important rules - let cascade work naturally */
+
+/* Admin Navigation - Uses primary color variables */
 nav[data-navigation-menu] {
-  background-color: #003E7E !important; /* Dark blue gemeente color */
-  color: white !important;
-  border-bottom: 1px solid #002A5C !important;
+  background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary) / 0.8) 100%);
+  color: hsl(var(--primary-foreground));
+  border-bottom: 1px solid hsl(var(--border));
 }
 
 nav[data-navigation-menu] * {
-  color: white !important;
+  color: hsl(var(--primary-foreground));
 }
 
 nav[data-navigation-menu] a,
 nav[data-navigation-menu] button,
 nav[data-navigation-menu] span {
-  color: white !important;
-  font-weight: 500 !important;
+  color: hsl(var(--primary-foreground));
+  font-weight: 500;
+  text-decoration: none;
 }
 
 nav[data-navigation-menu] a:hover,
 nav[data-navigation-menu] button:hover {
-  background-color: rgba(255, 255, 255, 0.15) !important;
-  color: white !important;
+  background-color: hsl(var(--primary-foreground) / 0.15);
+  color: hsl(var(--primary-foreground));
 }
 
 nav[data-navigation-menu] .text-white,
 nav[data-navigation-menu] .text-primary-foreground {
-  color: white !important;
+  color: hsl(var(--primary-foreground));
 }
 
-/* Admin page content - Force high contrast */
+/* Remove active underline indicator */
+nav[data-navigation-menu] a span[aria-hidden="true"] {
+  display: none;
+}
+
+/* Admin page content - Uses theme variables */
 .admin-layout main,
 .admin-layout .p-6,
 [data-admin-dashboard] {
-  background-color: white !important;
-  color: #1a1a1a !important;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
 }
 
-/* All headings in admin */
+/* All headings in admin - Uses foreground color */
 .admin-layout h1,
 .admin-layout h2, 
 .admin-layout h3,
@@ -53,8 +62,8 @@ nav[data-navigation-menu] .text-primary-foreground {
 [data-admin-dashboard] h4,
 [data-admin-dashboard] h5,
 [data-admin-dashboard] h6 {
-  color: #1a1a1a !important;
-  font-weight: 600 !important;
+  color: hsl(var(--foreground));
+  font-weight: 600;
 }
 
 /* All paragraphs and text in admin */
@@ -64,13 +73,13 @@ nav[data-navigation-menu] .text-primary-foreground {
 [data-admin-dashboard] p,
 [data-admin-dashboard] span,
 [data-admin-dashboard] div {
-  color: #1a1a1a !important;
+  color: hsl(var(--foreground));
 }
 
-/* Muted text should still be readable */
+/* Muted text */
 .admin-layout .text-muted-foreground,
 [data-admin-dashboard] .text-muted-foreground {
-  color: #4a4a4a !important; /* Dark gray but still readable */
+  color: hsl(var(--muted-foreground));
 }
 
 /* Cards in admin */
@@ -78,9 +87,9 @@ nav[data-navigation-menu] .text-primary-foreground {
 .admin-layout [class*="card"],
 [data-admin-dashboard] .bg-card,
 [data-admin-dashboard] [class*="card"] {
-  background-color: white !important;
-  border: 1px solid #d1d5db !important;
-  color: #1a1a1a !important;
+  background-color: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  color: hsl(var(--card-foreground));
 }
 
 /* Buttons in admin */
@@ -88,22 +97,22 @@ nav[data-navigation-menu] .text-primary-foreground {
 .admin-layout .btn,
 [data-admin-dashboard] button,
 [data-admin-dashboard] .btn {
-  color: #1a1a1a !important;
-  font-weight: 500 !important;
+  color: hsl(var(--foreground));
+  font-weight: 500;
 }
 
 .admin-layout .bg-primary,
 .admin-layout button[class*="primary"],
 [data-admin-dashboard] .bg-primary,
 [data-admin-dashboard] button[class*="primary"] {
-  background-color: #003E7E !important;
-  color: white !important;
+  background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary) / 0.9) 100%);
+  color: hsl(var(--primary-foreground));
 }
 
 .admin-layout .bg-primary:hover,
 [data-admin-dashboard] .bg-primary:hover {
-  background-color: #002A5C !important;
-  color: white !important;
+  background: linear-gradient(135deg, hsl(var(--primary) / 0.9) 0%, hsl(var(--primary) / 0.8) 100%);
+  color: hsl(var(--primary-foreground));
 }
 
 /* Form elements in admin */
@@ -113,9 +122,9 @@ nav[data-navigation-menu] .text-primary-foreground {
 [data-admin-dashboard] input,
 [data-admin-dashboard] textarea,
 [data-admin-dashboard] select {
-  background-color: white !important;
-  color: #1a1a1a !important;
-  border: 2px solid #9ca3af !important;
+  background-color: hsl(var(--input));
+  color: hsl(var(--foreground));
+  border: 2px solid hsl(var(--border));
 }
 
 .admin-layout input:focus,
@@ -124,15 +133,15 @@ nav[data-navigation-menu] .text-primary-foreground {
 [data-admin-dashboard] input:focus,
 [data-admin-dashboard] textarea:focus,
 [data-admin-dashboard] select:focus {
-  border-color: #003E7E !important;
-  box-shadow: 0 0 0 3px rgba(0, 62, 126, 0.1) !important;
+  border-color: hsl(var(--ring));
+  box-shadow: 0 0 0 3px hsl(var(--ring) / 0.2);
 }
 
 /* Labels in admin */
 .admin-layout label,
 [data-admin-dashboard] label {
-  color: #1a1a1a !important;
-  font-weight: 600 !important;
+  color: hsl(var(--foreground) / 0.9);
+  font-weight: 600;
 }
 
 /* Tables in admin */
@@ -142,59 +151,59 @@ nav[data-navigation-menu] .text-primary-foreground {
 [data-admin-dashboard] table,
 [data-admin-dashboard] th,
 [data-admin-dashboard] td {
-  color: #1a1a1a !important;
+  color: hsl(var(--foreground));
 }
 
 .admin-layout th,
 [data-admin-dashboard] th {
-  background-color: #f3f4f6 !important;
-  font-weight: 600 !important;
-  border-bottom: 2px solid #d1d5db !important;
+  background-color: hsl(var(--muted));
+  font-weight: 600;
+  border-bottom: 2px solid hsl(var(--border));
 }
 
 .admin-layout td,
 [data-admin-dashboard] td {
-  border-bottom: 1px solid #e5e7eb !important;
+  border-bottom: 1px solid hsl(var(--border));
 }
 
-/* Status badges - high contrast */
+/* Status badges - using semantic colors */
 .admin-layout .status-badge-enhanced,
 [data-admin-dashboard] .status-badge-enhanced {
-  font-weight: 700 !important;
-  border: 2px solid !important;
+  font-weight: 700;
+  border: 2px solid;
 }
 
 .admin-layout .status-new,
 [data-admin-dashboard] .status-new {
-  background-color: #dbeafe !important;
-  color: #1e40af !important;
-  border-color: #1e40af !important;
+  background-color: hsl(var(--primary) / 0.2);
+  color: hsl(var(--primary));
+  border-color: hsl(var(--primary));
 }
 
 .admin-layout .status-in-progress,
 [data-admin-dashboard] .status-in-progress {
-  background-color: #fef3c7 !important;
-  color: #92400e !important;
-  border-color: #92400e !important;
+  background-color: hsl(var(--warning) / 0.2);
+  color: hsl(var(--warning));
+  border-color: hsl(var(--warning));
 }
 
 .admin-layout .status-resolved,
 [data-admin-dashboard] .status-resolved {
-  background-color: #d1fae5 !important;
-  color: #065f46 !important;
-  border-color: #065f46 !important;
+  background-color: hsl(var(--success) / 0.2);
+  color: hsl(var(--success));
+  border-color: hsl(var(--success));
 }
 
 /* Links in admin */
 .admin-layout a,
 [data-admin-dashboard] a {
-  color: #003E7E !important;
-  text-decoration: underline !important;
+  color: hsl(var(--primary));
+  text-decoration: none;
 }
 
 .admin-layout a:hover,
 [data-admin-dashboard] a:hover {
-  color: #002A5C !important;
+  color: hsl(var(--primary) / 0.8);
 }
 
 /* Destructive elements */
@@ -202,38 +211,38 @@ nav[data-navigation-menu] .text-primary-foreground {
 .admin-layout .bg-destructive,
 [data-admin-dashboard] .text-destructive,
 [data-admin-dashboard] .bg-destructive {
-  background-color: #dc2626 !important;
-  color: white !important;
+  background-color: hsl(var(--destructive));
+  color: hsl(var(--destructive-foreground));
 }
 
 /* Ensure all text is readable */
 .admin-layout *,
 [data-admin-dashboard] * {
-  text-shadow: none !important;
+  text-shadow: none;
 }
 
 /* Force contrast on any remaining elements */
 .admin-layout .text-foreground,
 [data-admin-dashboard] .text-foreground {
-  color: #1a1a1a !important;
+  color: hsl(var(--foreground));
 }
 
 .admin-layout .bg-background,
 [data-admin-dashboard] .bg-background {
-  background-color: white !important;
+  background: hsl(var(--background));
 }
 
 /* Mobile menu for admin */
 nav[data-navigation-menu] .mobile-menu {
-  background-color: #003E7E !important;
-  border-color: #002A5C !important;
+  background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary) / 0.9) 100%);
+  border-color: hsl(var(--border));
 }
 
 nav[data-navigation-menu] .mobile-menu * {
-  color: white !important;
+  color: hsl(var(--primary-foreground));
 }
 
 nav[data-navigation-menu] .mobile-menu a:hover,
 nav[data-navigation-menu] .mobile-menu button:hover {
-  background-color: rgba(255, 255, 255, 0.15) !important;
+  background-color: hsl(var(--primary-foreground) / 0.15);
 }

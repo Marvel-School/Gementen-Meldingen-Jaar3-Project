@@ -19,7 +19,7 @@
   /* Enhanced gradients for visual interest */
   --gradient-primary: linear-gradient(135deg, var(--color-primary-500) 0%, var(--color-primary-600) 100%);
   --gradient-secondary: linear-gradient(135deg, var(--color-secondary-400) 0%, var(--color-secondary-600) 100%);
-  --gradient-surface: linear-gradient(180deg, #ffffff 0%, var(--color-neutral-50) 100%);
+  --gradient-surface: linear-gradient(180deg, hsl(var(--card)) 0%, var(--color-neutral-50) 100%);
   --gradient-hero: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-primary-700) 50%, var(--color-secondary-600) 100%);
   
   /* Enhanced border styles */
@@ -193,7 +193,7 @@
   outline: none;
   border-color: var(--color-focus-ring);
   box-shadow: 0 0 0 3px oklch(from var(--color-focus-ring) l c h / 0.1);
-  background: #ffffff;
+  background: hsl(var(--card));
 }
 
 .input-enhanced:hover:not(:focus) {
@@ -202,7 +202,7 @@
 
 /* Enhanced Navigation */
 .nav-enhanced {
-  background: rgba(255, 255, 255, 0.95);
+  background: hsl(var(--card) / 0.95);
   backdrop-filter: var(--backdrop-blur-md);
   border-bottom: var(--border-subtle);
   box-shadow: var(--shadow-subtle);
@@ -425,7 +425,7 @@
 }
 
 [data-theme="dark"] .nav-enhanced {
-  background: rgba(0, 0, 0, 0.8);
+  background: hsl(var(--card) / 0.8);
   backdrop-filter: var(--backdrop-blur-md);
 }
 

@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\HealthController;
 use App\Http\Controllers\KlachtController;
 use App\Http\Controllers\KlachtFotoController;
 use App\Http\Controllers\UserAuthController;
@@ -11,6 +12,11 @@ use App\Http\Controllers\UserDashboardController;
 // Public Routes
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/privacy', [HomeController::class, 'privacy'])->name('privacy');
+
+// Health Check Endpoints (for monitoring and load balancers)
+Route::get('/health', [HealthController::class, 'check'])->name('health.check');
+Route::get('/health/ready', [HealthController::class, 'ready'])->name('health.ready');
+Route::get('/health/alive', [HealthController::class, 'alive'])->name('health.alive');
 
 // Data Subject Rights Routes (GDPR/AVG)
 Route::get('/gegevensverzoek', [App\Http\Controllers\DataSubjectController::class, 'showRequestForm'])
@@ -76,7 +82,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         ->middleware('csp')
         ->name('login');
     Route::post('login', [AdminAuthController::class, 'login'])
-        ->middleware('csp');
+        ->middleware(['csp', 'throttle:5,15']) // Max 5 attempts per 15 minutes
+        ->name('login.post');
     Route::post('logout', [AdminAuthController::class, 'logout'])
         ->middleware('csp')
         ->name('logout');

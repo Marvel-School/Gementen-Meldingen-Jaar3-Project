@@ -83,13 +83,44 @@ class KlachtController extends Controller
                 ->with('success', 'Uw klacht is succesvol ingediend. Wij nemen deze in behandeling.');
 
         } catch (\Illuminate\Validation\ValidationException $e) {
-            // Re-throw validation exceptions
+            // Re-throw validation exceptions to show form errors
             throw $e;
         } catch (\App\Exceptions\GeocodingException $e) {
+            // Geocoding failed but we can still create the complaint without coordinates
             Log::warning('Geocoding failed during complaint submission', [
-                'error' => $e->getMessage()
+                'error' => $e->getMessage(),
+                'request_data' => $request->only(['naam', 'email', 'adres'])
             ]);
-            // Continue without coordinates - not critical
+            
+            // Create complaint without coordinates - geocoding is not critical
+            $klacht = $this->klachtRepository->create([
+                'naam' => $request->naam,
+                'email' => $request->email,
+                'categorie' => $request->categorie,
+                'beschrijving' => $request->beschrijving,
+                'adres' => $request->adres,
+                'latitude' => null,
+                'longitude' => null,
+                'status' => 'open',
+                'ip_adres' => $request->ip(),
+                'user_id' => auth()->id()
+            ]);
+
+            // Handle file uploads if present
+            if ($request->hasFile('fotos')) {
+                $result = $this->fotoService->processUploads($klacht, $request->file('fotos'));
+                
+                if (!empty($result['errors'])) {
+                    Log::warning('Some photos failed to upload', [
+                        'klacht_id' => $klacht->id,
+                        'errors' => $result['errors']
+                    ]);
+                }
+            }
+
+            return redirect()->route('klacht.success', ['id' => $klacht->id])
+                ->with('success', 'Uw klacht is succesvol ingediend. Let op: de locatie kon niet automatisch worden bepaald.');
+                
         } catch (\Exception $e) {
             Log::error('Error storing klacht', [
                 'request_data' => $request->except(['fotos']),

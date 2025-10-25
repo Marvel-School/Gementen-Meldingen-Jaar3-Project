@@ -5,20 +5,20 @@
 
 @push('styles')
 <style>
-    /* Modern gradient background */
+    /* Modern gradient background - DARK MODE */
     .dashboard-bg {
-        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        background: linear-gradient(135deg, hsl(220 13% 9%) 0%, hsl(220 13% 13%) 100%);
         min-height: 100vh;
     }
     
-    /* Animated stat cards with glassmorphism */
+    /* Animated stat cards with glassmorphism - DARK MODE */
     .stat-card {
         position: relative;
         overflow: hidden;
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        background: rgba(255, 255, 255, 0.9);
+        background: hsl(var(--card) / 0.5);
         backdrop-filter: blur(10px);
-        border: 1px solid rgba(255, 255, 255, 0.5);
+        border: 1px solid hsl(var(--border) / 0.5);
     }
     
     .stat-card::before {
@@ -28,7 +28,7 @@
         left: -100%;
         width: 100%;
         height: 100%;
-        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+        background: linear-gradient(90deg, transparent, hsl(var(--muted) / 0.4), transparent);
         transition: left 0.5s;
     }
     
@@ -38,8 +38,8 @@
     
     .stat-card:hover {
         transform: translateY(-8px) scale(1.02);
-        box-shadow: 0 20px 40px rgba(0, 62, 126, 0.15);
-        border-color: rgba(0, 62, 126, 0.2);
+        box-shadow: 0 20px 40px hsl(var(--primary) / 0.3);
+        border-color: hsl(var(--primary) / 0.5);
     }
     
     /* Animated icon containers */
@@ -59,13 +59,13 @@
     }
     
     .stat-card:hover .stat-number {
-        color: #003e7e;
+        color: hsl(var(--primary-light));
         transform: scale(1.05);
     }
     
-    /* Gradient text */
+    /* Gradient text - DARK MODE */
     .gradient-text {
-        background: linear-gradient(135deg, #003e7e 0%, #0066cc 100%);
+        background: linear-gradient(135deg, hsl(var(--primary-light)) 0%, hsl(var(--primary)) 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
@@ -92,19 +92,18 @@
         inset: 0;
         border-radius: inherit;
         padding: 2px;
-        background: linear-gradient(90deg, transparent, #003e7e, transparent);
+        background: linear-gradient(90deg, transparent, hsl(var(--gemeente-blue)), transparent);
         -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
         -webkit-mask-composite: xor;
         mask-composite: exclude;
         animation: border-beam 3s linear infinite;
     }
     
-    /* Modern card styling */
+    /* Modern card styling - DARK MODE */
     .modern-card {
-        background: rgba(255, 255, 255, 0.95);
-        backdrop-filter: blur(20px);
-        border: 1px solid rgba(255, 255, 255, 0.8);
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+        background: linear-gradient(135deg, hsl(var(--card)) 0%, hsl(var(--card-dark)) 100%);
+        border: 1px solid hsl(var(--border));
+        box-shadow: 0 10px 30px hsl(0 0% 0% / 0.5);
     }
     
     /* Smooth table row hover */
@@ -113,8 +112,8 @@
     }
     
     .table-row-hover:hover {
-        background: linear-gradient(90deg, rgba(0, 62, 126, 0.03) 0%, rgba(0, 102, 204, 0.05) 100%);
-        box-shadow: inset 4px 0 0 0 rgba(0, 62, 126, 0.3);
+        background: linear-gradient(90deg, hsl(var(--gemeente-blue) / 0.03) 0%, hsl(var(--gemeente-blue-light) / 0.05) 100%);
+        box-shadow: inset 4px 0 0 0 hsl(var(--gemeente-blue) / 0.3);
     }
     
     /* Pulse animation for live indicator */
@@ -143,36 +142,36 @@
     }
     
     .status-open {
-        background-color: #dbeafe;
-        color: #1e40af;
+        background-color: hsl(var(--info) / 0.2);
+        color: hsl(var(--info));
     }
     
     .status-in_behandeling {
-        background-color: #fef3c7;
-        color: #92400e;
+        background-color: hsl(var(--warning) / 0.2);
+        color: hsl(var(--warning-foreground));
     }
     
     .status-gesloten {
-        background-color: #d1fae5;
-        color: #065f46;
+        background-color: hsl(var(--success) / 0.2);
+        color: hsl(var(--success));
     }
     
     .priority-hoog {
-        color: #dc2626;
+        color: hsl(var(--destructive));
     }
     
     .priority-normaal {
-        color: #059669;
+        color: hsl(var(--success));
     }
     
     .priority-laag {
-        color: #6b7280;
+        color: hsl(var(--muted-foreground));
     }
     
     .search-filters {
-        background: white;
+        background: hsl(var(--background));
         border-radius: 0.5rem;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 1px 3px hsl(0 0% 0% / 0.1);
         padding: 1.5rem;
         margin-bottom: 1.5rem;
     }
@@ -190,11 +189,11 @@
             display: block;
         }
         .mobile-table tr {
-            border: 1px solid #e5e7eb;
+            border: 1px solid hsl(var(--border));
             border-radius: 0.5rem;
             margin-bottom: 1rem;
             padding: 1rem;
-            background: white;
+            background: hsl(var(--background));
         }
         .mobile-table td {
             border: none;
@@ -203,7 +202,7 @@
         .mobile-table td:before {
             content: attr(data-label) ": ";
             font-weight: 600;
-            color: #374151;
+            color: hsl(var(--muted-foreground));
         }
     }
 </style>
@@ -215,16 +214,16 @@
     <div class="mb-10">
         <div class="flex items-center justify-between">
             <div>
-                <h1 class="text-5xl font-black text-gray-900 mb-2 tracking-tight">
+                <h1 class="text-5xl font-black text-white mb-2 tracking-tight">
                     Dashboard
-                    <span class="inline-block w-3 h-3 bg-blue-600 rounded-full ml-2 animate-pulse"></span>
+                    <span class="inline-block w-3 h-3 bg-blue-500 rounded-full ml-2 animate-pulse"></span>
                 </h1>
-                <p class="text-lg text-gray-600 font-medium">Realtime overzicht van alle klachten en statistieken</p>
+                <p class="text-lg text-gray-300 font-medium">Realtime overzicht van alle klachten en statistieken</p>
             </div>
             <div class="hidden lg:flex items-center space-x-3">
-                <div class="px-4 py-2 bg-white rounded-xl shadow-sm border border-gray-200">
-                    <p class="text-xs text-gray-500 font-medium">Laatste update</p>
-                    <p class="text-sm font-bold text-gray-900">{{ now()->format('H:i') }}</p>
+                <div class="px-4 py-2 bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-xl shadow-sm">
+                    <p class="text-xs text-gray-400 font-medium">Laatste update</p>
+                    <p class="text-sm font-bold text-white">{{ now()->format('H:i') }}</p>
                 </div>
             </div>
         </div>
@@ -247,7 +246,7 @@
                 </div>
                 <div>
                     <p class="text-4xl font-black stat-number gradient-text mb-1">{{ $statistics['total'] ?? 0 }}</p>
-                    <p class="text-sm text-gray-600 font-medium">Alle klachten</p>
+                    <p class="text-sm text-gray-300 font-medium">Alle klachten</p>
                 </div>
             </div>
         </x-ui.card>
@@ -266,8 +265,8 @@
                     </div>
                 </div>
                 <div>
-                    <p class="text-4xl font-black stat-number text-red-600 mb-1">{{ $statistics['nieuw'] ?? 0 }}</p>
-                    <p class="text-sm text-gray-600 font-medium">Nieuwe meldingen</p>
+                    <p class="text-4xl font-black stat-number text-red-400 mb-1">{{ $statistics['nieuw'] ?? 0 }}</p>
+                    <p class="text-sm text-gray-300 font-medium">Nieuwe meldingen</p>
                 </div>
             </div>
         </x-ui.card>
@@ -286,8 +285,8 @@
                     </div>
                 </div>
                 <div>
-                    <p class="text-4xl font-black stat-number text-amber-600 mb-1">{{ $statistics['in_behandeling'] ?? 0 }}</p>
-                    <p class="text-sm text-gray-600 font-medium">In behandeling</p>
+                    <p class="text-4xl font-black stat-number text-amber-400 mb-1">{{ $statistics['in_behandeling'] ?? 0 }}</p>
+                    <p class="text-sm text-gray-300 font-medium">In behandeling</p>
                 </div>
             </div>
         </x-ui.card>
@@ -306,8 +305,8 @@
                     </div>
                 </div>
                 <div>
-                    <p class="text-4xl font-black stat-number text-emerald-600 mb-1">{{ $statistics['opgelost'] ?? 0 }}</p>
-                    <p class="text-sm text-gray-600 font-medium">Opgelost</p>
+                    <p class="text-4xl font-black stat-number text-emerald-400 mb-1">{{ $statistics['opgelost'] ?? 0 }}</p>
+                    <p class="text-sm text-gray-300 font-medium">Opgelost</p>
                 </div>
             </div>
         </x-ui.card>
@@ -316,7 +315,7 @@
     <!-- Data Subject Rights Management (GDPR/AVG) - Modern Design -->
     <div class="mb-8 modern-card rounded-2xl p-8 relative overflow-hidden">
         <!-- Decorative background pattern -->
-        <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-blue-500/5 to-purple-500/5 rounded-full blur-3xl"></div>
+        <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-blue-500/10 to-purple-500/10 rounded-full blur-3xl"></div>
         
         <div class="relative">
             <div class="flex items-center justify-between mb-6">
@@ -327,41 +326,41 @@
                         </svg>
                     </div>
                     <div>
-                        <h2 class="text-2xl font-bold text-gray-900">Gegevensbescherming</h2>
-                        <p class="text-sm text-gray-600 font-medium">AVG/GDPR compliance tools</p>
+                        <h2 class="text-2xl font-bold text-white">Gegevensbescherming</h2>
+                        <p class="text-sm text-gray-300 font-medium">AVG/GDPR compliance tools</p>
                     </div>
                 </div>
-                <div class="hidden md:flex items-center space-x-2 px-3 py-1.5 bg-blue-50 rounded-lg border border-blue-200">
-                    <div class="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></div>
-                    <span class="text-xs font-semibold text-blue-700">Beveiligd</span>
+                <div class="hidden md:flex items-center space-x-2 px-3 py-1.5 bg-blue-900/50 border border-blue-600/50 rounded-lg">
+                    <div class="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></div>
+                    <span class="text-xs font-semibold text-blue-300">Beveiligd</span>
                 </div>
             </div>
         
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <!-- Export Personal Data - Modern Card -->
-                <div class="bg-gradient-to-br from-white to-blue-50/30 rounded-xl p-6 border border-blue-100 hover:border-blue-300 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/10">
+                <div class="bg-gradient-to-br from-slate-800 to-blue-900/30 border border-blue-600/30 rounded-xl p-6 hover:border-blue-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/20">
                     <div class="flex items-start space-x-3 mb-4">
-                        <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <div class="w-10 h-10 bg-blue-600/50 border border-blue-500/50 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5 text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                             </svg>
                         </div>
                         <div>
-                            <h3 class="font-bold text-gray-900 mb-1">Gegevens Exporteren</h3>
-                            <p class="text-sm text-gray-600">Download alle data in JSON formaat</p>
+                            <h3 class="font-bold text-white mb-1">Gegevens Exporteren</h3>
+                            <p class="text-sm text-gray-300">Download alle data in JSON formaat</p>
                         </div>
                     </div>
                     
                     <form action="{{ route('admin.personal-data.export') }}" method="GET" class="space-y-4">
                         <div>
-                            <label for="export_email" class="block text-sm font-semibold text-gray-700 mb-2">E-mailadres</label>
+                            <label for="export_email" class="block text-sm font-semibold text-gray-300 mb-2">E-mailadres</label>
                             <input 
                                 type="email" 
                                 id="export_email" 
                                 name="email" 
                                 required
                                 placeholder="gebruiker@example.com"
-                                class="w-full px-4 py-2.5 border-2 border-blue-200 focus:border-blue-500 rounded-lg transition-all bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                                class="w-full px-4 py-2.5 bg-slate-900 border-2 border-slate-700 focus:border-blue-500 rounded-lg transition-all text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                             />
                         </div>
                         <button type="submit" class="w-full px-4 py-2.5 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 shadow-lg shadow-blue-500/30 text-white font-semibold rounded-lg transition-all inline-flex items-center justify-center">
@@ -374,29 +373,29 @@
                 </div>
 
                 <!-- Delete Personal Data - Modern Warning Card -->
-                <div class="bg-gradient-to-br from-white to-red-50/30 rounded-xl p-6 border-2 border-red-200 hover:border-red-400 transition-all duration-300 hover:shadow-lg hover:shadow-red-500/10">
+                <div class="bg-gradient-to-br from-slate-800 to-red-900/30 border-2 border-red-600/50 rounded-xl p-6 hover:border-red-500/70 transition-all duration-300 hover:shadow-lg hover:shadow-red-500/20">
                     <div class="flex items-start space-x-3 mb-4">
-                        <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                            <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <div class="w-10 h-10 bg-red-600/50 border border-red-500/50 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5 text-red-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
                             </svg>
                         </div>
                         <div>
-                            <h3 class="font-bold text-red-900 mb-1">Gegevens Verwijderen</h3>
-                            <p class="text-sm text-red-700">Permanent en onomkeerbaar</p>
+                            <h3 class="font-bold text-white mb-1">Gegevens Verwijderen</h3>
+                            <p class="text-sm text-red-300">Permanent en onomkeerbaar</p>
                         </div>
                     </div>
                     
                     <form id="delete-personal-data-form" class="space-y-4">
                         <div>
-                            <label for="delete_email" class="block text-sm font-semibold text-red-900 mb-2">E-mailadres</label>
+                            <label for="delete_email" class="block text-sm font-semibold text-gray-300 mb-2">E-mailadres</label>
                             <input 
                                 type="email" 
                                 id="delete_email" 
                                 name="email" 
                                 required
                                 placeholder="gebruiker@example.com"
-                                class="w-full px-4 py-2.5 border-2 border-red-300 focus:border-red-500 rounded-lg transition-all bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500/20"
+                                class="w-full px-4 py-2.5 bg-slate-900 border-2 border-red-600/50 focus:border-red-500 rounded-lg transition-all text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-red-500/20"
                             />
                         </div>
                         <div class="flex items-start space-x-2 p-3 bg-red-50 rounded-lg border border-red-200">
@@ -453,7 +452,7 @@
                             id="search" 
                             name="search" 
                             value="{{ request('search') }}"
-                            class="w-full pl-12 h-12 border-2 border-gray-200 focus:border-blue-500 rounded-xl transition-all bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                            class="w-full pl-12 h-12 bg-slate-900 border-2 border-slate-700 focus:border-blue-500 rounded-xl transition-all text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                             placeholder="Zoek op beschrijving, naam, email of adres..."
                         />
                     </div>
@@ -461,13 +460,13 @@
 
                 <!-- Status Filter -->
                 <div class="lg:w-56">
-                    <label for="status" class="block text-sm font-semibold text-gray-700 mb-2">
+                    <label for="status" class="block text-sm font-semibold text-gray-300 mb-2">
                         📊 Status
                     </label>
                     <select 
                         id="status" 
                         name="status" 
-                        class="w-full h-12 px-4 border-2 border-gray-200 focus:border-blue-500 rounded-xl transition-all bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                        class="w-full h-12 px-4 bg-slate-900 border-2 border-slate-700 focus:border-blue-500 rounded-xl transition-all text-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                     >
                         <option value="">Alle statussen</option>
                         <option value="nieuw" {{ request('status') == 'nieuw' ? 'selected' : '' }}>🔴 Nieuw</option>
@@ -479,13 +478,13 @@
 
                 <!-- Category Filter -->
                 <div class="lg:w-56">
-                    <label for="categorie" class="block text-sm font-semibold text-gray-700 mb-2">
+                    <label for="categorie" class="block text-sm font-semibold text-gray-300 mb-2">
                         🏷️ Categorie
                     </label>
                     <select 
                         id="categorie" 
                         name="categorie" 
-                        class="w-full h-12 px-4 border-2 border-gray-200 focus:border-blue-500 rounded-xl transition-all bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                        class="w-full h-12 px-4 bg-slate-900 border-2 border-slate-700 focus:border-blue-500 rounded-xl transition-all text-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                     >
                         <option value="">Alle categorieën</option>
                         <option value="straatverlichting" {{ request('categorie') == 'straatverlichting' ? 'selected' : '' }}>💡 Straatverlichting</option>
