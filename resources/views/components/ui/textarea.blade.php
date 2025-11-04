@@ -51,6 +51,7 @@
         'cols' => $cols,
         'class' => $textareaClasses,
         'aria-invalid' => $hasError ? 'true' : 'false',
+        'aria-required' => $required ? 'true' : null,
         'aria-describedby' => $hasError ? $textareaId . '-error' : ($description ? $textareaId . '-description' : null),
     ])->filter(function($value) {
         return $value !== null && $value !== false;

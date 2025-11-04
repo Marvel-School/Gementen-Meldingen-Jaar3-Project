@@ -48,7 +48,7 @@ class CompleteWorkflowIntegrationTest extends TestCase
         // Step 2: User navigates to complaint form
         $response = $this->get('/klacht/indienen');
         $response->assertStatus(200);
-        $response->assertSee('Klacht indienen');
+        $response->assertSee('Meld Een Probleem'); // Updated to match actual page title
         $response->assertSee('naam');
         $response->assertSee('email');
         $response->assertSee('categorie');
@@ -177,8 +177,9 @@ class CompleteWorkflowIntegrationTest extends TestCase
         $this->assertEquals(2, $klacht->fotos()->count());
 
         foreach ($klacht->fotos as $foto) {
-            // Check that filename has proper format (timestamp_originalname.ext)
-            $this->assertMatchesRegularExpression('/^\d+_.*\.(jpg|png)$/', $foto->bestandsnaam);
+            // Check that filename has proper format (YYYY/MM/timestamp_hash.ext)
+            // The service stores files in date-based subdirectories for organization
+            $this->assertMatchesRegularExpression('/^\d{4}\/\d{2}\/\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}_[a-zA-Z0-9]+\.(jpg|png)$/', $foto->bestandsnaam);
             // Verify the foto record exists in database
             $this->assertNotNull($foto->bestandsnaam);
             $this->assertNotNull($foto->originele_naam);

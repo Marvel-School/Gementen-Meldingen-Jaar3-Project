@@ -24,8 +24,7 @@ class AdminMiddleware
         // Check if user has admin role
         if (Auth::user()->role !== 'admin') {
             Auth::logout();
-            return redirect()->route('admin.login')
-                ->with('error', 'U heeft geen toegang tot het admin panel.');
+            abort(403, 'U heeft geen toegang tot het admin panel.');
         }
 
         // Check session timeout

@@ -60,6 +60,7 @@
         'autocomplete' => $autocomplete,
         'class' => $inputClasses,
         'aria-invalid' => $hasError ? 'true' : 'false',
+        'aria-required' => $required ? 'true' : null,
         'aria-describedby' => $hasError ? $inputId . '-error' : ($description ? $inputId . '-description' : null),
     ])->filter(function($value) {
         return $value !== null && $value !== false;
