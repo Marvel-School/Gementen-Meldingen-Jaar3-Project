@@ -108,7 +108,7 @@
 @endpush
 
 @section('content')
-<div class="min-h-screen bg-gradient-to-b from-slate-50 to-white py-12">
+<div class="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 py-12">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Modern Header with Icon -->
         <div class="text-center mb-12">
@@ -117,10 +117,10 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
                 </svg>
             </div>
-            <h1 class="text-4xl lg:text-5xl font-black text-gray-900 mb-4">
+            <h1 class="text-4xl lg:text-5xl font-black text-white mb-4">
                 Meld Een Probleem
             </h1>
-            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p class="text-xl text-gray-300 max-w-2xl mx-auto">
                 Vertel ons wat er aan de hand is. Wij zorgen ervoor dat uw klacht bij de juiste personen terechtkomt.
             </p>
             
@@ -128,23 +128,23 @@
             <div class="flex items-center justify-center mt-8 space-x-4">
                 <div class="flex items-center">
                     <div class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-sm">1</div>
-                    <span class="ml-2 text-sm font-semibold text-gray-700">Gegevens</span>
+                    <span class="ml-2 text-sm font-semibold text-gray-300">Gegevens</span>
                 </div>
-                <div class="w-12 h-0.5 bg-gray-300"></div>
+                <div class="w-12 h-0.5 bg-gray-600"></div>
                 <div class="flex items-center">
-                    <div class="w-8 h-8 bg-gray-300 text-gray-600 rounded-full flex items-center justify-center font-bold text-sm">2</div>
-                    <span class="ml-2 text-sm font-semibold text-gray-500">Klacht</span>
+                    <div class="w-8 h-8 bg-gray-700 text-gray-300 rounded-full flex items-center justify-center font-bold text-sm">2</div>
+                    <span class="ml-2 text-sm font-semibold text-gray-400">Klacht</span>
                 </div>
-                <div class="w-12 h-0.5 bg-gray-300"></div>
+                <div class="w-12 h-0.5 bg-gray-600"></div>
                 <div class="flex items-center">
-                    <div class="w-8 h-8 bg-gray-300 text-gray-600 rounded-full flex items-center justify-center font-bold text-sm">3</div>
-                    <span class="ml-2 text-sm font-semibold text-gray-500">Locatie</span>
+                    <div class="w-8 h-8 bg-gray-700 text-gray-300 rounded-full flex items-center justify-center font-bold text-sm">3</div>
+                    <span class="ml-2 text-sm font-semibold text-gray-400">Locatie</span>
                 </div>
             </div>
         </div>
 
         <!-- Modern Form Card -->
-        <div class="bg-white rounded-2xl shadow-2xl border-2 border-gray-100 p-8 md:p-12">
+        <div class="bg-slate-800 rounded-2xl shadow-2xl border-2 border-slate-700 p-8 md:p-12">
             <form action="{{ route('klacht.store') }}" method="POST" enctype="multipart/form-data" id="klacht-form">
                 @csrf
                 
@@ -163,16 +163,16 @@
                         <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-700 rounded-xl flex items-center justify-center mr-4">
                             <span class="text-2xl">👤</span>
                         </div>
-                        <h2 class="text-2xl font-black text-gray-900">Uw Gegevens</h2>
+                        <h2 class="text-2xl font-black text-white">Uw Gegevens</h2>
                     </div>
                     
                     @auth
-                        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4">
+                        <div class="bg-blue-900/50 border border-blue-700 rounded-lg p-4 mb-4">
                             <div class="flex items-start">
-                                <svg class="w-5 h-5 text-blue-600 mr-2 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                <svg class="w-5 h-5 text-blue-400 mr-2 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
                                 </svg>
-                                <p class="text-sm text-blue-800">
+                                <p class="text-sm text-blue-200">
                                     Uw gegevens zijn automatisch ingevuld. U kunt deze indien nodig aanpassen.
                                 </p>
                             </div>
@@ -212,7 +212,7 @@
                         <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl flex items-center justify-center mr-4">
                             <span class="text-2xl">📝</span>
                         </div>
-                        <h2 class="text-2xl font-black text-gray-900">Uw Klacht</h2>
+                        <h2 class="text-2xl font-black text-white">Uw Klacht</h2>
                     </div>
                     
                     <!-- Category -->
@@ -264,10 +264,10 @@
 
                     <!-- Photos -->
                     <div class="mb-6">
-                        <div class="bg-white border-2 border-gray-200 rounded-xl p-6">
+                        <div class="bg-slate-900 border-2 border-slate-700 rounded-xl p-6">
                             <div class="mb-4">
-                                <h3 class="text-lg font-bold text-gray-900 mb-2">📸 Foto's (optioneel)</h3>
-                                <p class="text-sm text-gray-600">
+                                <h3 class="text-lg font-bold text-white mb-2">📸 Foto's (optioneel)</h3>
+                                <p class="text-sm text-gray-300">
                                     Upload maximaal 3 foto's om het probleem te verduidelijken. Toegestane formaten: JPG, PNG. Maximaal 5MB per foto.
                                 </p>
                             </div>
@@ -304,7 +304,7 @@
                         <div class="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center mr-4">
                             <span class="text-2xl">📍</span>
                         </div>
-                        <h2 class="text-2xl font-black text-gray-900">Locatie</h2>
+                        <h2 class="text-2xl font-black text-white">Locatie</h2>
                     </div>
                     
                     <!-- Location Status -->
@@ -323,7 +323,7 @@
                             </svg>
                             Gebruik Mijn Locatie
                         </button>
-                        <p class="text-sm text-gray-600">
+                        <p class="text-sm text-gray-300">
                             Of voer hieronder handmatig het adres in waar het probleem zich bevindt.
                         </p>
                     </div>
@@ -346,7 +346,7 @@
                 </div>
 
                 <!-- Submit Button -->
-                <div class="mt-12 pt-8 border-t-2 border-gray-100">
+                <div class="mt-12 pt-8 border-t-2 border-slate-700">
                     <div class="flex flex-col sm:flex-row gap-4">
                         <button 
                             type="submit"
@@ -361,7 +361,7 @@
                         
                         <a 
                             href="{{ route('home') }}"
-                            class="flex-1 inline-flex items-center justify-center px-8 py-4 bg-gray-100 text-gray-700 text-lg font-bold rounded-xl hover:bg-gray-200 transition-all"
+                            class="flex-1 inline-flex items-center justify-center px-8 py-4 bg-slate-700 text-gray-200 text-lg font-bold rounded-xl hover:bg-slate-600 transition-all"
                         >
                             <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>

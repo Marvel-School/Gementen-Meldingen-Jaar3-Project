@@ -342,14 +342,17 @@
         <!-- Category Filter -->
         <div class="mb-3">
             <label for="category-filter" class="block text-xs font-medium text-gray-300 mb-1">Categorie</label>
-            <x-ui.select id="category-filter">
+            <select 
+                id="category-filter"
+                class="w-full h-12 px-4 bg-slate-900 border-2 border-slate-700 focus:border-blue-500 rounded-xl transition-all text-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+            >
                 <option value="">Alle categorieën</option>
                 <option value="straatverlichting">Straatverlichting</option>
                 <option value="zwerfvuil">Zwerfvuil</option>
                 <option value="groenvoorziening">Groenvoorziening</option>
                 <option value="wegdek">Wegdek</option>
                 <option value="overig">Overig</option>
-            </x-ui.select>
+            </select>
         </div>
         
         <!-- Action Buttons -->

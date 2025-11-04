@@ -10,11 +10,18 @@
       crossorigin="" />
 
 <style>
+    /* Modern dark theme background */
+    .klacht-detail-bg {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+        min-height: 100vh;
+    }
+    
     .mini-map {
-        height: 200px;
+        height: 250px;
         width: 100%;
-        border-radius: 0.5rem;
-        border: 1px solid hsl(var(--border));
+        border-radius: 0.75rem;
+        border: 2px solid rgba(148, 163, 184, 0.2);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
     }
     
     .status-badge {
@@ -50,38 +57,47 @@
     
     .photo-gallery {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 1rem;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.5rem;
     }
     
     .photo-item {
         position: relative;
         aspect-ratio: 1;
-        border-radius: 0.5rem;
+        border-radius: 1rem;
         overflow: hidden;
         cursor: pointer;
-        transition: transform 0.2s ease-in-out;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 2px solid rgba(148, 163, 184, 0.2);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     }
     
     .photo-item:hover {
-        transform: scale(1.02);
+        transform: translateY(-4px) scale(1.02);
+        box-shadow: 0 12px 24px rgba(59, 130, 246, 0.3);
+        border-color: rgba(59, 130, 246, 0.5);
     }
     
     .photo-item img {
         width: 100%;
         height: 100%;
         object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+    
+    .photo-item:hover img {
+        transform: scale(1.1);
     }
     
     .photo-overlay {
         position: absolute;
         inset: 0;
-        background: hsl(0 0% 0% / 0.5);
+        background: linear-gradient(135deg, rgba(59, 130, 246, 0.8), rgba(139, 92, 246, 0.8));
         display: flex;
         align-items: center;
         justify-content: center;
         opacity: 0;
-        transition: opacity 0.2s ease-in-out;
+        transition: opacity 0.3s ease-in-out;
     }
     
     .photo-item:hover .photo-overlay {
@@ -185,6 +201,48 @@
         min-width: 120px;
     }
     
+    /* Mini-map popup styling - high contrast */
+    #mini-map .leaflet-popup-content-wrapper {
+        background: #ffffff !important;
+        border: 2px solid #e2e8f0 !important;
+        border-radius: 0.5rem !important;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2) !important;
+    }
+    
+    #mini-map .leaflet-popup-content {
+        margin: 12px !important;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    }
+    
+    #mini-map .leaflet-popup-content h4 {
+        color: #0f172a !important;
+        font-weight: 800 !important;
+        font-size: 1.125rem !important;
+        margin: 0 0 8px 0 !important;
+    }
+    
+    #mini-map .leaflet-popup-content p {
+        color: #1e293b !important;
+        font-weight: 700 !important;
+        font-size: 1rem !important;
+        margin: 0 !important;
+    }
+    
+    #mini-map .leaflet-popup-close-button {
+        color: #475569 !important;
+        font-size: 24px !important;
+        font-weight: 400 !important;
+    }
+    
+    #mini-map .leaflet-popup-close-button:hover {
+        color: #0f172a !important;
+        background-color: #f1f5f9 !important;
+    }
+    
+    #mini-map .leaflet-popup-tip {
+        background: #ffffff !important;
+    }
+    
     @media (max-width: 768px) {
         .mini-map {
             height: 150px;
@@ -208,23 +266,32 @@
 
 
 @section('content')
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-    <!-- Header -->
-    <div class="mb-6">
-        <div class="flex items-center justify-between">
-            <div>
-                <h1 class="text-2xl font-bold text-gray-900">Klacht #{{ $klacht->id }}</h1>
-                <p class="text-sm text-gray-600 mt-1">
-                    Ingediend op {{ $klacht->created_at->format('d-m-Y \o\m H:i') }}
-                </p>
+<div class="klacht-detail-bg min-h-screen py-8 relative z-0">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-0">
+    <!-- Modern Header -->
+    <div class="mb-8">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div class="relative">
+                <div class="absolute -inset-4 bg-gradient-to-r from-blue-500/20 via-purple-500/20 to-pink-500/20 rounded-2xl blur-2xl opacity-50"></div>
+                <div class="relative">
+                    <h1 class="text-4xl font-black text-white mb-2 tracking-tight flex items-center gap-3">
+                        Klacht #{{ $klacht->id }}
+                        <span class="status-badge status-{{ $klacht->status }}">
+                            {{ $klacht->status_label }}
+                        </span>
+                    </h1>
+                    <p class="text-lg text-gray-300 font-medium flex items-center gap-2">
+                        <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                        Ingediend op {{ $klacht->created_at->format('d-m-Y \o\m H:i') }}
+                    </p>
+                </div>
             </div>
-            <div class="flex items-center space-x-3">
-                <span class="status-badge status-{{ $klacht->status }}">
-                    {{ $klacht->status_label }}
-                </span>
+            <div>
                 <a href="{{ route('admin.dashboard') }}" 
-                   class="inline-flex items-center px-3 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gemeente-blauw">
-                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                   class="inline-flex items-center gap-2 px-6 py-3 border-2 border-slate-600/50 rounded-xl bg-slate-800/50 text-gray-200 font-bold hover:bg-slate-700/50 hover:border-blue-500/50 hover:shadow-xl hover:shadow-blue-500/20 transition-all backdrop-blur-sm hover:scale-105">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
                     </svg>
                     Terug naar Dashboard
@@ -237,28 +304,35 @@
         <!-- Main Content -->
         <div class="lg:col-span-2 space-y-6">
             <!-- Klacht Details -->
-            <div class="bg-white shadow rounded-lg p-6">
-                <h2 class="text-lg font-semibold text-gray-900 mb-4">Klacht Details</h2>
+            <div class="bg-gradient-to-br from-slate-800/95 to-slate-900/98 backdrop-blur-xl border border-slate-700/50 shadow-2xl rounded-2xl p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/30">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl font-black text-white">Klacht Details</h2>
+                </div>
                 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Naam</label>
-                        <p class="text-sm text-gray-900">{{ $klacht->naam }}</p>
+                        <label class="block text-sm font-bold text-gray-400 mb-2 uppercase tracking-wider">Naam</label>
+                        <p class="text-base text-white font-semibold">{{ $klacht->naam }}</p>
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">E-mail</label>
-                        <p class="text-sm text-gray-900">
-                            <a href="mailto:{{ $klacht->email }}" class="text-gemeente-blauw hover:underline">
+                        <label class="block text-sm font-bold text-gray-400 mb-2 uppercase tracking-wider">E-mail</label>
+                        <p class="text-base text-white font-semibold">
+                            <a href="mailto:{{ $klacht->email }}" class="text-blue-400 hover:text-blue-300 hover:underline transition-colors">
                                 {{ $klacht->email }}
                             </a>
                         </p>
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Categorie</label>
-                        <p class="text-sm text-gray-900">{{ ucfirst(str_replace('_', ' ', $klacht->categorie)) }}</p>
+                        <label class="block text-sm font-bold text-gray-400 mb-2 uppercase tracking-wider">Categorie</label>
+                        <p class="text-base text-white font-semibold">{{ ucfirst(str_replace('_', ' ', $klacht->categorie)) }}</p>
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
+                        <label class="block text-sm font-bold text-gray-400 mb-2 uppercase tracking-wider">Status</label>
                         <span class="status-badge status-{{ $klacht->status }}">
                             {{ $klacht->status_label }}
                         </span>
@@ -266,33 +340,53 @@
                 </div>
 
                 <div class="mb-6">
-                    <label class="block text-sm font-medium text-gray-700 mb-2">Beschrijving</label>
-                    <div class="bg-gray-50 rounded-md p-4">
-                        <p class="text-sm text-gray-900 whitespace-pre-wrap">{{ $klacht->beschrijving }}</p>
+                    <label class="block text-sm font-bold text-gray-400 mb-3 uppercase tracking-wider">Beschrijving</label>
+                    <div class="bg-slate-900/80 border-2 border-blue-500/30 rounded-xl p-5 backdrop-blur-sm">
+                        <p class="text-base text-white font-medium leading-relaxed whitespace-pre-wrap">{{ $klacht->beschrijving }}</p>
                     </div>
                 </div>
 
                 @if($klacht->adres)
-                <div class="mb-6">
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Adres</label>
-                    <p class="text-sm text-gray-900">{{ $klacht->adres }}</p>
+                <div>
+                    <label class="block text-sm font-bold text-gray-400 mb-2 uppercase tracking-wider">Adres</label>
+                    <p class="text-base text-white font-semibold flex items-center gap-2">
+                        <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        {{ $klacht->adres }}
+                    </p>
                 </div>
                 @endif
             </div>
 
             <!-- Foto's -->
             @if($klacht->fotos->count() > 0)
-            <div class="bg-white shadow rounded-lg p-6">
-                <h2 class="text-lg font-semibold text-gray-900 mb-4">
-                    Foto's ({{ $klacht->fotos->count() }})
-                </h2>
+            <div class="bg-gradient-to-br from-slate-800/95 to-slate-900/98 backdrop-blur-xl border border-slate-700/50 shadow-2xl rounded-2xl p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl flex items-center justify-center shadow-lg shadow-purple-500/30">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-black text-white">Foto's</h2>
+                        <p class="text-sm text-gray-400 font-medium">{{ $klacht->fotos->count() }} {{ $klacht->fotos->count() == 1 ? 'foto' : 'foto\'s' }} bijgevoegd</p>
+                    </div>
+                </div>
                 
                 <div class="photo-gallery">
                     @foreach($klacht->fotos as $foto)
-                    <div class="photo-item" onclick="openLightbox('{{ $foto->url }}', '{{ $foto->originele_naam }}')">
-                        <img src="{{ $foto->url }}" alt="{{ $foto->originele_naam }}" loading="lazy">
+                    @php
+                        $photoUrl = route('klacht.foto', ['foto' => $foto->id]);
+                    @endphp
+                    <div class="photo-item" onclick="openLightbox('{{ $photoUrl }}', '{{ $foto->originele_naam ?? 'Foto' }}')">
+                        <img src="{{ $photoUrl }}" 
+                             alt="{{ $foto->originele_naam ?? 'Klacht foto' }}" 
+                             loading="lazy"
+                             onerror="console.error('Failed to load image:', this.src); this.onerror=null; this.parentElement.innerHTML='<div class=\'flex items-center justify-center h-full bg-slate-700 text-gray-400\'><div class=\'text-center p-4\'><svg class=\'w-12 h-12 mx-auto mb-2 text-gray-500\' fill=\'none\' stroke=\'currentColor\' viewBox=\'0 0 24 24\'><path stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'2\' d=\'M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z\'></path></svg><p class=\'text-sm\'>Foto niet beschikbaar</p><p class=\'text-xs mt-1\'>{{ $foto->originele_naam ?? '' }}</p></div></div>';">
                         <div class="photo-overlay">
-                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
                             </svg>
                         </div>
@@ -300,17 +394,44 @@
                     @endforeach
                 </div>
             </div>
+            @else
+            <div class="bg-gradient-to-br from-slate-800/95 to-slate-900/98 backdrop-blur-xl border border-slate-700/50 shadow-2xl rounded-2xl p-8">
+                <div class="text-center py-8">
+                    <svg class="w-16 h-16 text-gray-500 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    <p class="text-gray-400 font-medium">Geen foto's bijgevoegd bij deze klacht</p>
+                </div>
+            </div>
             @endif
 
             <!-- Locatie -->
             @if($klacht->latitude && $klacht->longitude)
-            <div class="bg-white shadow rounded-lg p-6">
-                <h2 class="text-lg font-semibold text-gray-900 mb-4">Locatie</h2>
+            <div class="bg-gradient-to-br from-slate-800/95 to-slate-900/98 backdrop-blur-xl border border-slate-700/50 shadow-2xl rounded-2xl p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-teal-600 rounded-xl flex items-center justify-center shadow-lg shadow-green-500/30">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl font-black text-white">Locatie</h2>
+                </div>
                 <div class="mini-map" id="mini-map"></div>
-                <div class="mt-3 text-sm text-gray-600">
-                    <p><strong>Coördinaten:</strong> {{ $klacht->latitude }}, {{ $klacht->longitude }}</p>
+                <div class="mt-4 space-y-2 text-sm text-gray-300 font-medium">
+                    <p class="flex items-center gap-2">
+                        <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path>
+                        </svg>
+                        <strong class="text-white">Coördinaten:</strong> {{ $klacht->latitude }}, {{ $klacht->longitude }}
+                    </p>
                     @if($klacht->adres)
-                    <p><strong>Adres:</strong> {{ $klacht->adres }}</p>
+                    <p class="flex items-center gap-2">
+                        <svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                        </svg>
+                        <strong class="text-white">Adres:</strong> {{ $klacht->adres }}
+                    </p>
                     @endif
                 </div>
             </div>
@@ -320,90 +441,126 @@
         <!-- Sidebar -->
         <div class="space-y-6">
             <!-- Status Wijzigen -->
-            <div class="bg-white shadow rounded-lg p-6">
-                <h2 class="text-lg font-semibold text-gray-900 mb-4">Status Wijzigen</h2>
+            <div class="bg-gradient-to-br from-slate-800/95 to-slate-900/98 backdrop-blur-xl border border-slate-700/50 shadow-2xl rounded-2xl p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 bg-gradient-to-br from-amber-500 to-orange-600 rounded-xl flex items-center justify-center shadow-lg shadow-amber-500/30">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-black text-white">Status Wijzigen</h2>
+                        <p class="text-sm text-gray-400 font-medium">Update de status</p>
+                    </div>
+                </div>
                 
-                <form action="{{ route('admin.klacht.update-status', $klacht->id) }}" method="POST" class="status-change-form">
+                <form action="{{ route('admin.klacht.update-status', $klacht->id) }}" method="POST" class="space-y-5">
                     @csrf
                     @method('PATCH')
                     
-                    <div class="mb-4">
-                        <label for="status" class="block text-sm font-medium text-gray-700 mb-2">
+                    <div>
+                        <label for="status" class="block text-sm font-bold text-gray-300 mb-3 uppercase tracking-wider">
                             Nieuwe Status
                         </label>
                         <select name="status" id="status" 
-                                class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gemeente-blauw focus:border-gemeente-blauw">
-                            <option value="open" {{ $klacht->status === 'open' ? 'selected' : '' }}>Open</option>
-                            <option value="in_behandeling" {{ $klacht->status === 'in_behandeling' ? 'selected' : '' }}>In Behandeling</option>
-                            <option value="gesloten" {{ $klacht->status === 'gesloten' ? 'selected' : '' }}>Gesloten</option>
+                                class="w-full h-14 px-5 bg-slate-900/80 border-2 border-slate-700/50 focus:border-amber-500 rounded-xl transition-all text-white focus:outline-none focus:ring-2 focus:ring-amber-500/30 backdrop-blur-sm font-medium">
+                            <option value="open" {{ $klacht->status === 'open' ? 'selected' : '' }}>🔴 Open</option>
+                            <option value="in_behandeling" {{ $klacht->status === 'in_behandeling' ? 'selected' : '' }}>🟡 In Behandeling</option>
+                            <option value="gesloten" {{ $klacht->status === 'gesloten' ? 'selected' : '' }}>🟢 Gesloten</option>
                         </select>
                     </div>
                     
                     <button type="submit" 
-                            class="w-full bg-gemeente-blauw text-white px-4 py-2 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gemeente-blauw transition-colors">
+                            class="w-full px-6 py-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold rounded-xl shadow-2xl shadow-blue-500/40 transition-all hover:scale-105 flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
                         Status Bijwerken
                     </button>
                 </form>
             </div>
 
             <!-- Notities Toevoegen -->
-            <div class="bg-white shadow rounded-lg p-6">
-                <h2 class="text-lg font-semibold text-gray-900 mb-4">Notitie Toevoegen</h2>
+            <div class="bg-gradient-to-br from-slate-800/95 to-slate-900/98 backdrop-blur-xl border border-slate-700/50 shadow-2xl rounded-2xl p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl flex items-center justify-center shadow-lg shadow-purple-500/30">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-black text-white">Notitie Toevoegen</h2>
+                        <p class="text-sm text-gray-400 font-medium">Interne notitie</p>
+                    </div>
+                </div>
                 
-                <form action="{{ route('admin.klacht.add-notitie') }}" method="POST">
+                <form action="{{ route('admin.klacht.add-notitie') }}" method="POST" class="space-y-5">
                     @csrf
                     <input type="hidden" name="klacht_id" value="{{ $klacht->id }}">
                     
-                    <div class="mb-4">
-                        <label for="notitie" class="block text-sm font-medium text-gray-700 mb-2">
+                    <div>
+                        <label for="notitie" class="block text-sm font-bold text-gray-300 mb-3 uppercase tracking-wider">
                             Interne Notitie
                         </label>
                         <textarea name="notitie" id="notitie" rows="4" 
-                                  class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gemeente-blauw focus:border-gemeente-blauw"
+                                  class="w-full px-5 py-4 bg-slate-900/80 border-2 border-slate-700/50 focus:border-purple-500 rounded-xl transition-all text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500/30 backdrop-blur-sm font-medium"
                                   placeholder="Voeg een interne notitie toe..." required></textarea>
                     </div>
                     
                     <button type="submit" 
-                            class="w-full bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition-colors">
+                            class="w-full px-6 py-4 bg-gradient-to-r from-green-600 to-emerald-700 hover:from-green-700 hover:to-emerald-800 text-white font-bold rounded-xl shadow-2xl shadow-green-500/40 transition-all hover:scale-105 flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                        </svg>
                         Notitie Toevoegen
                     </button>
                 </form>
             </div>
 
             <!-- Acties -->
-            <div class="bg-white shadow rounded-lg p-6">
-                <h2 class="text-lg font-semibold text-gray-900 mb-4">Acties</h2>
+            <div class="bg-gradient-to-br from-slate-800/95 to-slate-900/98 backdrop-blur-xl border border-slate-700/50 shadow-2xl rounded-2xl p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center shadow-lg shadow-green-500/30">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-black text-white">Acties</h2>
+                        <p class="text-sm text-gray-400 font-medium">Beheer deze klacht</p>
+                    </div>
+                </div>
                 
-                <div class="action-buttons">
+                <div class="action-buttons flex-col space-y-3">
                     <a href="{{ route('admin.kaart') }}?klacht={{ $klacht->id }}" 
-                       class="btn inline-flex items-center justify-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gemeente-blauw transition-colors">
-                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                       class="btn inline-flex items-center justify-center gap-2 px-6 py-3 border-2 border-blue-600/50 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 hover:border-blue-500 hover:shadow-xl hover:shadow-blue-500/30 transition-all hover:scale-105">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                         </svg>
                         Bekijk op Kaart
                     </a>
                     
-                    <form id="archive-form" action="{{ route('admin.klacht.archive', $klacht->id) }}" method="POST" class="btn">
+                    <form id="archive-form" action="{{ route('admin.klacht.archive', $klacht->id) }}" method="POST" class="w-full">
                         @csrf
                         @method('PATCH')
                         <button type="button" 
                                 id="archive-btn"
-                                class="w-full inline-flex items-center justify-center px-4 py-2 border border-yellow-300 text-sm font-medium rounded-md text-yellow-700 bg-yellow-50 hover:bg-yellow-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-500 transition-colors">
-                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8l4 4 4-4m6 5l-3 3-3-3"></path>
+                                class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 border-2 border-yellow-600/50 rounded-xl bg-yellow-600 text-white font-bold hover:bg-yellow-700 hover:border-yellow-500 hover:shadow-xl hover:shadow-yellow-500/30 transition-all hover:scale-105">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path>
                             </svg>
                             Archiveren
                         </button>
                     </form>
                     
-                    <form id="delete-form" action="{{ route('admin.klacht.delete', $klacht->id) }}" method="POST" class="btn">
+                    <form id="delete-form" action="{{ route('admin.klacht.delete', $klacht->id) }}" method="POST" class="w-full">
                         @csrf
                         @method('DELETE')
                         <button type="button" 
                                 id="delete-btn"
-                                class="w-full inline-flex items-center justify-center px-4 py-2 border border-red-300 text-sm font-medium rounded-md text-red-700 bg-red-50 hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition-colors">
-                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 border-2 border-red-600/50 rounded-xl bg-red-600 text-white font-bold hover:bg-red-700 hover:border-red-500 hover:shadow-xl hover:shadow-red-500/30 transition-all hover:scale-105">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
                             </svg>
                             Verwijderen
@@ -416,35 +573,50 @@
 
     <!-- Notities Geschiedenis -->
     @if($klacht->notities->count() > 0)
-    <div class="mt-6 bg-white shadow rounded-lg p-6">
-        <h2 class="text-lg font-semibold text-gray-900 mb-4">
-            Notities Geschiedenis ({{ $klacht->notities->count() }})
-        </h2>
+    <div class="mt-6 bg-gradient-to-br from-slate-800/95 to-slate-900/98 backdrop-blur-xl border border-slate-700/50 shadow-2xl rounded-2xl p-8">
+        <div class="flex items-center gap-3 mb-6">
+            <div class="w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-500/30">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                </svg>
+            </div>
+            <div>
+                <h2 class="text-2xl font-black text-white flex items-center gap-3">
+                    Notities Geschiedenis
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">
+                        {{ $klacht->notities->count() }}
+                    </span>
+                </h2>
+                <p class="text-sm text-gray-400 font-medium">Interne communicatie</p>
+            </div>
+        </div>
         
-        <div class="notes-section">
+        <div class="notes-section space-y-4">
             @foreach($klacht->notities->sortByDesc('created_at') as $notitie)
-            <div class="note-item admin">
-                <div class="flex items-start justify-between mb-2">
-                    <div class="flex items-center space-x-2">
-                        <div class="w-8 h-8 bg-gemeente-blauw rounded-full flex items-center justify-center">
-                            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="bg-slate-900/50 border-l-4 border-blue-500 rounded-xl p-5">
+                <div class="flex items-start justify-between mb-3">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full flex items-center justify-center shadow-lg">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
                             </svg>
                         </div>
                         <div>
-                            <p class="text-sm font-medium text-gray-900">{{ $notitie->user->name }}</p>
-                            <p class="text-xs text-gray-500">{{ $notitie->created_at->format('d-m-Y H:i') }}</p>
+                            <p class="text-base font-bold text-white">{{ $notitie->user->name }}</p>
+                            <p class="text-sm text-gray-400 font-medium">{{ $notitie->created_at->format('d-m-Y H:i') }}</p>
                         </div>
                     </div>
                 </div>
-                <div class="ml-10">
-                    <p class="text-sm text-gray-700 whitespace-pre-wrap">{{ $notitie->notitie }}</p>
+                <div class="ml-13">
+                    <p class="text-base text-gray-200 font-medium leading-relaxed whitespace-pre-wrap">{{ $notitie->notitie }}</p>
                 </div>
             </div>
             @endforeach
         </div>
     </div>
     @endif
+</div>
+</div>
 </div>
 
 <!-- Lightbox for photos -->
@@ -462,8 +634,8 @@
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" 
         crossorigin=""></script>
 
-<script>
-// Inline modern dialog implementation
+<script data-version="3.0-{{ time() }}">
+// Inline modern dialog implementation - v3.0 with high contrast buttons
 function createModernDialog(options) {
     return new Promise((resolve) => {
         // Create overlay
@@ -494,14 +666,12 @@ function createModernDialog(options) {
                 <div class="mb-6 text-gray-600">
                     ${options.description}
                 </div>
-                <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-3">
-                    <button class="dialog-cancel px-4 py-2 rounded-md border border-gray-300 bg-white text-gray-700 font-medium hover:bg-gray-50 transition-colors">
+                <div style="display: flex; flex-direction: column-reverse; gap: 0.75rem;">
+                    <button class="dialog-cancel" style="padding: 0.75rem 1.5rem; border-radius: 0.5rem; border: 3px solid #1e293b; background-color: #ffffff; color: #0f172a; font-weight: 800; font-size: 1rem; transition: all 0.2s; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); cursor: pointer;">
                         ${options.cancelText}
                     </button>
-                    <button class="dialog-confirm px-4 py-2 rounded-md font-medium transition-colors ${colors.bg} ${colors.hover} text-white">
-                        ${options.confirmText}
-                    </button>
-                </div>
+                    <button class="dialog-confirm" style="padding: 0.75rem 1.5rem; border-radius: 0.5rem; font-weight: 800; font-size: 1rem; transition: all 0.2s; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); background-color: ${options.variant === 'destructive' ? '#dc2626' : '#2563eb'}; color: #ffffff; border: none; cursor: pointer;">
+                        ${
             </div>
         `;
         
@@ -561,9 +731,9 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Add popup with complaint info
     marker.bindPopup(`
-        <div class="text-center">
-            <h4 class="font-semibold">Klacht #{{ $klacht->id }}</h4>
-            <p class="text-sm text-gray-600">{{ ucfirst(str_replace('_', ' ', $klacht->categorie)) }}</p>
+        <div style="text-align: center; padding: 8px;">
+            <h4 style="font-weight: 800; font-size: 1.125rem; color: #0f172a; margin: 0 0 8px 0; line-height: 1.4;">Klacht #{{ $klacht->id }}</h4>
+            <p style="font-weight: 700; font-size: 1rem; color: #1e293b; margin: 0; line-height: 1.5;">{{ ucfirst(str_replace('_', ' ', $klacht->categorie)) }}</p>
         </div>
     `).openPopup();
     @endif

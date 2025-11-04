@@ -78,45 +78,45 @@
                 <h2 class="text-3xl font-black text-white">Welke Gegevens Verzamelen Wij?</h2>
             </div>
             
-            <p class="text-gray-700 mb-6 text-lg">Wij verzamelen alleen de gegevens die noodzakelijk zijn voor het behandelen van uw klacht:</p>
+            <p class="text-gray-300 mb-6 text-lg">Wij verzamelen alleen de gegevens die noodzakelijk zijn voor het behandelen van uw klacht:</p>
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="bg-white rounded-xl p-6 border-2 border-gray-100 hover:border-green-300 hover:shadow-lg transition-all">
+                <div class="bg-slate-800 rounded-xl p-6 border-2 border-slate-700 hover:border-green-500 hover:shadow-lg transition-all">
                     <div class="flex items-start">
                         <div class="text-3xl mr-4">👤</div>
                         <div>
-                            <h3 class="font-bold text-gray-900 mb-2">Contactgegevens</h3>
-                            <p class="text-gray-600 text-sm">Uw naam en e-mailadres</p>
+                            <h3 class="font-bold text-white mb-2">Contactgegevens</h3>
+                            <p class="text-gray-300 text-sm">Uw naam en e-mailadres</p>
                         </div>
                     </div>
                 </div>
                 
-                <div class="bg-white rounded-xl p-6 border-2 border-gray-100 hover:border-green-300 hover:shadow-lg transition-all">
+                <div class="bg-slate-800 rounded-xl p-6 border-2 border-slate-700 hover:border-green-500 hover:shadow-lg transition-all">
                     <div class="flex items-start">
                         <div class="text-3xl mr-4">📝</div>
                         <div>
-                            <h3 class="font-bold text-gray-900 mb-2">Klachtgegevens</h3>
-                            <p class="text-gray-600 text-sm">Categorie, beschrijving en foto's</p>
+                            <h3 class="font-bold text-white mb-2">Klachtgegevens</h3>
+                            <p class="text-gray-300 text-sm">Categorie, beschrijving en foto's</p>
                         </div>
                     </div>
                 </div>
                 
-                <div class="bg-white rounded-xl p-6 border-2 border-gray-100 hover:border-green-300 hover:shadow-lg transition-all">
+                <div class="bg-slate-800 rounded-xl p-6 border-2 border-slate-700 hover:border-green-500 hover:shadow-lg transition-all">
                     <div class="flex items-start">
                         <div class="text-3xl mr-4">📍</div>
                         <div>
-                            <h3 class="font-bold text-gray-900 mb-2">Locatiegegevens</h3>
-                            <p class="text-gray-600 text-sm">GPS-coördinaten of adres</p>
+                            <h3 class="font-bold text-white mb-2">Locatiegegevens</h3>
+                            <p class="text-gray-300 text-sm">GPS-coördinaten of adres</p>
                         </div>
                     </div>
                 </div>
                 
-                <div class="bg-white rounded-xl p-6 border-2 border-gray-100 hover:border-green-300 hover:shadow-lg transition-all">
+                <div class="bg-slate-800 rounded-xl p-6 border-2 border-slate-700 hover:border-green-500 hover:shadow-lg transition-all">
                     <div class="flex items-start">
                         <div class="text-3xl mr-4">💻</div>
                         <div>
-                            <h3 class="font-bold text-gray-900 mb-2">Technische gegevens</h3>
-                            <p class="text-gray-600 text-sm">IP-adres (gehashed na 30 dagen)</p>
+                            <h3 class="font-bold text-white mb-2">Technische gegevens</h3>
+                            <p class="text-gray-300 text-sm">IP-adres (gehashed na 30 dagen)</p>
                         </div>
                     </div>
                 </div>
@@ -129,22 +129,22 @@
                 <div class="w-10 h-10 bg-gradient-to-br from-amber-500 to-orange-600 rounded-xl flex items-center justify-center mr-4">
                     <span class="text-2xl">⏱️</span>
                 </div>
-                <h2 class="text-3xl font-black text-gray-900">Hoe Lang Bewaren Wij Uw Gegevens?</h2>
+                <h2 class="text-3xl font-black text-white">Hoe Lang Bewaren Wij Uw Gegevens?</h2>
             </div>
             
-            <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl p-8 border-2 border-amber-200">
+            <div class="bg-gradient-to-br from-amber-900/30 to-orange-900/30 rounded-2xl p-8 border-2 border-amber-700">
                 <div class="space-y-4">
                     <div class="flex items-center">
-                        <div class="w-2 h-2 bg-amber-600 rounded-full mr-3"></div>
-                        <p class="text-gray-800"><strong class="text-gray-900">Klachtgegevens:</strong> Automatisch gearchiveerd na 6 maanden</p>
+                        <div class="w-2 h-2 bg-amber-400 rounded-full mr-3"></div>
+                        <p class="text-gray-200"><strong class="text-white">Klachtgegevens:</strong> Automatisch gearchiveerd na 6 maanden</p>
                     </div>
                     <div class="flex items-center">
-                        <div class="w-2 h-2 bg-amber-600 rounded-full mr-3"></div>
-                        <p class="text-gray-800"><strong class="text-gray-900">IP-adressen:</strong> Gehashed na 30 dagen voor privacybescherming</p>
+                        <div class="w-2 h-2 bg-amber-400 rounded-full mr-3"></div>
+                        <p class="text-gray-200"><strong class="text-white">IP-adressen:</strong> Gehashed na 30 dagen voor privacybescherming</p>
                     </div>
                     <div class="flex items-center">
-                        <div class="w-2 h-2 bg-amber-600 rounded-full mr-3"></div>
-                        <p class="text-gray-800"><strong class="text-gray-900">Foto's:</strong> Bewaard zolang de klacht actief is</p>
+                        <div class="w-2 h-2 bg-amber-400 rounded-full mr-3"></div>
+                        <p class="text-gray-200"><strong class="text-white">Foto's:</strong> Bewaard zolang de klacht actief is</p>
                     </div>
                 </div>
             </div>
@@ -156,52 +156,52 @@
                 <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl flex items-center justify-center mr-4">
                     <span class="text-2xl">⚖️</span>
                 </div>
-                <h2 class="text-3xl font-black text-gray-900">Uw Rechten</h2>
+                <h2 class="text-3xl font-black text-white">Uw Rechten</h2>
             </div>
             
-            <p class="text-gray-700 mb-6 text-lg">U heeft de volgende rechten betreffende uw persoonlijke gegevens:</p>
+            <p class="text-gray-300 mb-6 text-lg">U heeft de volgende rechten betreffende uw persoonlijke gegevens:</p>
             
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div class="bg-white rounded-xl p-6 border-l-4 border-purple-500 shadow-sm hover:shadow-md transition-shadow">
-                    <h3 class="font-bold text-gray-900 mb-2 flex items-center">
+                <div class="bg-slate-800 rounded-xl p-6 border-l-4 border-purple-500 shadow-sm hover:shadow-md transition-shadow">
+                    <h3 class="font-bold text-white mb-2 flex items-center">
                         <span class="text-xl mr-2">👁️</span> Inzage
                     </h3>
-                    <p class="text-gray-600 text-sm">Opvragen welke gegevens wij van u hebben</p>
+                    <p class="text-gray-300 text-sm">Opvragen welke gegevens wij van u hebben</p>
                 </div>
                 
-                <div class="bg-white rounded-xl p-6 border-l-4 border-blue-500 shadow-sm hover:shadow-md transition-shadow">
-                    <h3 class="font-bold text-gray-900 mb-2 flex items-center">
+                <div class="bg-slate-800 rounded-xl p-6 border-l-4 border-blue-500 shadow-sm hover:shadow-md transition-shadow">
+                    <h3 class="font-bold text-white mb-2 flex items-center">
                         <span class="text-xl mr-2">✏️</span> Rectificatie
                     </h3>
-                    <p class="text-gray-600 text-sm">Onjuiste gegevens laten corrigeren</p>
+                    <p class="text-gray-300 text-sm">Onjuiste gegevens laten corrigeren</p>
                 </div>
                 
-                <div class="bg-white rounded-xl p-6 border-l-4 border-red-500 shadow-sm hover:shadow-md transition-shadow">
-                    <h3 class="font-bold text-gray-900 mb-2 flex items-center">
+                <div class="bg-slate-800 rounded-xl p-6 border-l-4 border-red-500 shadow-sm hover:shadow-md transition-shadow">
+                    <h3 class="font-bold text-white mb-2 flex items-center">
                         <span class="text-xl mr-2">🗑️</span> Verwijdering
                     </h3>
-                    <p class="text-gray-600 text-sm">Verzoeken uw gegevens te laten verwijderen</p>
+                    <p class="text-gray-300 text-sm">Verzoeken uw gegevens te laten verwijderen</p>
                 </div>
                 
-                <div class="bg-white rounded-xl p-6 border-l-4 border-yellow-500 shadow-sm hover:shadow-md transition-shadow">
-                    <h3 class="font-bold text-gray-900 mb-2 flex items-center">
+                <div class="bg-slate-800 rounded-xl p-6 border-l-4 border-yellow-500 shadow-sm hover:shadow-md transition-shadow">
+                    <h3 class="font-bold text-white mb-2 flex items-center">
                         <span class="text-xl mr-2">⏸️</span> Beperking
                     </h3>
-                    <p class="text-gray-600 text-sm">Verwerking van uw gegevens beperken</p>
+                    <p class="text-gray-300 text-sm">Verwerking van uw gegevens beperken</p>
                 </div>
                 
-                <div class="bg-white rounded-xl p-6 border-l-4 border-green-500 shadow-sm hover:shadow-md transition-shadow">
-                    <h3 class="font-bold text-gray-900 mb-2 flex items-center">
+                <div class="bg-slate-800 rounded-xl p-6 border-l-4 border-green-500 shadow-sm hover:shadow-md transition-shadow">
+                    <h3 class="font-bold text-white mb-2 flex items-center">
                         <span class="text-xl mr-2">📦</span> Overdraagbaarheid
                     </h3>
-                    <p class="text-gray-600 text-sm">Gegevens in gestructureerd formaat opvragen</p>
+                    <p class="text-gray-300 text-sm">Gegevens in gestructureerd formaat opvragen</p>
                 </div>
                 
-                <div class="bg-white rounded-xl p-6 border-l-4 border-orange-500 shadow-sm hover:shadow-md transition-shadow">
-                    <h3 class="font-bold text-gray-900 mb-2 flex items-center">
+                <div class="bg-slate-800 rounded-xl p-6 border-l-4 border-orange-500 shadow-sm hover:shadow-md transition-shadow">
+                    <h3 class="font-bold text-white mb-2 flex items-center">
                         <span class="text-xl mr-2">🚫</span> Bezwaar
                     </h3>
-                    <p class="text-gray-600 text-sm">Bezwaar maken tegen verwerking</p>
+                    <p class="text-gray-300 text-sm">Bezwaar maken tegen verwerking</p>
                 </div>
             </div>
 
@@ -229,35 +229,35 @@
                 <div class="w-10 h-10 bg-gradient-to-br from-red-500 to-pink-600 rounded-xl flex items-center justify-center mr-4">
                     <span class="text-2xl">🔒</span>
                 </div>
-                <h2 class="text-3xl font-black text-gray-900">Beveiliging</h2>
+                <h2 class="text-3xl font-black text-white">Beveiliging</h2>
             </div>
             
-            <div class="bg-gradient-to-br from-red-50 to-pink-50 rounded-2xl p-8 border-2 border-red-200">
-                <p class="text-gray-800 mb-6 text-lg font-medium">Wij nemen passende technische en organisatorische maatregelen om uw gegevens te beschermen tegen:</p>
+            <div class="bg-gradient-to-br from-red-900/30 to-pink-900/30 rounded-2xl p-8 border-2 border-red-700">
+                <p class="text-gray-200 mb-6 text-lg font-medium">Wij nemen passende technische en organisatorische maatregelen om uw gegevens te beschermen tegen:</p>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="flex items-center">
-                        <svg class="w-6 h-6 text-red-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-6 h-6 text-red-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                         </svg>
-                        <span class="text-gray-800 font-medium">Ongeautoriseerde toegang</span>
+                        <span class="text-gray-200 font-medium">Ongeautoriseerde toegang</span>
                     </div>
                     <div class="flex items-center">
-                        <svg class="w-6 h-6 text-red-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-6 h-6 text-red-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                         </svg>
-                        <span class="text-gray-800 font-medium">Verlies of diefstal</span>
+                        <span class="text-gray-200 font-medium">Verlies of diefstal</span>
                     </div>
                     <div class="flex items-center">
-                        <svg class="w-6 h-6 text-red-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-6 h-6 text-red-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                         </svg>
-                        <span class="text-gray-800 font-medium">Ongewenste wijziging</span>
+                        <span class="text-gray-200 font-medium">Ongewenste wijziging</span>
                     </div>
                     <div class="flex items-center">
-                        <svg class="w-6 h-6 text-red-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-6 h-6 text-red-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                         </svg>
-                        <span class="text-gray-800 font-medium">Onrechtmatige verwerking</span>
+                        <span class="text-gray-200 font-medium">Onrechtmatige verwerking</span>
                     </div>
                 </div>
             </div>
@@ -269,47 +269,47 @@
                 <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-cyan-600 rounded-xl flex items-center justify-center mr-4">
                     <span class="text-2xl">📧</span>
                 </div>
-                <h2 class="text-3xl font-black text-gray-900">Contact</h2>
+                <h2 class="text-3xl font-black text-white">Contact</h2>
             </div>
             
-            <div class="bg-white rounded-2xl p-8 border-2 border-gray-200 shadow-lg">
-                <p class="text-gray-700 mb-6">
+            <div class="bg-slate-800 rounded-2xl p-8 border-2 border-slate-700 shadow-lg">
+                <p class="text-gray-300 mb-6">
                     Heeft u vragen over deze privacyverklaring of wilt u contact opnemen? 
                     Neem dan contact op met onze functionaris gegevensbescherming:
                 </p>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div class="flex items-start">
-                        <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-3 flex-shrink-0">
-                            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <div class="w-10 h-10 bg-blue-900 rounded-lg flex items-center justify-center mr-3 flex-shrink-0">
+                            <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
                             </svg>
                         </div>
                         <div>
-                            <p class="text-sm text-gray-600 mb-1">E-mail</p>
-                            <p class="font-bold text-gray-900">privacy@gemeente.nl</p>
+                            <p class="text-sm text-gray-400 mb-1">E-mail</p>
+                            <p class="font-bold text-white">privacy@gemeente.nl</p>
                         </div>
                     </div>
                     <div class="flex items-start">
-                        <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center mr-3 flex-shrink-0">
-                            <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <div class="w-10 h-10 bg-green-900 rounded-lg flex items-center justify-center mr-3 flex-shrink-0">
+                            <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
                             </svg>
                         </div>
                         <div>
-                            <p class="text-sm text-gray-600 mb-1">Telefoon</p>
-                            <p class="font-bold text-gray-900">14 [gemeente]</p>
+                            <p class="text-sm text-gray-400 mb-1">Telefoon</p>
+                            <p class="font-bold text-white">14 [gemeente]</p>
                         </div>
                     </div>
                     <div class="flex items-start">
-                        <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center mr-3 flex-shrink-0">
-                            <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <div class="w-10 h-10 bg-purple-900 rounded-lg flex items-center justify-center mr-3 flex-shrink-0">
+                            <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                             </svg>
                         </div>
                         <div>
-                            <p class="text-sm text-gray-600 mb-1">Post</p>
-                            <p class="font-bold text-gray-900 text-sm">Gemeente [Naam]<br>t.a.v. FG</p>
+                            <p class="text-sm text-gray-400 mb-1">Post</p>
+                            <p class="font-bold text-white text-sm">Gemeente [Naam]<br>t.a.v. FG</p>
                         </div>
                     </div>
                 </div>
@@ -317,11 +317,11 @@
         </div>
 
         <!-- Footer Info -->
-        <div class="bg-gray-100 rounded-2xl p-6 text-center">
-            <p class="text-sm text-gray-600 mb-2">
+        <div class="bg-slate-800 rounded-2xl p-6 text-center border-2 border-slate-700">
+            <p class="text-sm text-gray-300 mb-2">
                 <strong>Laatst bijgewerkt:</strong> {{ date('d-m-Y') }}
             </p>
-            <p class="text-xs text-gray-500">
+            <p class="text-xs text-gray-400">
                 Wij kunnen deze privacyverklaring van tijd tot tijd aanpassen. De meest actuele versie vindt u altijd op deze pagina.
             </p>
         </div>

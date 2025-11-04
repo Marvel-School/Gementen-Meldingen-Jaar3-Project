@@ -48,6 +48,14 @@ class AdminDashboardController extends Controller
     }
 
     /**
+     * Show the data management page (GDPR/AVG).
+     */
+    public function gdpr(): View
+    {
+        return view('admin.gdpr');
+    }
+
+    /**
      * API endpoint to get complaint markers for the map.
      * 
      * Returns unwrapped array for backward compatibility with frontend.

@@ -77,6 +77,40 @@
     transform: translate(-50%, -50%) rotate(45deg);
 }
 
+/* Animated ripple effect on marker click - properly centered */
+.custom-complaint-marker::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 60px;
+    height: 60px;
+    border: 3px solid rgba(59, 130, 246, 0.6);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.custom-complaint-marker.marker-clicked::before {
+    animation: ripple-pulse 1.5s ease-out;
+}
+
+@keyframes ripple-pulse {
+    0% {
+        transform: translate(-50%, -50%) scale(0.3);
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: 0;
+    }
+}
+
 /* Popup styles */
 .complaint-popup .leaflet-popup-content-wrapper {
     border-radius: 0.75rem;
@@ -224,19 +258,20 @@
     padding: 0.75rem 1.25rem;
     font-size: 0.9375rem;
     font-weight: 700;
-    color: hsl(var(--primary-foreground));
-    background-color: hsl(var(--primary));
+    color: #ffffff !important;
+    background-color: #3b82f6;
     border-radius: 0.5rem;
     text-decoration: none;
     transition: all 0.2s ease;
-    box-shadow: 0 2px 4px hsl(var(--border) / 0.2);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
     flex: 1;
 }
 
 .popup-link:hover {
-    background-color: hsl(var(--primary) / 0.9);
-    box-shadow: 0 4px 8px hsl(var(--border) / 0.3);
+    background-color: #2563eb;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
     transform: translateY(-1px);
+    color: #ffffff !important;
 }
 
 .popup-link:active {
@@ -247,19 +282,24 @@
     width: 1.125rem;
     height: 1.125rem;
     margin-right: 0.5rem;
+    color: #ffffff;
 }
 
 .popup-link-secondary {
-    background-color: hsl(var(--muted));
-    color: hsl(var(--foreground));
-    border: 2px solid hsl(var(--border));
+    background-color: #1e293b;
+    color: #ffffff !important;
+    border: 2px solid #475569;
     font-weight: 700;
 }
 
 .popup-link-secondary:hover {
-    background-color: hsl(var(--muted) / 0.8);
-    color: hsl(var(--foreground));
-    border-color: hsl(var(--border) / 0.7);
+    background-color: #334155;
+    color: #ffffff !important;
+    border-color: #64748b;
+}
+
+.popup-link-secondary svg {
+    color: #ffffff;
 }
 
 .complaint-popup .leaflet-popup-content .popup-name {

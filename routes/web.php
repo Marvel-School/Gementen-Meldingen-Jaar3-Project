@@ -93,6 +93,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Dashboard routes
         Route::get('dashboard', [App\Http\Controllers\AdminDashboardController::class, 'index'])->name('dashboard');
         Route::get('kaart', [App\Http\Controllers\AdminDashboardController::class, 'kaart'])->name('kaart');
+        Route::get('gdpr', [App\Http\Controllers\AdminDashboardController::class, 'gdpr'])->name('gdpr');
         Route::get('api/klachten', [App\Http\Controllers\AdminDashboardController::class, 'getKlachtenMarkers'])->name('api.klachten');
         
         // Klacht management routes

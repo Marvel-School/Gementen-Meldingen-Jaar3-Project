@@ -305,6 +305,23 @@ class ComplaintMap {
             });
         }
 
+        // Add click animation
+        marker.on('click', function(e) {
+            const markerElement = e.target._icon;
+            if (markerElement) {
+                // Remove existing animation class
+                markerElement.classList.remove('marker-clicked');
+                // Trigger reflow to restart animation
+                void markerElement.offsetWidth;
+                // Add animation class
+                markerElement.classList.add('marker-clicked');
+                // Remove class after animation completes
+                setTimeout(() => {
+                    markerElement.classList.remove('marker-clicked');
+                }, 1500);
+            }
+        });
+
         // Store complaint data with marker
         marker.complaintData = complaint;
 
@@ -343,7 +360,7 @@ class ComplaintMap {
         return `
             <div class="complaint-popup-content">
                 <div class="popup-header">
-                    <h3 class="popup-title">Klacht #${complaint.id}</h3>
+                    <h3 class="popup-title">Klacht #${complaint.id} - ${this.formatCategory(complaint.categorie)}</h3>
                     <span class="popup-status" style="background-color: ${statusColor};" aria-label="Status: ${statusLabel}">
                         ${statusLabel}
                     </span>

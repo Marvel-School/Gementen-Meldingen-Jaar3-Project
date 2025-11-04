@@ -5,177 +5,237 @@
 
 @push('styles')
 <style>
-    /* Modern gradient background - DARK MODE */
+    /* Modern animated background with particles */
     .dashboard-bg {
-        background: linear-gradient(135deg, hsl(220 13% 9%) 0%, hsl(220 13% 13%) 100%);
+        position: relative;
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
         min-height: 100vh;
+        overflow: hidden;
     }
     
-    /* Animated stat cards with glassmorphism - DARK MODE */
+    .dashboard-bg::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: 
+            radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+            radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+            radial-gradient(circle at 40% 20%, rgba(236, 72, 153, 0.08) 0%, transparent 50%);
+        animation: backgroundShift 20s ease-in-out infinite;
+        pointer-events: none;
+    }
+    
+    @keyframes backgroundShift {
+        0%, 100% { transform: translate(0, 0) scale(1); }
+        50% { transform: translate(-20px, 20px) scale(1.05); }
+    }
+    
+    /* Shine border effect for stat cards */
     .stat-card {
         position: relative;
         overflow: hidden;
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        background: hsl(var(--card) / 0.5);
-        backdrop-filter: blur(10px);
-        border: 1px solid hsl(var(--border) / 0.5);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(148, 163, 184, 0.1);
     }
     
     .stat-card::before {
         content: '';
         position: absolute;
-        top: 0;
-        left: -100%;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(90deg, transparent, hsl(var(--muted) / 0.4), transparent);
-        transition: left 0.5s;
-    }
-    
-    .stat-card:hover::before {
-        left: 100%;
-    }
-    
-    .stat-card:hover {
-        transform: translateY(-8px) scale(1.02);
-        box-shadow: 0 20px 40px hsl(var(--primary) / 0.3);
-        border-color: hsl(var(--primary) / 0.5);
-    }
-    
-    /* Animated icon containers */
-    .stat-icon {
-        position: relative;
-        transition: all 0.3s ease;
-    }
-    
-    .stat-card:hover .stat-icon {
-        transform: scale(1.1) rotate(5deg);
-    }
-    
-    /* Number ticker animation */
-    .stat-number {
-        font-variant-numeric: tabular-nums;
-        transition: all 0.3s ease;
-    }
-    
-    .stat-card:hover .stat-number {
-        color: hsl(var(--primary-light));
-        transform: scale(1.05);
-    }
-    
-    /* Gradient text - DARK MODE */
-    .gradient-text {
-        background: linear-gradient(135deg, hsl(var(--primary-light)) 0%, hsl(var(--primary)) 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-    }
-    
-    /* Animated border beam effect */
-    @keyframes border-beam {
-        0% {
-            offset-distance: 0%;
-        }
-        100% {
-            offset-distance: 100%;
-        }
-    }
-    
-    .border-beam {
-        position: relative;
-        overflow: hidden;
-    }
-    
-    .border-beam::after {
-        content: '';
-        position: absolute;
         inset: 0;
         border-radius: inherit;
         padding: 2px;
-        background: linear-gradient(90deg, transparent, hsl(var(--gemeente-blue)), transparent);
+        background: linear-gradient(135deg, transparent, rgba(59, 130, 246, 0.5), transparent);
         -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
         -webkit-mask-composite: xor;
         mask-composite: exclude;
-        animation: border-beam 3s linear infinite;
+        opacity: 0;
+        transition: opacity 0.4s;
     }
     
-    /* Modern card styling - DARK MODE */
+    .stat-card:hover::before {
+        opacity: 1;
+        animation: shine-rotate 2s linear infinite;
+    }
+    
+    @keyframes shine-rotate {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 
+            0 20px 40px rgba(0, 0, 0, 0.4),
+            0 0 0 1px rgba(59, 130, 246, 0.2),
+            inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        border-color: rgba(59, 130, 246, 0.3);
+    }
+    
+    /* Animated icon with glow */
+    .stat-icon {
+        position: relative;
+        transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    
+    .stat-card:hover .stat-icon {
+        transform: scale(1.15) rotate(-5deg);
+        filter: drop-shadow(0 0 20px currentColor);
+    }
+    
+    /* Number ticker with gradient */
+    .stat-number {
+        font-variant-numeric: tabular-nums;
+        transition: all 0.4s ease;
+        background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #ec4899 100%);
+        background-size: 200% 200%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: gradientFlow 3s ease infinite;
+    }
+    
+    @keyframes gradientFlow {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+    }
+    
+    .stat-card:hover .stat-number {
+        transform: scale(1.08);
+        animation-duration: 1.5s;
+    }
+    
+    /* Magic card effect for modern cards */
     .modern-card {
-        background: linear-gradient(135deg, hsl(var(--card)) 0%, hsl(var(--card-dark)) 100%);
-        border: 1px solid hsl(var(--border));
-        box-shadow: 0 10px 30px hsl(0 0% 0% / 0.5);
+        position: relative;
+        background: linear-gradient(135deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%);
+        border: 1px solid rgba(148, 163, 184, 0.15);
+        box-shadow: 
+            0 10px 40px rgba(0, 0, 0, 0.3),
+            inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(20px);
+        transition: all 0.3s ease;
     }
     
-    /* Smooth table row hover */
+    .modern-card:hover {
+        box-shadow: 
+            0 20px 60px rgba(0, 0, 0, 0.4),
+            0 0 0 1px rgba(59, 130, 246, 0.2),
+            inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        transform: translateY(-2px);
+    }
+    
+    /* Smooth table row with spotlight effect */
     .table-row-hover {
-        transition: background-color 0.2s ease, box-shadow 0.2s ease;
+        position: relative;
+        transition: all 0.2s ease;
+    }
+    
+    .table-row-hover::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: linear-gradient(180deg, #3b82f6, #8b5cf6);
+        opacity: 0;
+        transition: opacity 0.2s ease;
     }
     
     .table-row-hover:hover {
-        background: linear-gradient(90deg, hsl(var(--gemeente-blue) / 0.03) 0%, hsl(var(--gemeente-blue-light) / 0.05) 100%);
-        box-shadow: inset 4px 0 0 0 hsl(var(--gemeente-blue) / 0.3);
+        background: linear-gradient(90deg, rgba(59, 130, 246, 0.05) 0%, transparent 100%);
+    }
+    
+    .table-row-hover:hover::before {
+        opacity: 1;
     }
     
     /* Pulse animation for live indicator */
-    @keyframes pulse {
+    @keyframes pulse-glow {
         0%, 100% {
             opacity: 1;
+            box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
         }
         50% {
-            opacity: 0.5;
+            opacity: 0.8;
+            box-shadow: 0 0 0 8px rgba(59, 130, 246, 0);
         }
     }
     
-    .animate-pulse {
-        animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    .animate-pulse-glow {
+        animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
     }
     
+    /* Status badges with glow */
     .status-badge {
         display: inline-flex;
         align-items: center;
-        padding: 0.25rem 0.75rem;
+        padding: 0.375rem 0.875rem;
         border-radius: 9999px;
         font-size: 0.75rem;
-        font-weight: 500;
+        font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.05em;
+        transition: all 0.2s ease;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     }
     
-    .status-open {
-        background-color: hsl(var(--info) / 0.2);
-        color: hsl(var(--info));
+    .status-badge:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
     
-    .status-in_behandeling {
-        background-color: hsl(var(--warning) / 0.2);
-        color: hsl(var(--warning-foreground));
+    /* Animated gradient border for inputs */
+    .input-glow {
+        position: relative;
     }
     
-    .status-gesloten {
-        background-color: hsl(var(--success) / 0.2);
-        color: hsl(var(--success));
+    .input-glow::before {
+        content: '';
+        position: absolute;
+        inset: -2px;
+        border-radius: inherit;
+        background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
+        background-size: 200% 200%;
+        opacity: 0;
+        transition: opacity 0.3s;
+        z-index: -1;
+        animation: gradientFlow 3s ease infinite;
     }
     
-    .priority-hoog {
-        color: hsl(var(--destructive));
+    .input-glow:focus-within::before {
+        opacity: 0.5;
     }
     
-    .priority-normaal {
-        color: hsl(var(--success));
+    /* Shimmer effect for buttons */
+    @keyframes shimmer {
+        0% { background-position: -200% center; }
+        100% { background-position: 200% center; }
     }
     
-    .priority-laag {
-        color: hsl(var(--muted-foreground));
+    .btn-shimmer {
+        background: linear-gradient(90deg, 
+            rgba(59, 130, 246, 1) 0%, 
+            rgba(96, 165, 250, 1) 25%,
+            rgba(147, 197, 253, 1) 50%,
+            rgba(96, 165, 250, 1) 75%,
+            rgba(59, 130, 246, 1) 100%
+        );
+        background-size: 200% auto;
+        transition: all 0.3s ease;
     }
     
-    .search-filters {
-        background: hsl(var(--background));
-        border-radius: 0.5rem;
-        box-shadow: 0 1px 3px hsl(0 0% 0% / 0.1);
-        padding: 1.5rem;
-        margin-bottom: 1.5rem;
+    .btn-shimmer:hover {
+        animation: shimmer 2s linear infinite;
+        box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
     }
     
+    /* Mobile responsive */
     @media (max-width: 768px) {
         .mobile-table {
             display: block;
@@ -189,20 +249,21 @@
             display: block;
         }
         .mobile-table tr {
-            border: 1px solid hsl(var(--border));
-            border-radius: 0.5rem;
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            border-radius: 0.75rem;
             margin-bottom: 1rem;
             padding: 1rem;
-            background: hsl(var(--background));
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%);
+            backdrop-filter: blur(10px);
         }
         .mobile-table td {
             border: none;
-            padding: 0.25rem 0;
+            padding: 0.5rem 0;
         }
         .mobile-table td:before {
             content: attr(data-label) ": ";
             font-weight: 600;
-            color: hsl(var(--muted-foreground));
+            color: rgba(148, 163, 184, 0.8);
         }
     }
 </style>
@@ -210,240 +271,170 @@
 
 @section('content')
 <div class="dashboard-bg p-6" data-admin-dashboard>
-    <!-- Modern Page Header -->
-    <div class="mb-10">
+    <!-- Modern Page Header with Gradient -->
+    <div class="mb-12 relative">
         <div class="flex items-center justify-between">
-            <div>
-                <h1 class="text-5xl font-black text-white mb-2 tracking-tight">
-                    Dashboard
-                    <span class="inline-block w-3 h-3 bg-blue-500 rounded-full ml-2 animate-pulse"></span>
-                </h1>
-                <p class="text-lg text-gray-300 font-medium">Realtime overzicht van alle klachten en statistieken</p>
+            <div class="relative">
+                <div class="absolute -inset-4 bg-gradient-to-r from-blue-500/20 via-purple-500/20 to-pink-500/20 rounded-2xl blur-2xl opacity-50"></div>
+                <div class="relative">
+                    <h1 class="text-6xl font-black text-white mb-3 tracking-tight flex items-center">
+                        Dashboard
+                        <span class="inline-block w-3 h-3 bg-blue-500 rounded-full ml-3 animate-pulse-glow"></span>
+                    </h1>
+                    <p class="text-xl text-gray-300 font-medium flex items-center gap-2">
+                        <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                        Realtime overzicht van alle klachten en statistieken
+                    </p>
+                </div>
             </div>
-            <div class="hidden lg:flex items-center space-x-3">
-                <div class="px-4 py-2 bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-xl shadow-sm">
-                    <p class="text-xs text-gray-400 font-medium">Laatste update</p>
-                    <p class="text-sm font-bold text-white">{{ now()->format('H:i') }}</p>
+            <div class="hidden lg:flex items-center space-x-4">
+                <div class="px-5 py-3 bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur-xl border border-slate-700/50 rounded-2xl shadow-xl hover:shadow-2xl transition-all hover:scale-105">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-400 font-semibold uppercase tracking-wider">Laatste update</p>
+                            <p class="text-lg font-black text-white">{{ now()->format('H:i') }}</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- Statistics Cards with Modern Design -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
         <!-- Total Complaints -->
-        <x-ui.card variant="elevated" class="stat-card border-beam group">
-            <div class="flex flex-col p-6">
-                <div class="flex items-center justify-between mb-4">
-                    <div class="stat-icon w-14 h-14 bg-gradient-to-br from-blue-500 to-blue-700 rounded-2xl flex items-center justify-center shadow-lg shadow-blue-500/30">
-                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div class="stat-card rounded-2xl group cursor-pointer">
+            <div class="flex flex-col p-7">
+                <div class="flex items-start justify-between mb-6">
+                    <div class="stat-icon w-16 h-16 bg-gradient-to-br from-blue-500 via-blue-600 to-indigo-700 rounded-2xl flex items-center justify-center shadow-2xl shadow-blue-500/40 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent"></div>
+                        <svg class="w-8 h-8 text-white relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                         </svg>
                     </div>
                     <div class="text-right">
-                        <p class="text-xs font-semibold text-blue-600 uppercase tracking-wider">Totaal</p>
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-blue-500/20 text-blue-400 border border-blue-500/30">
+                            TOTAAL
+                        </span>
                     </div>
                 </div>
                 <div>
-                    <p class="text-4xl font-black stat-number gradient-text mb-1">{{ $statistics['total'] ?? 0 }}</p>
-                    <p class="text-sm text-gray-300 font-medium">Alle klachten</p>
+                    <p class="text-5xl font-black stat-number mb-2">{{ $statistics['total'] ?? 0 }}</p>
+                    <p class="text-sm text-gray-400 font-semibold uppercase tracking-wide">Alle klachten</p>
                 </div>
             </div>
-        </x-ui.card>
+        </div>
 
         <!-- New Complaints -->
-        <x-ui.card variant="elevated" class="stat-card group">
-            <div class="flex flex-col p-6">
-                <div class="flex items-center justify-between mb-4">
-                    <div class="stat-icon w-14 h-14 bg-gradient-to-br from-red-500 to-pink-600 rounded-2xl flex items-center justify-center shadow-lg shadow-red-500/30">
-                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div class="stat-card rounded-2xl group cursor-pointer">
+            <div class="flex flex-col p-7">
+                <div class="flex items-start justify-between mb-6">
+                    <div class="stat-icon w-16 h-16 bg-gradient-to-br from-red-500 via-pink-600 to-rose-700 rounded-2xl flex items-center justify-center shadow-2xl shadow-red-500/40 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent"></div>
+                        <svg class="w-8 h-8 text-white relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
                         </svg>
                     </div>
                     <div class="text-right">
-                        <p class="text-xs font-semibold text-red-600 uppercase tracking-wider">Nieuw</p>
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-red-500/20 text-red-400 border border-red-500/30">
+                            NIEUW
+                        </span>
                     </div>
                 </div>
                 <div>
-                    <p class="text-4xl font-black stat-number text-red-400 mb-1">{{ $statistics['nieuw'] ?? 0 }}</p>
-                    <p class="text-sm text-gray-300 font-medium">Nieuwe meldingen</p>
+                    <p class="text-5xl font-black stat-number mb-2">{{ $statistics['nieuw'] ?? 0 }}</p>
+                    <p class="text-sm text-gray-400 font-semibold uppercase tracking-wide">Nieuwe meldingen</p>
                 </div>
             </div>
-        </x-ui.card>
+        </div>
 
         <!-- In Progress -->
-        <x-ui.card variant="elevated" class="stat-card group">
-            <div class="flex flex-col p-6">
-                <div class="flex items-center justify-between mb-4">
-                    <div class="stat-icon w-14 h-14 bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl flex items-center justify-center shadow-lg shadow-amber-500/30">
-                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div class="stat-card rounded-2xl group cursor-pointer">
+            <div class="flex flex-col p-7">
+                <div class="flex items-start justify-between mb-6">
+                    <div class="stat-icon w-16 h-16 bg-gradient-to-br from-amber-500 via-orange-600 to-yellow-700 rounded-2xl flex items-center justify-center shadow-2xl shadow-amber-500/40 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent"></div>
+                        <svg class="w-8 h-8 text-white relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
                         </svg>
                     </div>
                     <div class="text-right">
-                        <p class="text-xs font-semibold text-amber-600 uppercase tracking-wider">Actief</p>
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">
+                            ACTIEF
+                        </span>
                     </div>
                 </div>
                 <div>
-                    <p class="text-4xl font-black stat-number text-amber-400 mb-1">{{ $statistics['in_behandeling'] ?? 0 }}</p>
-                    <p class="text-sm text-gray-300 font-medium">In behandeling</p>
+                    <p class="text-5xl font-black stat-number mb-2">{{ $statistics['in_behandeling'] ?? 0 }}</p>
+                    <p class="text-sm text-gray-400 font-semibold uppercase tracking-wide">In behandeling</p>
                 </div>
             </div>
-        </x-ui.card>
+        </div>
 
         <!-- Resolved -->
-        <x-ui.card variant="elevated" class="stat-card group">
-            <div class="flex flex-col p-6">
-                <div class="flex items-center justify-between mb-4">
-                    <div class="stat-icon w-14 h-14 bg-gradient-to-br from-emerald-500 to-green-600 rounded-2xl flex items-center justify-center shadow-lg shadow-emerald-500/30">
-                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div class="stat-card rounded-2xl group cursor-pointer">
+            <div class="flex flex-col p-7">
+                <div class="flex items-start justify-between mb-6">
+                    <div class="stat-icon w-16 h-16 bg-gradient-to-br from-emerald-500 via-green-600 to-teal-700 rounded-2xl flex items-center justify-center shadow-2xl shadow-emerald-500/40 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent"></div>
+                        <svg class="w-8 h-8 text-white relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                         </svg>
                     </div>
                     <div class="text-right">
-                        <p class="text-xs font-semibold text-emerald-600 uppercase tracking-wider">Klaar</p>
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                            KLAAR
+                        </span>
                     </div>
                 </div>
                 <div>
-                    <p class="text-4xl font-black stat-number text-emerald-400 mb-1">{{ $statistics['opgelost'] ?? 0 }}</p>
-                    <p class="text-sm text-gray-300 font-medium">Opgelost</p>
-                </div>
-            </div>
-        </x-ui.card>
-    </div>
-
-    <!-- Data Subject Rights Management (GDPR/AVG) - Modern Design -->
-    <div class="mb-8 modern-card rounded-2xl p-8 relative overflow-hidden">
-        <!-- Decorative background pattern -->
-        <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-blue-500/10 to-purple-500/10 rounded-full blur-3xl"></div>
-        
-        <div class="relative">
-            <div class="flex items-center justify-between mb-6">
-                <div class="flex items-center space-x-4">
-                    <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/30">
-                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                        </svg>
-                    </div>
-                    <div>
-                        <h2 class="text-2xl font-bold text-white">Gegevensbescherming</h2>
-                        <p class="text-sm text-gray-300 font-medium">AVG/GDPR compliance tools</p>
-                    </div>
-                </div>
-                <div class="hidden md:flex items-center space-x-2 px-3 py-1.5 bg-blue-900/50 border border-blue-600/50 rounded-lg">
-                    <div class="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></div>
-                    <span class="text-xs font-semibold text-blue-300">Beveiligd</span>
-                </div>
-            </div>
-        
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <!-- Export Personal Data - Modern Card -->
-                <div class="bg-gradient-to-br from-slate-800 to-blue-900/30 border border-blue-600/30 rounded-xl p-6 hover:border-blue-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/20">
-                    <div class="flex items-start space-x-3 mb-4">
-                        <div class="w-10 h-10 bg-blue-600/50 border border-blue-500/50 rounded-lg flex items-center justify-center flex-shrink-0">
-                            <svg class="w-5 h-5 text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                            </svg>
-                        </div>
-                        <div>
-                            <h3 class="font-bold text-white mb-1">Gegevens Exporteren</h3>
-                            <p class="text-sm text-gray-300">Download alle data in JSON formaat</p>
-                        </div>
-                    </div>
-                    
-                    <form action="{{ route('admin.personal-data.export') }}" method="GET" class="space-y-4">
-                        <div>
-                            <label for="export_email" class="block text-sm font-semibold text-gray-300 mb-2">E-mailadres</label>
-                            <input 
-                                type="email" 
-                                id="export_email" 
-                                name="email" 
-                                required
-                                placeholder="gebruiker@example.com"
-                                class="w-full px-4 py-2.5 bg-slate-900 border-2 border-slate-700 focus:border-blue-500 rounded-lg transition-all text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
-                            />
-                        </div>
-                        <button type="submit" class="w-full px-4 py-2.5 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 shadow-lg shadow-blue-500/30 text-white font-semibold rounded-lg transition-all inline-flex items-center justify-center">
-                            <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"></path>
-                            </svg>
-                            Exporteren
-                        </button>
-                    </form>
-                </div>
-
-                <!-- Delete Personal Data - Modern Warning Card -->
-                <div class="bg-gradient-to-br from-slate-800 to-red-900/30 border-2 border-red-600/50 rounded-xl p-6 hover:border-red-500/70 transition-all duration-300 hover:shadow-lg hover:shadow-red-500/20">
-                    <div class="flex items-start space-x-3 mb-4">
-                        <div class="w-10 h-10 bg-red-600/50 border border-red-500/50 rounded-lg flex items-center justify-center flex-shrink-0">
-                            <svg class="w-5 h-5 text-red-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
-                            </svg>
-                        </div>
-                        <div>
-                            <h3 class="font-bold text-white mb-1">Gegevens Verwijderen</h3>
-                            <p class="text-sm text-red-300">Permanent en onomkeerbaar</p>
-                        </div>
-                    </div>
-                    
-                    <form id="delete-personal-data-form" class="space-y-4">
-                        <div>
-                            <label for="delete_email" class="block text-sm font-semibold text-gray-300 mb-2">E-mailadres</label>
-                            <input 
-                                type="email" 
-                                id="delete_email" 
-                                name="email" 
-                                required
-                                placeholder="gebruiker@example.com"
-                                class="w-full px-4 py-2.5 bg-slate-900 border-2 border-red-600/50 focus:border-red-500 rounded-lg transition-all text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-red-500/20"
-                            />
-                        </div>
-                        <div class="flex items-start space-x-2 p-3 bg-red-50 rounded-lg border border-red-200">
-                            <input type="checkbox" 
-                                   id="confirm_deletion" 
-                                   name="confirm_deletion" 
-                                   required
-                                   class="mt-0.5 h-4 w-4 text-red-600 focus:ring-red-500 border-red-300 rounded">
-                            <label for="confirm_deletion" class="text-xs text-red-900 font-medium leading-tight">
-                                Ik bevestig dat ik alle gegevens permanent wil verwijderen. Deze actie kan niet ongedaan worden gemaakt.
-                            </label>
-                        </div>
-                        <button type="submit" class="w-full px-4 py-2.5 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 shadow-lg shadow-red-500/30 text-white font-semibold rounded-lg transition-all inline-flex items-center justify-center">
-                            <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
-                            </svg>
-                            Permanent Verwijderen
-                        </button>
-                    </form>
+                    <p class="text-5xl font-black stat-number mb-2">{{ $statistics['opgelost'] ?? 0 }}</p>
+                    <p class="text-sm text-gray-400 font-semibold uppercase tracking-wide">Opgelost</p>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- Modern Search and Filter Section -->
-    <div class="modern-card rounded-2xl p-6 mb-6">
-        <div class="flex items-center space-x-3 mb-6">
-            <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl flex items-center justify-center shadow-lg shadow-purple-500/30">
-                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <div class="modern-card rounded-2xl p-8 mb-8">
+        <div class="flex items-center space-x-4 mb-8">
+            <div class="w-14 h-14 bg-gradient-to-br from-purple-500 via-pink-600 to-rose-600 rounded-2xl flex items-center justify-center shadow-2xl shadow-purple-500/40 relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent"></div>
+                <svg class="w-7 h-7 text-white relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.207A1 1 0 013 6.5V4z"></path>
                 </svg>
             </div>
             <div>
-                <h2 class="text-xl font-bold text-gray-900">Zoeken & Filteren</h2>
-                <p class="text-sm text-gray-600">Vind snel wat je zoekt</p>
+                <h2 class="text-2xl font-black text-white flex items-center gap-2">
+                    Zoeken & Filteren
+                    <span class="inline-flex items-center px-2 py-1 rounded-lg text-xs font-bold bg-purple-500/20 text-purple-400 border border-purple-500/30">
+                        SNEL
+                    </span>
+                </h2>
+                <p class="text-sm text-gray-400 font-medium">Vind snel wat je zoekt met geavanceerde filters</p>
             </div>
         </div>
         
-        <form method="GET" action="{{ route('admin.dashboard') }}#results" class="space-y-4" id="filter-form">
-            <div class="flex flex-col lg:flex-row lg:items-end lg:space-x-4 space-y-4 lg:space-y-0">
+        <form method="GET" action="{{ route('admin.dashboard') }}#results" class="space-y-6" id="filter-form">
+            <div class="flex flex-col lg:flex-row lg:items-end lg:space-x-5 space-y-5 lg:space-y-0">
                 <!-- Search with modern styling -->
                 <div class="flex-1">
-                    <label for="search" class="block text-sm font-semibold text-gray-700 mb-2">
-                        🔍 Zoeken
+                    <label for="search" class="block text-sm font-bold text-gray-300 mb-3 uppercase tracking-wider flex items-center gap-2">
+                        <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                        Zoeken
                     </label>
-                    <div class="relative group">
-                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none z-10">
-                            <svg class="h-5 w-5 text-gray-400 group-focus-within:text-blue-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div class="relative group input-glow">
+                        <div class="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none z-10">
+                            <svg class="h-5 w-5 text-gray-500 group-focus-within:text-blue-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                             </svg>
                         </div>
@@ -452,21 +443,24 @@
                             id="search" 
                             name="search" 
                             value="{{ request('search') }}"
-                            class="w-full pl-12 h-12 bg-slate-900 border-2 border-slate-700 focus:border-blue-500 rounded-xl transition-all text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                            class="w-full pl-14 pr-5 h-14 bg-slate-900/80 border-2 border-slate-700/50 focus:border-blue-500 rounded-xl transition-all text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 backdrop-blur-sm"
                             placeholder="Zoek op beschrijving, naam, email of adres..."
                         />
                     </div>
                 </div>
 
                 <!-- Status Filter -->
-                <div class="lg:w-56">
-                    <label for="status" class="block text-sm font-semibold text-gray-300 mb-2">
-                        📊 Status
+                <div class="lg:w-64">
+                    <label for="status" class="block text-sm font-bold text-gray-300 mb-3 uppercase tracking-wider flex items-center gap-2">
+                        <svg class="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                        Status
                     </label>
                     <select 
                         id="status" 
                         name="status" 
-                        class="w-full h-12 px-4 bg-slate-900 border-2 border-slate-700 focus:border-blue-500 rounded-xl transition-all text-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                        class="w-full h-14 px-5 bg-slate-900/80 border-2 border-slate-700/50 focus:border-purple-500 rounded-xl transition-all text-white focus:outline-none focus:ring-2 focus:ring-purple-500/30 backdrop-blur-sm font-medium"
                     >
                         <option value="">Alle statussen</option>
                         <option value="nieuw" {{ request('status') == 'nieuw' ? 'selected' : '' }}>🔴 Nieuw</option>
@@ -477,14 +471,17 @@
                 </div>
 
                 <!-- Category Filter -->
-                <div class="lg:w-56">
-                    <label for="categorie" class="block text-sm font-semibold text-gray-300 mb-2">
-                        🏷️ Categorie
+                <div class="lg:w-64">
+                    <label for="categorie" class="block text-sm font-bold text-gray-300 mb-3 uppercase tracking-wider flex items-center gap-2">
+                        <svg class="w-4 h-4 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+                        </svg>
+                        Categorie
                     </label>
                     <select 
                         id="categorie" 
                         name="categorie" 
-                        class="w-full h-12 px-4 bg-slate-900 border-2 border-slate-700 focus:border-blue-500 rounded-xl transition-all text-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                        class="w-full h-14 px-5 bg-slate-900/80 border-2 border-slate-700/50 focus:border-pink-500 rounded-xl transition-all text-white focus:outline-none focus:ring-2 focus:ring-pink-500/30 backdrop-blur-sm font-medium"
                     >
                         <option value="">Alle categorieën</option>
                         <option value="straatverlichting" {{ request('categorie') == 'straatverlichting' ? 'selected' : '' }}>💡 Straatverlichting</option>
@@ -497,14 +494,14 @@
 
                 <!-- Filter Buttons with modern styling -->
                 <div class="flex space-x-3">
-                    <button type="submit" class="h-12 px-6 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 shadow-lg shadow-blue-500/30 text-white font-semibold rounded-lg transition-all inline-flex items-center">
-                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <button type="submit" class="h-14 px-8 btn-shimmer text-white font-bold rounded-xl shadow-2xl shadow-blue-500/40 inline-flex items-center gap-2 hover:scale-105 transition-transform">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                         </svg>
                         Zoeken
                     </button>
-                    <a href="{{ route('admin.dashboard') }}" class="h-12 px-6 border-2 border-gray-300 bg-white hover:bg-gray-50 text-gray-900 font-semibold rounded-lg transition-all inline-flex items-center">
-                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <a href="{{ route('admin.dashboard') }}" class="h-14 px-8 border-2 border-slate-600/50 bg-slate-800/50 hover:bg-slate-700/50 text-gray-200 font-bold rounded-xl transition-all inline-flex items-center gap-2 backdrop-blur-sm hover:scale-105">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                         </svg>
                         Reset
@@ -517,28 +514,34 @@
     <!-- Recent Complaints Table - Modern Design -->
     <div id="results" class="modern-card rounded-2xl overflow-hidden scroll-mt-6">
         <!-- Modern Table Header -->
-        <div class="p-6 bg-gradient-to-r from-gray-50 to-blue-50/30 border-b border-gray-200">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
-                <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center shadow-lg shadow-green-500/30">
-                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div class="p-8 bg-gradient-to-r from-slate-800/80 via-blue-900/20 to-slate-800/80 border-b border-slate-700/50 backdrop-blur-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+                <div class="flex items-center space-x-4">
+                    <div class="w-14 h-14 bg-gradient-to-br from-green-500 via-emerald-600 to-teal-700 rounded-2xl flex items-center justify-center shadow-2xl shadow-green-500/40 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent"></div>
+                        <svg class="w-7 h-7 text-white relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
                         </svg>
                     </div>
                     <div>
-                        <h2 class="text-2xl font-bold text-gray-900">
+                        <h2 class="text-3xl font-black text-white flex items-center gap-3">
                             Recente Klachten
+                            @if(isset($klachten) && $klachten->total() > 0)
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold bg-green-500/20 text-green-400 border border-green-500/30">
+                                    {{ $klachten->total() }}
+                                </span>
+                            @endif
                         </h2>
                         @if(isset($klachten) && $klachten->total() > 0)
-                            <p class="text-sm text-gray-600 font-medium">
+                            <p class="text-sm text-gray-400 font-medium mt-1">
                                 {{ $klachten->total() }} {{ $klachten->total() == 1 ? 'klacht' : 'klachten' }} gevonden
                             </p>
                         @endif
                     </div>
                 </div>
-                <div class="mt-4 sm:mt-0 flex space-x-3">
-                    <a href="{{ route('admin.kaart') }}" class="inline-flex items-center px-4 py-2 border-2 border-gray-300 rounded-lg bg-white text-gray-900 font-semibold hover:bg-gray-50 hover:border-blue-500 hover:shadow-lg transition-all">
-                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="flex space-x-3">
+                    <a href="{{ route('admin.kaart') }}" class="inline-flex items-center gap-2 px-6 py-3 border-2 border-slate-600/50 rounded-xl bg-slate-800/50 text-gray-200 font-bold hover:bg-slate-700/50 hover:border-green-500/50 hover:shadow-xl hover:shadow-green-500/20 transition-all backdrop-blur-sm hover:scale-105">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path>
                         </svg>
                         Kaartweergave
@@ -557,22 +560,22 @@
                 >
                 <x-slot name="header">
                     <tr>
-                        <th scope="col" class="h-12 px-4 text-left align-middle font-bold text-gray-700 uppercase text-xs tracking-wider">
+                        <th scope="col" class="h-12 px-4 text-left align-middle font-bold text-gray-300 uppercase text-xs tracking-wider">
                             ID
                         </th>
-                        <th scope="col" class="h-12 px-4 text-left align-middle font-bold text-gray-700 uppercase text-xs tracking-wider">
+                        <th scope="col" class="h-12 px-4 text-left align-middle font-bold text-gray-300 uppercase text-xs tracking-wider">
                             Klacht
                         </th>
-                        <th scope="col" class="h-12 px-4 text-left align-middle font-bold text-gray-700 uppercase text-xs tracking-wider">
+                        <th scope="col" class="h-12 px-4 text-left align-middle font-bold text-gray-300 uppercase text-xs tracking-wider">
                             Status
                         </th>
-                        <th scope="col" class="h-12 px-4 text-left align-middle font-bold text-gray-700 uppercase text-xs tracking-wider">
+                        <th scope="col" class="h-12 px-4 text-left align-middle font-bold text-gray-300 uppercase text-xs tracking-wider">
                             Categorie
                         </th>
-                        <th scope="col" class="h-12 px-4 text-left align-middle font-bold text-gray-700 uppercase text-xs tracking-wider">
+                        <th scope="col" class="h-12 px-4 text-left align-middle font-bold text-gray-300 uppercase text-xs tracking-wider">
                             Datum
                         </th>
-                        <th scope="col" class="h-12 px-4 text-left align-middle font-bold text-gray-700 uppercase text-xs tracking-wider">
+                        <th scope="col" class="h-12 px-4 text-left align-middle font-bold text-gray-300 uppercase text-xs tracking-wider">
                             Acties
                         </th>
                     </tr>
@@ -588,14 +591,14 @@
                             </td>
                             <td class="p-4 align-middle" data-label="Klacht">
                                 <div class="max-w-xs">
-                                    <p class="text-sm font-bold text-gray-900 truncate">
+                                    <p class="text-sm font-bold text-white truncate">
                                         {{ $klacht->naam }}
                                     </p>
-                                    <p class="text-sm text-gray-700 truncate font-medium">
+                                    <p class="text-sm text-gray-300 truncate font-medium">
                                         {{ Str::limit($klacht->beschrijving, 50) }}
                                     </p>
                                     @if($klacht->adres)
-                                        <p class="text-xs text-gray-600 truncate font-medium">
+                                        <p class="text-xs text-gray-400 truncate font-medium">
                                             📍 {{ Str::limit($klacht->adres, 30) }}
                                         </p>
                                     @endif

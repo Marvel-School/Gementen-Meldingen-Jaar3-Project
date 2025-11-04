@@ -95,6 +95,39 @@
             :brand-href="route('home')"
             variant="default"
         >
+            @auth
+                @if(Auth::user()->role === 'admin')
+                    <!-- Admin Panel Access Button -->
+                    <div class="relative ml-3">
+                        <a href="{{ route('admin.dashboard') }}" 
+                           class="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold rounded-lg shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105"
+                           aria-label="Ga naar admin dashboard">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                            </svg>
+                            <span class="hidden sm:inline">Admin Panel</span>
+                            <span class="sm:hidden">Admin</span>
+                        </a>
+                    </div>
+                @endif
+            @endauth
+            
+            <!-- Mobile slot for admin button -->
+            <x-slot:mobileSlot>
+                @auth
+                    @if(Auth::user()->role === 'admin')
+                        <div class="border-t border-border pt-3 mt-3">
+                            <a href="{{ route('admin.dashboard') }}" 
+                               class="flex items-center gap-2 px-3 py-2 text-base font-bold text-blue-600 hover:text-blue-700 hover:bg-blue-50 dark:hover:bg-blue-950 rounded-md transition-colors duration-200">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                                </svg>
+                                Admin Panel
+                            </a>
+                        </div>
+                    @endif
+                @endauth
+            </x-slot:mobileSlot>
         </x-ui.navigation-menu>
         
         <!-- Main Content -->
