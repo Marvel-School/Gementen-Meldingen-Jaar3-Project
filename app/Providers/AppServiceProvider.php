@@ -58,5 +58,8 @@ class AppServiceProvider extends ServiceProvider
         // Register model observers
         \App\Models\Klacht::observe(\App\Observers\KlachtObserver::class);
         \App\Models\KlachtFoto::observe(\App\Observers\KlachtFotoObserver::class);
+        
+        // Register route model binding for KlachtFoto
+        \Illuminate\Support\Facades\Route::model('foto', \App\Models\KlachtFoto::class);
     }
 }

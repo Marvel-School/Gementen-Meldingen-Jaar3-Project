@@ -33,11 +33,11 @@ class KlachtFoto extends Model
     }
 
     /**
-     * Get the secure URL for the photo file
+     * Get the public URL for the photo file
      */
     public function getUrlAttribute(): string
     {
-        return route('klacht.foto', ['foto' => $this->id]);
+        return Storage::disk('klacht_fotos')->url($this->bestandsnaam);
     }
 
     /**

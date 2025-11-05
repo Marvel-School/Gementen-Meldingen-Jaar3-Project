@@ -67,9 +67,13 @@ Route::post('/klacht/indienen', [KlachtController::class, 'store'])
     ->name('klacht.store');
 Route::get('/klacht/success/{id}', [KlachtController::class, 'success'])->name('klacht.success');
 
-// Photo serving routes (secure access) - using route model binding
-Route::get('/klacht/foto/{foto}', [KlachtFotoController::class, 'show'])->name('klacht.foto');
-Route::get('/klacht/foto/{foto}/download', [KlachtFotoController::class, 'download'])->name('klacht.foto.download');
+// Photo serving routes (secure access) - using explicit route model binding
+Route::get('/klacht/foto/{foto}', [KlachtFotoController::class, 'show'])
+    ->where('foto', '[0-9]+')
+    ->name('klacht.foto');
+Route::get('/klacht/foto/{foto}/download', [KlachtFotoController::class, 'download'])
+    ->where('foto', '[0-9]+')
+    ->name('klacht.foto.download');
 
 // Custom route model binding for active complaints
 Route::bind('activeKlacht', function ($value) {

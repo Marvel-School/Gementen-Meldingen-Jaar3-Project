@@ -49,14 +49,6 @@ return [
 
         'klacht_fotos' => [
             'driver' => 'local',
-            'root' => storage_path('app/private/klacht_fotos'),
-            'visibility' => 'private',
-            'throw' => false,
-            'report' => false,
-        ],
-
-        'klacht_fotos_public' => [
-            'driver' => 'local',
             'root' => storage_path('app/public/klacht_fotos'),
             'url' => env('APP_URL').'/storage/klacht_fotos',
             'visibility' => 'public',

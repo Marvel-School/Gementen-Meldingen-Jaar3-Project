@@ -21,15 +21,17 @@ class KlachtFotoController extends Controller
             abort(404, 'Foto niet gevonden');
         }
 
-        // Get file content and MIME type
-        $fileContent = Storage::disk($disk)->get($path);
-        $mimeType = Storage::disk($disk)->mimeType($path);
-
-        // Return file response with appropriate headers
-        return response($fileContent)
-            ->header('Content-Type', $mimeType)
-            ->header('Content-Disposition', 'inline; filename="' . $foto->originele_naam . '"')
-            ->header('Cache-Control', 'public, max-age=3600'); // Cache for 1 hour
+        // Get the absolute file path
+        $filePath = Storage::disk($disk)->path($path);
+        
+        // Verify file exists
+        if (!file_exists($filePath)) {
+            abort(404, 'Foto niet gevonden');
+        }
+        
+        // Return the file using Laravel's file response
+        // This automatically handles Content-Type, Content-Length, etc.
+        return response()->file($filePath);
     }
 
     /**
