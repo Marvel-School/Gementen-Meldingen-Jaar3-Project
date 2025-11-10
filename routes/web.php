@@ -26,15 +26,6 @@ Route::post('/gegevensverzoek', [App\Http\Controllers\DataSubjectController::cla
     ->middleware(['csp', 'throttle:5,60'])
     ->name('data-subject.handle-request');
 
-// Component Demo Routes (for development)
-Route::get('/examples/select', function () {
-    return view('examples.select-demo');
-})->name('examples.select');
-
-Route::get('/examples/complaint-form', function () {
-    return view('examples.complaint-form-with-select');
-})->name('examples.complaint-form');
-
 // Public User Authentication Routes
 Route::get('/registreren', [UserAuthController::class, 'showRegistrationForm'])
     ->middleware('csp')
