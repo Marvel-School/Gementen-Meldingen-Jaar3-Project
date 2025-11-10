@@ -17,7 +17,7 @@
 @endpush
 
 @section('content')
-<div class="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 py-8">
+<div class="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 pt-24 pb-8 relative z-0">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Back Button -->
         <div class="mb-6">
