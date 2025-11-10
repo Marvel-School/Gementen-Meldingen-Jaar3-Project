@@ -213,7 +213,7 @@
                         <p class="text-purple-100">Dien eenvoudig een verzoek in via ons online formulier</p>
                     </div>
                     <a href="{{ route('data-subject.request-form') }}" 
-                       class="inline-flex items-center px-6 py-3 bg-white text-blue-700 font-bold rounded-xl hover:bg-blue-50 transition-all shadow-lg hover:shadow-xl hover:scale-105">
+                       class="relative z-10 inline-flex items-center px-6 py-3 bg-white text-blue-700 font-bold rounded-xl hover:bg-blue-50 transition-all shadow-lg hover:shadow-xl hover:scale-105">
                         Gegevensverzoek Indienen
                         <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>

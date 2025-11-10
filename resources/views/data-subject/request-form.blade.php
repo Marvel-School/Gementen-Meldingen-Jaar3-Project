@@ -5,12 +5,12 @@
 @section('meta-keywords', $metaTags['keywords'])
 
 @section('content')
-<div class="min-h-screen bg-background py-16">
+<div class="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 pt-24 pb-8 relative z-0">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <x-ui.card class="p-8">
+        <x-ui.card dark class="p-8 bg-slate-800/50 backdrop-blur-sm border-slate-700">
             <x-slot name="cardHeader">
-                <h1 class="text-3xl font-bold text-foreground mb-4">Gegevensverzoek (AVG/GDPR)</h1>
-                <p class="text-muted-foreground leading-relaxed">
+                <h1 class="text-3xl font-bold text-white mb-4">Gegevensverzoek (AVG/GDPR)</h1>
+                <p class="text-gray-300 leading-relaxed">
                     Op basis van de Algemene Verordening Gegevensbescherming (AVG) heeft u verschillende rechten betreffende uw persoonlijke gegevens. 
                     Gebruik dit formulier om een verzoek in te dienen voor inzage, correctie, verwijdering of andere rechten.
                 </p>
@@ -32,12 +32,12 @@
 
                 <!-- Request Type -->
                 <div>
-                    <label for="request_type" class="block text-sm font-medium text-gray-700 mb-2">
+                    <label for="request_type" class="block text-sm font-medium text-gray-300 mb-2">
                         Type verzoek <span class="text-red-500">*</span>
                     </label>
                     <select id="request_type" 
                             name="request_type" 
-                            class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-gemeente-blauw focus:border-gemeente-blauw @error('request_type') border-red-500 @enderror"
+                            class="w-full px-3 py-2 border border-slate-600 bg-slate-700 text-white rounded-md shadow-sm focus:outline-none focus:ring-gemeente-blauw focus:border-gemeente-blauw @error('request_type') border-red-500 @enderror"
                             required>
                         <option value="">Selecteer een verzoektype</option>
                         <option value="access" {{ old('request_type') == 'access' ? 'selected' : '' }}>
@@ -67,14 +67,14 @@
                 <!-- Personal Information -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
-                        <label for="naam" class="block text-sm font-medium text-gray-700 mb-2">
+                        <label for="naam" class="block text-sm font-medium text-gray-300 mb-2">
                             Volledige naam <span class="text-red-500">*</span>
                         </label>
                         <input type="text" 
                                id="naam" 
                                name="naam" 
                                value="{{ old('naam') }}"
-                               class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-gemeente-blauw focus:border-gemeente-blauw @error('naam') border-red-500 @enderror"
+                               class="w-full px-3 py-2 border border-slate-600 bg-slate-700 text-white rounded-md shadow-sm focus:outline-none focus:ring-gemeente-blauw focus:border-gemeente-blauw @error('naam') border-red-500 @enderror"
                                required
                                maxlength="100">
                         @error('naam')
@@ -83,20 +83,20 @@
                     </div>
 
                     <div>
-                        <label for="email" class="block text-sm font-medium text-gray-700 mb-2">
+                        <label for="email" class="block text-sm font-medium text-gray-300 mb-2">
                             E-mailadres <span class="text-red-500">*</span>
                         </label>
                         <input type="email" 
                                id="email" 
                                name="email" 
                                value="{{ old('email') }}"
-                               class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-gemeente-blauw focus:border-gemeente-blauw @error('email') border-red-500 @enderror"
+                               class="w-full px-3 py-2 border border-slate-600 bg-slate-700 text-white rounded-md shadow-sm focus:outline-none focus:ring-gemeente-blauw focus:border-gemeente-blauw @error('email') border-red-500 @enderror"
                                required
                                maxlength="255">
                         @error('email')
                             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                         @enderror
-                        <p class="mt-1 text-sm text-gray-500">
+                        <p class="mt-1 text-sm text-gray-300">
                             Dit moet het e-mailadres zijn dat u heeft gebruikt bij het indienen van klachten.
                         </p>
                     </div>
@@ -104,45 +104,45 @@
 
                 <!-- Description -->
                 <div>
-                    <label for="beschrijving" class="block text-sm font-medium text-gray-700 mb-2">
+                    <label for="beschrijving" class="block text-sm font-medium text-gray-300 mb-2">
                         Beschrijving van uw verzoek <span class="text-red-500">*</span>
                     </label>
                     <textarea id="beschrijving" 
                               name="beschrijving" 
                               rows="4"
-                              class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-gemeente-blauw focus:border-gemeente-blauw @error('beschrijving') border-red-500 @enderror"
+                              class="w-full px-3 py-2 border border-slate-600 bg-slate-700 text-white rounded-md shadow-sm focus:outline-none focus:ring-gemeente-blauw focus:border-gemeente-blauw @error('beschrijving') border-red-500 @enderror"
                               required
                               maxlength="1000"
                               placeholder="Beschrijf uw verzoek zo specifiek mogelijk. Bij een correctieverzoek, geef aan welke gegevens onjuist zijn en wat de juiste gegevens zouden moeten zijn.">{{ old('beschrijving') }}</textarea>
                     @error('beschrijving')
                         <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                     @enderror
-                    <p class="mt-1 text-sm text-gray-500">
+                    <p class="mt-1 text-sm text-gray-300">
                         <span id="beschrijving-count">0</span>/1000 karakters
                     </p>
                 </div>
 
                 <!-- Verification Information -->
                 <div>
-                    <label for="verificatie_info" class="block text-sm font-medium text-gray-700 mb-2">
+                    <label for="verificatie_info" class="block text-sm font-medium text-gray-300 mb-2">
                         Verificatie-informatie (optioneel)
                     </label>
                     <textarea id="verificatie_info" 
                               name="verificatie_info" 
                               rows="3"
-                              class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-gemeente-blauw focus:border-gemeente-blauw @error('verificatie_info') border-red-500 @enderror"
+                              class="w-full px-3 py-2 border border-slate-600 bg-slate-700 text-white rounded-md shadow-sm focus:outline-none focus:ring-gemeente-blauw focus:border-gemeente-blauw @error('verificatie_info') border-red-500 @enderror"
                               maxlength="500"
                               placeholder="Om uw identiteit te verifiëren, kunt u hier aanvullende informatie verstrekken zoals klacht-ID's, data van indiening, of andere details die alleen u zou kunnen weten.">{{ old('verificatie_info') }}</textarea>
                     @error('verificatie_info')
                         <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                     @enderror
-                    <p class="mt-1 text-sm text-gray-500">
+                    <p class="mt-1 text-sm text-gray-300">
                         Deze informatie helpt ons uw identiteit te verifiëren. <span id="verificatie-count">0</span>/500 karakters
                     </p>
                 </div>
 
                 <!-- Information Box -->
-                <div class="bg-blue-50 border border-blue-200 rounded-md p-4">
+                <div class="bg-blue-900/30 border border-blue-600 rounded-md p-4">
                     <div class="flex">
                         <div class="flex-shrink-0">
                             <svg class="h-5 w-5 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
@@ -150,8 +150,8 @@
                             </svg>
                         </div>
                         <div class="ml-3">
-                            <h3 class="text-sm font-medium text-blue-800">Belangrijk om te weten</h3>
-                            <div class="mt-2 text-sm text-blue-700">
+                            <h3 class="text-sm font-medium text-blue-200">Belangrijk om te weten</h3>
+                            <div class="mt-2 text-sm text-blue-300">
                                 <ul class="list-disc list-inside space-y-1">
                                     <li>Wij behandelen uw verzoek binnen 30 dagen</li>
                                     <li>Voor verificatie kunnen wij aanvullende informatie opvragen</li>
@@ -176,7 +176,7 @@
                     </button>
                 </div>
             </form>
-        </div>
+        </x-ui.card>
     </div>
 </div>
 

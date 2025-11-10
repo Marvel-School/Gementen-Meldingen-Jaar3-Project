@@ -1,27 +1,25 @@
 @props([
     'variant' => 'default',
-    'class' => '',
     'header' => null,
     'footer' => null,
+    'dark' => false,
 ])
 
 @php
-    $baseClasses = 'rounded-lg border border-neutral-200 bg-white text-neutral-900 transition-all duration-200';
-    
     $variantClasses = [
         'default' => 'shadow-sm hover:shadow-md',
         'elevated' => 'shadow-md hover:shadow-lg',
         'outlined' => 'border-2 border-neutral-300 shadow-none hover:border-neutral-400',
     ];
     
-    $classes = collect([
-        $baseClasses,
-        $variantClasses[$variant] ?? $variantClasses['default'],
-        $class
-    ])->filter()->implode(' ');
+    $baseClasses = $dark 
+        ? 'rounded-lg border transition-all duration-200'
+        : 'rounded-lg border border-neutral-200 bg-white text-neutral-900 transition-all duration-200';
 @endphp
 
-<div class="{{ $classes }}" {{ $attributes->except(['variant', 'class', 'header', 'footer']) }}>
+<div {{ $attributes->merge([
+    'class' => $baseClasses . ' ' . ($variantClasses[$variant] ?? $variantClasses['default'])
+]) }}>
     @if($header)
         <div class="flex flex-col space-y-1.5 p-6">
             {{ $header }}
