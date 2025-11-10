@@ -18,7 +18,7 @@ class AdminMiddleware
     {
         // Check if user is authenticated
         if (!Auth::check()) {
-            return redirect()->route('admin.login');
+            return redirect()->route('login')->with('message', 'Log in om toegang te krijgen tot het admin panel.');
         }
 
         // Check if user has admin role
@@ -36,7 +36,7 @@ class AdminMiddleware
             $request->session()->invalidate();
             $request->session()->regenerateToken();
             
-            return redirect()->route('admin.login')
+            return redirect()->route('login')
                 ->with('message', 'Uw sessie is verlopen. Log opnieuw in.');
         }
 

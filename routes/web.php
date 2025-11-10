@@ -1,7 +1,6 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\HealthController;
 use App\Http\Controllers\KlachtController;
@@ -82,18 +81,8 @@ Route::bind('activeKlacht', function ($value) {
     return \App\Models\Klacht::nietGearchiveerd()->findOrFail($value);
 });
 
-// Admin Authentication Routes
+// Admin Routes
 Route::prefix('admin')->name('admin.')->group(function () {
-    Route::get('login', [AdminAuthController::class, 'showLoginForm'])
-        ->middleware('csp')
-        ->name('login');
-    Route::post('login', [AdminAuthController::class, 'login'])
-        ->middleware(['csp', 'throttle:5,15']) // Max 5 attempts per 15 minutes
-        ->name('login.post');
-    Route::post('logout', [AdminAuthController::class, 'logout'])
-        ->middleware('csp')
-        ->name('logout');
-    
     // Protected admin routes
     Route::middleware('admin')->group(function () {
         // Dashboard routes
