@@ -1,5 +1,4 @@
 import './bootstrap';
-import './theme-init';
 
 // Performance optimization: Lazy load modules based on page content
 document.addEventListener('DOMContentLoaded', function() {
@@ -99,8 +98,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Initialize toast notifications
     initToastNotifications();
     
-    // Initialize theme toggle functionality
-    initThemeToggle();
+    // Theme toggle removed - light mode only
 
     // Register service worker for offline functionality (production only)
     if (window.location.protocol === 'https:' || window.location.hostname === 'localhost') {
@@ -269,14 +267,4 @@ function initToastNotifications() {
     });
 }
 
-/**
- * Initialize theme toggle functionality
- */
-function initThemeToggle() {
-    // Always load theme toggle as it may be present in navigation
-    import('./components/ui/theme-toggle.js').then(module => {
-        if (module.initializeThemeToggles) {
-            module.initializeThemeToggles();
-        }
-    });
-}
+

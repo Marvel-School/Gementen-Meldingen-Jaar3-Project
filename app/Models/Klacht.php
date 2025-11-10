@@ -35,7 +35,8 @@ class Klacht extends Model
         'longitude',
         'status',
         'ip_adres',
-        'user_id'
+        'user_id',
+        'tracking_code'
     ];
 
     /**
@@ -160,5 +161,34 @@ class Klacht extends Model
             'notities:id,klacht_id,user_id,notitie,created_at',
             'notities.user:id,name'
         ]);
+    }
+
+    /**
+     * Generate a unique tracking code for anonymous klacht tracking
+     */
+    public static function generateTrackingCode(): string
+    {
+        do {
+            // Generate format: KLACHT-XXXX-XXXX-XXXX
+            $code = 'KLACHT-' . strtoupper(\Illuminate\Support\Str::random(4)) . '-' . 
+                    strtoupper(\Illuminate\Support\Str::random(4)) . '-' . 
+                    strtoupper(\Illuminate\Support\Str::random(4));
+        } while (self::where('tracking_code', $code)->exists());
+        
+        return $code;
+    }
+
+    /**
+     * Boot method to auto-generate tracking code
+     */
+    protected static function boot(): void
+    {
+        parent::boot();
+        
+        static::creating(function ($klacht) {
+            if (empty($klacht->tracking_code)) {
+                $klacht->tracking_code = self::generateTrackingCode();
+            }
+        });
     }
 }

@@ -76,7 +76,6 @@ export default {
           ],
           deep: [
             // Preserve classes added by JavaScript
-            /data-theme/,
             /loading/,
             /error/,
             /success/,

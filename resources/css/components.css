@@ -332,13 +332,13 @@
     }
 }
 
-/* Dark theme adjustments */
-[data-theme="dark"] .skeleton {
+/* Skeleton styling */
+.skeleton {
     @apply bg-muted/50;
 }
 
-[data-theme="dark"] .map-skeleton-controls,
-[data-theme="dark"] .map-skeleton-legend {
+.map-skeleton-controls,
+.map-skeleton-legend {
     @apply bg-background/90;
 }
 

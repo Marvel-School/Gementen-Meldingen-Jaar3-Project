@@ -67,6 +67,17 @@ Route::post('/klacht/indienen', [KlachtController::class, 'store'])
     ->name('klacht.store');
 Route::get('/klacht/success/{id}', [KlachtController::class, 'success'])->name('klacht.success');
 
+// Anonymous Klacht Tracking Routes
+Route::get('/klacht/track', [App\Http\Controllers\KlachtTrackingController::class, 'showForm'])
+    ->middleware('csp')
+    ->name('klacht.track');
+Route::get('/klacht/track/{id}/{code}', [App\Http\Controllers\KlachtTrackingController::class, 'trackDirect'])
+    ->middleware('csp')
+    ->name('klacht.track.direct');
+Route::post('/klacht/track', [App\Http\Controllers\KlachtTrackingController::class, 'track'])
+    ->middleware(['csp', 'throttle:10,5']) // Max 10 attempts per 5 minutes
+    ->name('klacht.track.submit');
+
 // Photo serving routes (secure access) - using explicit route model binding
 Route::get('/klacht/foto/{foto}', [KlachtFotoController::class, 'show'])
     ->where('foto', '[0-9]+')

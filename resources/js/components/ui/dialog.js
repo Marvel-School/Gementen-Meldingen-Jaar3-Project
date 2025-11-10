@@ -73,7 +73,7 @@ class Dialog {
                 </div>
                 
                 ${this.options.description ? `
-                    <div class="dialog-description mb-6 text-gray-600">
+                    <div class="dialog-description mb-6 text-gray-700">
                         ${this.options.description}
                     </div>
                 ` : ''}

@@ -1,6 +1,5 @@
-/* Enhanced Theme Configuration - DARK MODE ONLY */
+/* Theme Configuration - Dark Mode Only */
 
-/* Dark theme as default - Single source of truth for all colors */
 :root {
   /* Background colors */
   --background: 220 13% 9%; /* Very dark slate background */
@@ -14,7 +13,7 @@
   --popover: 220 13% 12%;
   --popover-foreground: 0 0% 95%;
   
-  /* Primary colors - Blue gradient theme */
+  /* Primary colors - Bright blue for dark mode */
   --primary: 217 91% 60%; /* Bright blue #3b82f6 */
   --primary-foreground: 0 0% 100%; /* White text on primary */
   
@@ -60,17 +59,6 @@
   --chart-3: 38 92% 50%; /* Orange */
   --chart-4: 271 91% 65%; /* Purple */
   --chart-5: 0 84% 60%; /* Red */
-}
-
-/* Old dark theme selector removed - using :root as dark by default */
-
-/* System theme preference detection removed - dark mode only */
-
-/* Smooth transitions for color changes */
-* {
-  transition: background-color 0.2s ease-in-out, 
-              border-color 0.2s ease-in-out, 
-              color 0.2s ease-in-out;
 }
 
 /* Base styles for shadcn/ui components */
@@ -124,67 +112,8 @@
   --tw-ring-offset-width: 2px;
 }
 
-/* Ensure proper contrast for white text elements */
-[data-theme="dark"] .text-white {
-  color: hsl(var(--foreground));
-}
 
-/* Fix button contrast issues */
-[data-theme="dark"] .bg-primary-600 {
-  background-color: hsl(var(--primary));
-  color: hsl(var(--primary-foreground));
-}
-
-[data-theme="dark"] .hover\:bg-primary-700:hover {
-  background-color: hsl(var(--primary) / 0.9);
-}
-
-/* Ensure location button has proper contrast */
-[data-theme="dark"] button[data-gps-enabled] {
-  background-color: hsl(var(--primary));
-  color: hsl(var(--primary-foreground));
-}
-
-[data-theme="dark"] button[data-gps-enabled]:hover {
-  background-color: hsl(var(--primary) / 0.9);
-}
-
-/* Fix any remaining white text on white background issues */
-[data-theme="dark"] .text-neutral-900 {
-  color: hsl(var(--foreground));
-}
-
-[data-theme="dark"] .text-gray-900 {
-  color: hsl(var(--foreground));
-}
-
-/* Ensure form elements have proper contrast */
-[data-theme="dark"] input,
-[data-theme="dark"] textarea,
-[data-theme="dark"] select {
-  background-color: hsl(var(--input));
-  color: hsl(var(--foreground));
-  border-color: hsl(var(--border));
-}
-
-[data-theme="dark"] input::placeholder,
-[data-theme="dark"] textarea::placeholder {
-  color: hsl(var(--muted-foreground));
-}
-
-/* Fix navigation menu contrast in dark mode */
-[data-theme="dark"] nav[data-navigation-menu] {
-  background-color: hsl(var(--card));
-  border-color: hsl(var(--border));
-}
-
-/* Ensure dropdown menus have proper contrast */
-[data-theme="dark"] [data-dropdown-menu] {
-  background-color: hsl(var(--popover));
-  color: hsl(var(--popover-foreground));
-  border-color: hsl(var(--border));
-}
-/* High Contrast Overrides - removed !important to allow component-level styling */
+/* Component-level styling */
 .text-foreground {
   color: hsl(var(--foreground));
 }
@@ -205,10 +134,7 @@
   color: hsl(var(--card-foreground));
 }
 
-/* Navigation uses component-level styling from navigation-menu.blade.php */
-/* Removed global !important rules that were overriding component styles */
-
-/* Card text contrast */
+/* Card text contrast - only for .card class */
 .card h1, .card h2, .card h3, .card h4, .card h5, .card h6 {
   color: hsl(var(--card-foreground));
 }
@@ -217,18 +143,8 @@
   color: hsl(var(--card-foreground));
 }
 
-/* Muted text should still be readable */
-.text-muted-foreground {
-  color: hsl(0 0% 35%); /* Darker gray for better contrast */
-}
-
-[data-theme="dark"] .text-muted-foreground {
-  color: hsl(0 0% 70%); /* Lighter gray for dark mode */
-}
-
-/* Button text contrast */
-.btn-enhanced,
-button {
+/* Button text contrast - only for specific button classes */
+.btn-enhanced {
   color: hsl(var(--foreground));
 }
 
@@ -238,91 +154,30 @@ button {
   color: hsl(var(--primary-foreground));
 }
 
-/* Input contrast */
-input, textarea, select {
-  background-color: hsl(var(--background));
-  color: hsl(var(--foreground));
-  border-color: hsl(var(--border));
-}
-
-/* Status badge contrast */
+/* Status badge styling - Dark mode */
 .status-badge-enhanced {
   font-weight: 600 !important;
 }
 
 .status-new {
-  background-color: hsl(210 100% 90%) !important;
-  color: hsl(210 100% 25%) !important;
-  border: 1px solid hsl(210 100% 25%) !important;
-}
-
-.status-in-progress {
-  background-color: hsl(38 100% 90%) !important;
-  color: hsl(38 92% 30%) !important;
-  border: 1px solid hsl(38 92% 30%) !important;
-}
-
-.status-resolved {
-  background-color: hsl(142 100% 90%) !important;
-  color: hsl(142 76% 25%) !important;
-  border: 1px solid hsl(142 76% 25%) !important;
-}
-
-/* Dark mode status badges */
-[data-theme="dark"] .status-new {
   background-color: hsl(210 100% 20%) !important;
   color: hsl(210 100% 80%) !important;
   border: 1px solid hsl(210 100% 60%) !important;
 }
 
-[data-theme="dark"] .status-in-progress {
+.status-in-progress {
   background-color: hsl(38 100% 20%) !important;
   color: hsl(38 100% 80%) !important;
   border: 1px solid hsl(38 92% 60%) !important;
 }
 
-[data-theme="dark"] .status-resolved {
+.status-resolved {
   background-color: hsl(142 100% 20%) !important;
   color: hsl(142 100% 80%) !important;
   border: 1px solid hsl(142 76% 60%) !important;
 }
 
-/* Ensure all headings inherit proper contrast - removed !important to allow component-level control */
-h1, h2, h3, h4, h5, h6 {
-  color: hsl(var(--foreground));
-}
-
-/* Ensure all paragraphs inherit proper contrast - removed !important to allow component-level control */
-p {
-  color: hsl(var(--foreground));
-}
-
-/* Links should be clearly visible */
-a {
-  color: hsl(var(--primary));
-}
-
-a:hover {
-  color: hsl(var(--primary));
-  opacity: 0.8;
-}
-
-/* Table text contrast */
-table th, table td {
-  color: hsl(var(--foreground));
-}
-
-table th {
-  background-color: hsl(var(--muted));
-  color: hsl(var(--foreground));
-  font-weight: 600;
-}
-
-/* Form labels */
-label {
-  color: hsl(var(--foreground));
-  font-weight: 500;
-}
+/* Remove global overrides - let Tailwind classes work naturally */
 
 /* Ensure destructive elements are clearly visible */
 .text-destructive {

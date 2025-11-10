@@ -6,8 +6,7 @@
 // Export the cn function for className merging
 export { cn } from './cn.js';
 
-// Export theme provider functionality
-export { ThemeProvider, themeProvider } from './theme-provider.js';
+// Theme provider removed - light mode only
 
 /**
  * Utility function to format class names for component variants

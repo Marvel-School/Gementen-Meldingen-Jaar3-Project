@@ -34,12 +34,7 @@
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700" rel="stylesheet" />
     
-    <!-- Dark theme permanently enabled -->
-    <script>
-        // Force dark mode immediately to prevent FOUC
-        document.documentElement.setAttribute('data-theme', 'dark');
-        document.documentElement.classList.add('dark');
-    </script>
+
     
     <!-- Scripts and Styles -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -61,7 +56,13 @@
                     'text' => 'Meld een probleem',
                     'href' => route('klacht.create'),
                     'label' => 'Meld een probleem bij de gemeente',
-                    'current' => request()->routeIs('klacht.*')
+                    'current' => request()->routeIs('klacht.create')
+                ],
+                [
+                    'text' => 'Track klacht',
+                    'href' => route('klacht.track'),
+                    'label' => 'Volg de status van uw klacht',
+                    'current' => request()->routeIs('klacht.track*')
                 ],
                 [
                     'text' => 'Privacy',
