@@ -49,7 +49,11 @@
         <!-- Users Tab -->
         <div id="content-users" class="tab-content">
             @php
-                $users = \App\Models\User::withCount('klachten')->orderBy('created_at', 'desc')->paginate(15);
+                $users = \App\Models\User::where('role', '!=', 'admin')
+                    ->orWhereNull('role')
+                    ->withCount('klachten')
+                    ->orderBy('created_at', 'desc')
+                    ->paginate(15);
             @endphp
 
             <div class="bg-gradient-to-br from-slate-800/95 to-slate-900/98 backdrop-blur-xl border border-slate-700/50 shadow-2xl rounded-2xl overflow-hidden">
@@ -268,10 +272,12 @@
         <!-- Statistics Tab -->
         <div id="content-stats" class="tab-content hidden">
             @php
-                $totalUsers = \App\Models\User::count();
+                $totalUsers = \App\Models\User::where('role', '!=', 'admin')->orWhereNull('role')->count();
                 $totalKlachten = \App\Models\Klacht::count();
                 $archivedKlachten = \App\Models\Klacht::whereNotNull('archived_at')->count();
-                $usersWithKlachten = \App\Models\User::has('klachten')->count();
+                $usersWithKlachten = \App\Models\User::where(function($q) {
+                    $q->where('role', '!=', 'admin')->orWhereNull('role');
+                })->has('klachten')->count();
             @endphp
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
@@ -328,7 +334,11 @@
             <div class="bg-gradient-to-br from-slate-800/95 to-slate-900/98 backdrop-blur-xl border border-slate-700/50 shadow-2xl rounded-2xl p-8">
                 <h3 class="text-xl font-bold text-white mb-6">Recente Activiteit</h3>
                 @php
-                    $recentUsers = \App\Models\User::orderBy('created_at', 'desc')->take(5)->get();
+                    $recentUsers = \App\Models\User::where('role', '!=', 'admin')
+                        ->orWhereNull('role')
+                        ->orderBy('created_at', 'desc')
+                        ->take(5)
+                        ->get();
                 @endphp
                 <div class="space-y-4">
                     @foreach($recentUsers as $user)
