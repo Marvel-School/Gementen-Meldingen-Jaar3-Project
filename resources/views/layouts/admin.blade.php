@@ -26,6 +26,9 @@
     <!-- Admin High Contrast CSS -->
     @vite(['resources/css/admin-high-contrast.css'])
     
+    <!-- Admin Mobile Optimizations -->
+    @vite(['resources/css/admin-mobile.css'])
+    
     @stack('styles')
 </head>
 <body class="bg-gradient-to-b from-slate-900 to-slate-800 admin-layout" data-admin-layout>

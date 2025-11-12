@@ -77,33 +77,36 @@
                         <p class="text-gray-400">Er zijn nog geen geregistreerde gebruikers in het systeem.</p>
                     </div>
                 @else
-                    <div class="overflow-x-auto">
-                        <table class="w-full">
+                    <div class="overflow-x-auto mobile-table-wrapper">
+                        <table class="w-full min-w-[640px]">
                             <thead class="bg-slate-800/50">
                                 <tr>
-                                    <th class="px-6 py-4 text-left text-xs font-bold text-gray-300 uppercase tracking-wider">Gebruiker</th>
-                                    <th class="px-6 py-4 text-left text-xs font-bold text-gray-300 uppercase tracking-wider">Email</th>
-                                    <th class="px-6 py-4 text-left text-xs font-bold text-gray-300 uppercase tracking-wider">Rol</th>
-                                    <th class="px-6 py-4 text-left text-xs font-bold text-gray-300 uppercase tracking-wider">Klachten</th>
-                                    <th class="px-6 py-4 text-left text-xs font-bold text-gray-300 uppercase tracking-wider">Geregistreerd</th>
-                                    <th class="px-6 py-4 text-left text-xs font-bold text-gray-300 uppercase tracking-wider">Acties</th>
+                                    <th class="px-4 md:px-6 py-3 md:py-4 text-left text-xs font-bold text-gray-300 uppercase tracking-wider">Gebruiker</th>
+                                    <th class="px-4 md:px-6 py-3 md:py-4 text-left text-xs font-bold text-gray-300 uppercase tracking-wider hide-mobile">Email</th>
+                                    <th class="px-4 md:px-6 py-3 md:py-4 text-left text-xs font-bold text-gray-300 uppercase tracking-wider hide-mobile">Rol</th>
+                                    <th class="px-4 md:px-6 py-3 md:py-4 text-left text-xs font-bold text-gray-300 uppercase tracking-wider">Klachten</th>
+                                    <th class="px-4 md:px-6 py-3 md:py-4 text-left text-xs font-bold text-gray-300 uppercase tracking-wider hide-mobile">Geregistreerd</th>
+                                    <th class="px-4 md:px-6 py-3 md:py-4 text-left text-xs font-bold text-gray-300 uppercase tracking-wider">Acties</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-slate-700/50">
                                 @foreach($users as $user)
                                     <tr class="hover:bg-slate-800/30 transition-colors">
-                                        <td class="px-6 py-4">
-                                            <div class="flex items-center gap-3">
-                                                <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-bold">
+                                        <td class="px-4 md:px-6 py-3 md:py-4">
+                                            <div class="flex items-center gap-2 md:gap-3">
+                                                <div class="w-8 h-8 md:w-10 md:h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white text-xs md:text-sm font-bold flex-shrink-0">
                                                     {{ strtoupper(substr($user->name, 0, 1)) }}
                                                 </div>
-                                                <span class="text-sm font-bold text-white">{{ $user->name }}</span>
+                                                <div class="min-w-0">
+                                                    <span class="text-sm font-bold text-white block truncate">{{ $user->name }}</span>
+                                                    <span class="text-xs text-gray-400 block truncate md:hidden">{{ $user->email }}</span>
+                                                </div>
                                             </div>
                                         </td>
-                                        <td class="px-6 py-4">
+                                        <td class="px-4 md:px-6 py-3 md:py-4 hide-mobile">
                                             <span class="text-sm text-gray-300">{{ $user->email }}</span>
                                         </td>
-                                        <td class="px-6 py-4">
+                                        <td class="px-4 md:px-6 py-3 md:py-4 hide-mobile">
                                             <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold
                                                 @if($user->role === 'admin') bg-purple-500/20 text-purple-400 border border-purple-500/30
                                                 @else bg-blue-500/20 text-blue-400 border border-blue-500/30
@@ -111,15 +114,19 @@
                                                 {{ ucfirst($user->role ?? 'user') }}
                                             </span>
                                         </td>
-                                        <td class="px-6 py-4">
+                                        <td class="px-4 md:px-6 py-3 md:py-4">
                                             <span class="text-sm text-gray-300">{{ $user->klachten_count }}</span>
                                         </td>
-                                        <td class="px-6 py-4">
+                                        <td class="px-4 md:px-6 py-3 md:py-4 hide-mobile">
                                             <span class="text-sm text-gray-400">{{ $user->created_at->format('d-m-Y') }}</span>
                                         </td>
-                                        <td class="px-6 py-4">
-                                            <button onclick="viewUserData('{{ $user->email }}')" class="text-blue-400 hover:text-blue-300 text-sm font-medium">
-                                                Bekijk data
+                                        <td class="px-4 md:px-6 py-3 md:py-4">
+                                            <button onclick="viewUserData('{{ $user->email }}')" class="text-blue-400 hover:text-blue-300 text-xs md:text-sm font-medium whitespace-nowrap">
+                                                <span class="hidden md:inline">Bekijk data</span>
+                                                <svg class="w-5 h-5 md:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                                </svg>
                                             </button>
                                         </td>
                                     </tr>

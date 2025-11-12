@@ -216,6 +216,8 @@
             padding-top: 3.5rem;
             border-radius: 0;
             overflow-y: auto;
+            background: rgba(15, 23, 42, 0.98) !important;
+            backdrop-filter: blur(10px);
         }
         
         .map-controls.active {
@@ -396,21 +398,36 @@
 <script>
     // Add map-page class to body to prevent scrolling
     document.body.classList.add('map-page');
-    
-    // Mobile filter toggle functionality
-    document.addEventListener('DOMContentLoaded', function() {
+</script>
+
+<script>
+    // Mobile filter toggle functionality - run once
+    (function() {
+        if (window.filterToggleInitialized) {
+            return;
+        }
+        window.filterToggleInitialized = true;
+        
         const filterToggle = document.getElementById('filter-toggle');
         const filterClose = document.getElementById('filter-close');
         const mapControls = document.getElementById('map-controls');
         
         if (filterToggle && mapControls) {
-            filterToggle.addEventListener('click', function() {
-                mapControls.classList.add('active');
+            // Toggle button opens AND closes the panel
+            filterToggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                mapControls.classList.toggle('active');
             });
             
-            filterClose.addEventListener('click', function() {
-                mapControls.classList.remove('active');
-            });
+            // Close button also closes the panel
+            if (filterClose) {
+                filterClose.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    mapControls.classList.remove('active');
+                });
+            }
             
             // Close on clicking outside (only on mobile)
             if (window.innerWidth <= 768) {
@@ -421,7 +438,7 @@
                 });
             }
         }
-    });
+    })();
 </script>
 
 {{-- The AdminMapPage class will be initialized automatically by admin-map.js --}}
