@@ -141,7 +141,8 @@ class KlachtController extends Controller
      */
     public function success(Request $request, $id): View
     {
-        $klacht = Klacht::findOrFail($id);
+        // Eager load relationships for better performance
+        $klacht = Klacht::with('fotos:id,klacht_id,bestandsnaam')->findOrFail($id);
         
         $metaTags = [
             'title' => 'Klacht ingediend - Gemeente Klachtensysteem',

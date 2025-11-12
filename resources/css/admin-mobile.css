@@ -9,6 +9,168 @@ nav[data-navigation-menu] .mobile-menu {
     z-index: 999 !important;
 }
 
+/* Enhanced Mobile Navigation Styling */
+@media (max-width: 768px) {
+    /* Smooth mobile menu animation - optimized */
+    nav[data-navigation-menu] .mobile-menu[data-mobile-menu] {
+        transition: max-height 0.3s ease, opacity 0.2s ease;
+        will-change: max-height, opacity;
+    }
+    
+    nav[data-navigation-menu] .mobile-menu[data-mobile-menu]:not(.hidden) {
+        max-height: 100vh !important;
+        opacity: 1 !important;
+    }
+    
+    /* Modern mobile menu background - optimized without blur */
+    nav[data-navigation-menu] .mobile-menu > div {
+        background: linear-gradient(135deg, rgba(30, 58, 138, 0.98) 0%, rgba(29, 78, 216, 0.95) 100%) !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 
+                    0 10px 30px rgba(0, 0, 0, 0.3) !important;
+    }
+    
+    /* Enhanced mobile menu items - optimized */
+    nav[data-navigation-menu] .mobile-menu a,
+    nav[data-navigation-menu] .mobile-menu button {
+        transition: background-color 0.2s ease, transform 0.2s ease !important;
+    }
+    
+    /* Active/current page indicator - optimized */
+    nav[data-navigation-menu] .mobile-menu a[aria-current="page"] {
+        background: rgba(59, 130, 246, 0.3) !important;
+        border-left: 4px solid #3b82f6 !important;
+        font-weight: 700 !important;
+        padding-left: 1rem !important;
+    }
+    
+    /* Hover state - optimized */
+    nav[data-navigation-menu] .mobile-menu a:hover,
+    nav[data-navigation-menu] .mobile-menu button:hover {
+        background: rgba(59, 130, 246, 0.25) !important;
+        transform: translateX(2px);
+    }
+    
+    /* Icon animations - simplified */
+    nav[data-navigation-menu] .mobile-menu a svg,
+    nav[data-navigation-menu] .mobile-menu button svg {
+        transition: transform 0.2s ease;
+    }
+    
+    nav[data-navigation-menu] .mobile-menu a:hover svg,
+    nav[data-navigation-menu] .mobile-menu button:hover svg {
+        transform: scale(1.1);
+    }
+    
+    /* Mobile hamburger button - optimized */
+    button[data-mobile-menu-button] {
+        transition: background-color 0.2s ease, transform 0.15s ease !important;
+    }
+    
+    button[data-mobile-menu-button]:hover {
+        background: rgba(59, 130, 246, 0.2) !important;
+    }
+    
+    button[data-mobile-menu-button]:active {
+        transform: scale(0.95);
+    }
+    
+    /* Hamburger icon animation - simplified */
+    button[data-mobile-menu-button] svg {
+        transition: transform 0.2s ease;
+    }
+    
+    button[data-mobile-menu-button][aria-expanded="true"] svg[data-hamburger-icon] {
+        transform: rotate(90deg);
+    }
+    
+    button[data-mobile-menu-button][aria-expanded="true"] svg[data-close-icon] {
+        transform: rotate(90deg);
+    }
+    
+    /* Mobile dropdown enhancements */
+    [data-mobile-dropdown-trigger] {
+        background: rgba(30, 58, 138, 0.3) !important;
+        border: 1px solid rgba(59, 130, 246, 0.2) !important;
+    }
+    
+    [data-mobile-dropdown-trigger]:hover {
+        background: rgba(59, 130, 246, 0.4) !important;
+        border-color: rgba(59, 130, 246, 0.4) !important;
+    }
+    
+    [data-mobile-dropdown-icon] {
+        transition: transform 0.3s ease;
+    }
+    
+    [data-mobile-dropdown-trigger][aria-expanded="true"] [data-mobile-dropdown-icon] {
+        transform: rotate(180deg);
+    }
+    
+    /* Smooth dropdown menu animation */
+    [data-mobile-dropdown-menu] {
+        transition: max-height 0.3s ease, opacity 0.3s ease;
+        max-height: 0;
+        opacity: 0;
+    }
+    
+    [data-mobile-dropdown-menu]:not(.hidden) {
+        max-height: 500px;
+        opacity: 1;
+    }
+    
+    /* Divider styling */
+    nav[data-navigation-menu] .mobile-menu .border-t {
+        border-color: rgba(59, 130, 246, 0.3) !important;
+        margin-top: 0.75rem !important;
+        padding-top: 0.75rem !important;
+        box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.05);
+    }
+    
+    /* User info section styling */
+    nav[data-navigation-menu] .mobile-menu .text-sm {
+        background: rgba(30, 58, 138, 0.4);
+        border-radius: 0.5rem;
+        padding: 0.75rem !important;
+        border: 1px solid rgba(59, 130, 246, 0.2);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    
+    /* Logout button special styling - optimized */
+    nav[data-navigation-menu] .mobile-menu form button[type="submit"] {
+        background: rgba(239, 68, 68, 0.25) !important;
+        border: 1px solid rgba(239, 68, 68, 0.3) !important;
+        color: #fca5a5 !important;
+    }
+    
+    nav[data-navigation-menu] .mobile-menu form button[type="submit"]:hover {
+        background: rgba(239, 68, 68, 0.35) !important;
+        border-color: rgba(239, 68, 68, 0.5) !important;
+        color: #fecaca !important;
+    }
+    
+    /* View public site button styling - optimized */
+    nav[data-navigation-menu] .mobile-menu a[href*="home"] {
+        background: rgba(34, 197, 94, 0.25) !important;
+        border: 1px solid rgba(34, 197, 94, 0.3) !important;
+        color: #86efac !important;
+    }
+    
+    nav[data-navigation-menu] .mobile-menu a[href*="home"]:hover {
+        background: rgba(34, 197, 94, 0.35) !important;
+        border-color: rgba(34, 197, 94, 0.5) !important;
+        color: #bbf7d0 !important;
+    }
+    
+    /* Spacing improvements */
+    nav[data-navigation-menu] .mobile-menu .space-y-1 > * {
+        margin-bottom: 0.375rem !important;
+    }
+    
+    nav[data-navigation-menu] .mobile-menu .space-y-1 > *:last-child {
+        margin-bottom: 0 !important;
+    }
+}
+
 /* Ensure page content doesn't overlap navigation */
 @media (max-width: 768px) {
     main {

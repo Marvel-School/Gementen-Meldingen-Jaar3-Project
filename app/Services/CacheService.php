@@ -14,6 +14,7 @@ class CacheService implements CacheServiceInterface
     private const DASHBOARD_STATISTICS = 'dashboard_statistics';
     private const MAP_MARKERS = 'map_markers';
     private const RECENT_COMPLAINTS = 'recent_complaints';
+    private const ARCHIVED_COUNT = 'archived_count';
     
     /**
      * Cache durations in seconds
@@ -21,6 +22,7 @@ class CacheService implements CacheServiceInterface
     private const STATISTICS_TTL = 300; // 5 minutes
     private const MAP_MARKERS_TTL = 600; // 10 minutes
     private const RECENT_COMPLAINTS_TTL = 180; // 3 minutes
+    private const ARCHIVED_COUNT_TTL = 600; // 10 minutes
 
     public function __construct(
         private readonly CacheRepository $cache
@@ -86,6 +88,7 @@ class CacheService implements CacheServiceInterface
     {
         $this->cache->forget(self::DASHBOARD_STATISTICS);
         $this->cache->forget(self::MAP_MARKERS);
+        $this->cache->forget(self::ARCHIVED_COUNT);
         
         // Clear recent complaints cache with different limits
         for ($i = 1; $i <= 20; $i++) {
@@ -120,6 +123,28 @@ class CacheService implements CacheServiceInterface
     }
 
     /**
+     * Get or cache archived complaints count
+     */
+    public function getArchivedCount(): int
+    {
+        return $this->cache->remember(
+            self::ARCHIVED_COUNT,
+            self::ARCHIVED_COUNT_TTL,
+            function () {
+                return Klacht::whereNotNull('archived_at')->count();
+            }
+        );
+    }
+
+    /**
+     * Clear archived count cache
+     */
+    public function clearArchivedCountCache(): void
+    {
+        $this->cache->forget(self::ARCHIVED_COUNT);
+    }
+
+    /**
      * Get cache statistics for monitoring
      */
     public function getCacheStats(): array
@@ -128,6 +153,7 @@ class CacheService implements CacheServiceInterface
             'dashboard_statistics_cached' => $this->cache->has(self::DASHBOARD_STATISTICS),
             'map_markers_cached' => $this->cache->has(self::MAP_MARKERS),
             'recent_complaints_cached' => $this->cache->has(self::RECENT_COMPLAINTS . '_5'),
+            'archived_count_cached' => $this->cache->has(self::ARCHIVED_COUNT),
         ];
     }
 }

@@ -751,9 +751,6 @@
 @endsection
 
 @push('scripts')
-<script type="module">
-    import AdminDashboard from '/resources/js/components/admin-dashboard.js';
-</script>
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         // Search input debounce (optional)

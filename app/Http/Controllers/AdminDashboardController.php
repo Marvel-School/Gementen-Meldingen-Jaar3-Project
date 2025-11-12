@@ -40,11 +40,11 @@ class AdminDashboardController extends Controller
     }
     
     /**
-     * Get archived complaints count for navbar badge.
+     * Get archived complaints count for navbar badge (cached).
      */
     public static function getArchivedCount(): int
     {
-        return \App\Models\Klacht::whereNotNull('archived_at')->count();
+        return app(\App\Services\Contracts\CacheServiceInterface::class)->getArchivedCount();
     }
 
     /**

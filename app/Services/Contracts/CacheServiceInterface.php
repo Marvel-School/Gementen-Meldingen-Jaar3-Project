@@ -42,6 +42,16 @@ interface CacheServiceInterface
     public function warmUpCaches(): void;
 
     /**
+     * Get or cache archived complaints count
+     */
+    public function getArchivedCount(): int;
+
+    /**
+     * Clear archived count cache
+     */
+    public function clearArchivedCountCache(): void;
+
+    /**
      * Get cache statistics for monitoring
      */
     public function getCacheStats(): array;
