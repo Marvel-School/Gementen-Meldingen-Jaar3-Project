@@ -1,25 +1,71 @@
+# Laravel & PHP
 *.log
-.DS_Store
 .env
 .env.backup
 .env.production
 .phpactor.json
 .phpunit.result.cache
-/tests/js/coverage
-/.fleet
-/.idea
-/.nova
 /.phpunit.cache
-/.vscode
-/.zed
 /auth.json
+/vendor
+/storage/*.key
+/storage/pail
+/storage/logs/*
+!/storage/logs/.gitkeep
+/bootstrap/cache/*
+!/bootstrap/cache/.gitkeep
+
+# Laravel Homestead
+Homestead.json
+Homestead.yaml
+npm-debug.log
+yarn-error.log
+
+# Node & Build
 /node_modules
 /public/build
 /public/hot
 /public/storage
-/storage/*.key
-/storage/pail
-/vendor
-Homestead.json
-Homestead.yaml
+
+# Testing & Coverage
+/tests/js/coverage
+/coverage
+/.phpunit.cache
+_ide_helper.php
+_ide_helper_models.php
+.phpstorm.meta.php
+
+# IDEs
+/.fleet
+/.idea
+/.nova
+/.vscode
+/.zed
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# OS Files
+.DS_Store
 Thumbs.db
+Desktop.ini
+.Spotlight-V100
+.Trashes
+._*
+
+# Composer
+composer.phar
+composer.lock
+
+# Package Managers
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# Temporary & Cache
+*.cache
+*.tmp
+.temp
+.sass-cache
