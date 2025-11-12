@@ -49,6 +49,10 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
             </svg>';
             
+            $archiveIcon = '<svg class="w-4 h-4 inline-block mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path>
+            </svg>';
+            
             $adminNavigationItems = [
                 [
                     'text' => 'Dashboard',
@@ -65,9 +69,16 @@
                     'current' => request()->routeIs('admin.kaart')
                 ],
                 [
-                    'text' => 'Data Beheer',
+                    'text' => 'Archief',
+                    'href' => route('admin.archive'),
+                    'label' => 'Archief',
+                    'icon' => $archiveIcon,
+                    'current' => request()->routeIs('admin.archive')
+                ],
+                [
+                    'text' => 'Beheer',
                     'href' => route('admin.gdpr'),
-                    'label' => 'Data Management',
+                    'label' => 'Data Beheer',
                     'icon' => $gdprIcon,
                     'current' => request()->routeIs('admin.gdpr')
                 ]
@@ -76,39 +87,45 @@
         
         <x-ui.navigation-menu 
             :items="$adminNavigationItems"
-            brand="Admin - Gemeente Klachtensysteem"
+            brand="Admin Dashboard"
             :brand-href="route('admin.dashboard')"
             variant="admin"
         >
             <!-- View Public Site Button -->
-            <div class="relative ml-3">
+            <div class="relative ml-4">
                 <a href="{{ route('home') }}" 
-                   class="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-bold rounded-lg shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105"
-                   aria-label="Bekijk publieke website">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                   class="inline-flex items-center gap-1.5 px-3 py-2 bg-green-600/20 hover:bg-green-600/30 text-green-400 hover:text-green-300 font-medium rounded-lg border border-green-600/30 hover:border-green-500/50 transition-all duration-200"
+                   aria-label="Bekijk publieke website"
+                   title="Bekijk publieke website">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
-                    <span class="hidden lg:inline">Publieke Site</span>
-                    <span class="lg:hidden">Publiek</span>
+                    <span class="hidden xl:inline text-sm">Site</span>
                 </a>
             </div>
             
             <!-- User Menu in Desktop Navigation -->
-            <div class="relative ml-3">
-                <div class="flex items-center space-x-4">
-                    <span class="text-blue-100 text-sm">
-                        Welkom, {{ Auth::user()->name }}
+            <div class="relative ml-4 flex items-center gap-2">
+                <div class="hidden lg:flex items-center gap-2 px-2.5 py-1.5 bg-blue-900/30 rounded-lg border border-blue-700/30">
+                    <div class="w-6 h-6 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                        {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
+                    </div>
+                    <span class="text-blue-100 text-sm font-medium max-w-[120px] truncate">
+                        {{ Auth::user()->name }}
                     </span>
-                    <form method="POST" action="{{ route('logout') }}" class="inline">
-                        @csrf
-                        <button type="submit" 
-                                class="text-blue-100 hover:text-white px-3 py-2 text-sm font-medium transition-colors duration-200"
-                                aria-label="Uitloggen">
-                            {!! $logoutIcon !!}
-                            Uitloggen
-                        </button>
-                    </form>
                 </div>
+                <form method="POST" action="{{ route('logout') }}" class="inline">
+                    @csrf
+                    <button type="submit" 
+                            class="inline-flex items-center gap-1.5 px-2.5 py-2 text-blue-100 hover:text-white hover:bg-blue-700/50 rounded-lg text-sm font-medium transition-all duration-200"
+                            aria-label="Uitloggen"
+                            title="Uitloggen">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                        </svg>
+                        <span class="hidden 2xl:inline">Uitloggen</span>
+                    </button>
+                </form>
             </div>
             
             <!-- Mobile slot for user menu -->

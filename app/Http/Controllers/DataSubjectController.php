@@ -152,55 +152,92 @@ class DataSubjectController extends Controller
      * Delete all personal data for a specific email address (admin only).
      * 
      * @param Request $request
-     * @return \Illuminate\Http\JsonResponse
+     * @return \Illuminate\Http\RedirectResponse
      */
-    public function deletePersonalData(\App\Http\Requests\DataExportRequest $request): \Illuminate\Http\JsonResponse
+    public function deletePersonalData(\App\Http\Requests\DataExportRequest $request): \Illuminate\Http\RedirectResponse
     {
         // Authorize using policy
         $this->authorize('managePersonalData', \App\Models\Klacht::class);
 
         $email = $request->input('email');
         
-        // Find all complaints for this email address
+        // Find user account
+        $user = \App\Models\User::where('email', $email)->first();
+        
+        // Find all complaints for this email address (both from registered users and anonymous)
         $klachten = Klacht::withTrashed()
-            ->where('email', $email)
+            ->where(function($query) use ($email, $user) {
+                $query->where('email', $email);
+                if ($user) {
+                    $query->orWhere('user_id', $user->id);
+                }
+            })
             ->with(['fotos'])
             ->get();
 
-        if ($klachten->isEmpty()) {
-            return response()->json([
-                'message' => 'Geen gegevens gevonden voor dit e-mailadres.',
-                'email' => $email,
-                'deleted_records' => 0
-            ], 404);
+        // Check if any data exists
+        if (!$user && $klachten->isEmpty()) {
+            return redirect()
+                ->route('admin.gdpr')
+                ->with('error', "Geen gegevens gevonden voor {$email}.");
         }
 
-        $deletedCount = 0;
+        $deletedComplaints = 0;
         $deletedPhotos = 0;
+        $deletedUser = false;
 
+        // Delete complaints and associated data
         foreach ($klachten as $klacht) {
             // Delete associated photos from storage using service
             $deletedPhotos += $this->fotoService->deleteAllPhotos($klacht);
             
             // Force delete the complaint (this will cascade to photos and notes)
             $klacht->forceDelete();
-            $deletedCount++;
+            $deletedComplaints++;
+        }
+
+        // Delete user account if exists
+        if ($user) {
+            // Prevent deleting yourself
+            if ($user->id === auth()->id()) {
+                return redirect()
+                    ->route('admin.gdpr')
+                    ->with('error', "U kunt uw eigen account niet verwijderen.");
+            }
+            
+            $user->delete();
+            $deletedUser = true;
         }
 
         // Log the deletion for audit purposes
         Log::warning('Personal Data Deletion', [
             'email' => $email,
-            'deleted_complaints' => $deletedCount,
+            'deleted_user_account' => $deletedUser,
+            'deleted_complaints' => $deletedComplaints,
             'deleted_photos' => $deletedPhotos,
             'deleted_by' => auth()->user()->email,
             'timestamp' => Carbon::now()
         ]);
 
-        return response()->json([
-            'message' => 'Alle persoonlijke gegevens zijn succesvol verwijderd.',
-            'email' => $email,
-            'deleted_complaints' => $deletedCount,
-            'deleted_photos' => $deletedPhotos
-        ]);
+        $message = "Alle persoonlijke gegevens voor {$email} zijn succesvol verwijderd.";
+        $details = [];
+        
+        if ($deletedUser) {
+            $details[] = "gebruikersaccount";
+        }
+        if ($deletedComplaints > 0) {
+            $details[] = "{$deletedComplaints} klacht(en)";
+        }
+        if ($deletedPhotos > 0) {
+            $details[] = "{$deletedPhotos} foto's";
+        }
+        
+        if (!empty($details)) {
+            $message .= " (" . implode(', ', $details) . ")";
+        }
+
+        return redirect()
+            ->route('admin.gdpr')
+            ->with('success', $message);
     }
 }

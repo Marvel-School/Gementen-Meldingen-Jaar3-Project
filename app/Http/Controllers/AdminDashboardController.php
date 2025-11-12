@@ -38,6 +38,14 @@ class AdminDashboardController extends Controller
             'klachten'
         ));
     }
+    
+    /**
+     * Get archived complaints count for navbar badge.
+     */
+    public static function getArchivedCount(): int
+    {
+        return \App\Models\Klacht::whereNotNull('archived_at')->count();
+    }
 
     /**
      * Show the map view with all complaints.
