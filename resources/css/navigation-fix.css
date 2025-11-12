@@ -1,0 +1,41 @@
+/* Navigation Z-Index Fix */
+
+/* Ensure navigation menu is always on top */
+nav[data-navigation-menu] {
+    position: sticky;
+    top: 0;
+    z-index: 9999 !important;
+    isolation: isolate;
+}
+
+/* Ensure mobile menu dropdown is also on top */
+nav[data-navigation-menu] .mobile-menu {
+    z-index: 9998 !important;
+}
+
+/* Fix for backdrop-blur creating new stacking contexts */
+nav[data-navigation-menu] {
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+}
+
+/* Ensure page content doesn't overlap navigation */
+main {
+    position: relative;
+    z-index: 1;
+}
+
+/* Fix for any elements with backdrop-blur that might overlap */
+.backdrop-blur-sm,
+.backdrop-blur-md,
+.backdrop-blur-lg {
+    isolation: auto;
+}
+
+/* Ensure stat cards and other content stay below navigation */
+.stat-card,
+.modern-card,
+.bg-slate-800\/50 {
+    position: relative;
+    z-index: 1;
+}

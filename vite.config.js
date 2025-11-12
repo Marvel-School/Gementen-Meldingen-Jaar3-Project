@@ -12,6 +12,7 @@ export default defineConfig({
                 'resources/css/app.css', 
                 'resources/css/admin-high-contrast.css',
                 'resources/css/admin-mobile.css',
+                'resources/css/navigation-fix.css',
                 'resources/js/app.js'
             ],
             refresh: true,

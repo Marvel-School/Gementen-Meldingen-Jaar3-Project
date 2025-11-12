@@ -20,6 +20,7 @@
     $stickyClass = $sticky ? 'sticky top-0 transition-shadow duration-300' : '';
     
     $navClasses = collect([
+        'z-50',  // Ensure navigation is always on top
         $stickyClass,
         $variantClasses[$variant] ?? $variantClasses['default'],
         $class

@@ -37,7 +37,7 @@
 
     
     <!-- Scripts and Styles -->
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/css/navigation-fix.css', 'resources/js/app.js'])
     
     @stack('styles')
 </head>
