@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\KlachtRequest;
-use App\Models\Klacht;
 use App\Services\Contracts\KlachtFotoServiceInterface;
 use App\Services\Contracts\GeocodingServiceInterface;
 use Illuminate\Http\Request;
@@ -141,8 +140,14 @@ class KlachtController extends Controller
      */
     public function success(Request $request, $id): View
     {
-        // Eager load relationships for better performance
-        $klacht = Klacht::with('fotos:id,klacht_id,bestandsnaam')->findOrFail($id);
+        // Use repository for consistent data access
+        $klacht = $this->klachtRepository->findWithRelations($id, [
+            'fotos:id,klacht_id,bestandsnaam'
+        ]);
+        
+        if (!$klacht) {
+            abort(404);
+        }
         
         $metaTags = [
             'title' => 'Klacht ingediend - Gemeente Klachtensysteem',

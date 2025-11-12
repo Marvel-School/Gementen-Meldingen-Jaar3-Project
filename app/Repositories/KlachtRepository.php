@@ -221,6 +221,14 @@ class KlachtRepository implements KlachtRepositoryInterface
     }
 
     /**
+     * Find archived complaint by ID.
+     */
+    public function findArchivedById(int $id): Klacht
+    {
+        return Klacht::whereNotNull('archived_at')->findOrFail($id);
+    }
+
+    /**
      * Get complaints for export with filters.
      */
     public function getForExport(array $filters = []): Collection

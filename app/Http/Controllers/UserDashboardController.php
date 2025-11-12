@@ -6,7 +6,6 @@ use App\Repositories\KlachtRepositoryInterface;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
-use Illuminate\Contracts\Auth\Authenticatable;
 
 class UserDashboardController extends Controller
 {

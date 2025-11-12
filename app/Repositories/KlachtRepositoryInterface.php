@@ -74,6 +74,11 @@ interface KlachtRepositoryInterface
     public function getArchived(int $perPage = 15): LengthAwarePaginator;
 
     /**
+     * Find archived complaint by ID.
+     */
+    public function findArchivedById(int $id): Klacht;
+
+    /**
      * Get complaints for export with filters.
      */
     public function getForExport(array $filters = []): Collection;

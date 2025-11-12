@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StatusUpdateRequest;
-use App\Models\Klacht;
 use App\Repositories\KlachtRepositoryInterface;
 use App\Services\Contracts\KlachtFotoServiceInterface;
 use Illuminate\Http\RedirectResponse;
@@ -83,7 +82,7 @@ class AdminKlachtController extends Controller
      */
     public function unarchive(int $id): RedirectResponse
     {
-        $klacht = Klacht::whereNotNull('archived_at')->findOrFail($id);
+        $klacht = $this->klachtRepository->findArchivedById($id);
         
         // Authorize the action
         $this->authorize('archive', $klacht);
