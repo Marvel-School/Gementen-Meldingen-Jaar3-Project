@@ -17,13 +17,20 @@ class KlachtRepository implements KlachtRepositoryInterface
     /**
      * Find active (non-archived) complaints with optional filters.
      * 
-     * @param array $filters Optional filters (search, status, categorie)
+     * @param array $filters Optional filters (search, status, categorie, show_archived)
      * @param int $perPage Number of items per page
      * @return LengthAwarePaginator Paginated complaints
      */
     public function findActive(array $filters = [], int $perPage = 15): LengthAwarePaginator
     {
-        $query = Klacht::nietGearchiveerd()->forDashboard();
+        $query = Klacht::query();
+        
+        // Include archived complaints if requested
+        if (empty($filters['show_archived'])) {
+            $query->nietGearchiveerd();
+        }
+        
+        $query->forDashboard();
 
         // Apply search filter
         if (!empty($filters['search'])) {
@@ -187,11 +194,30 @@ class KlachtRepository implements KlachtRepositoryInterface
     }
 
     /**
+     * Unarchive a complaint.
+     */
+    public function unarchive(Klacht $klacht): bool
+    {
+        return $klacht->update(['archived_at' => null]);
+    }
+
+    /**
      * Delete a complaint.
      */
     public function delete(Klacht $klacht): bool
     {
         return $klacht->delete();
+    }
+
+    /**
+     * Get archived complaints.
+     */
+    public function getArchived(int $perPage = 15): LengthAwarePaginator
+    {
+        return Klacht::whereNotNull('archived_at')
+            ->forDashboard()
+            ->orderBy('archived_at', 'desc')
+            ->paginate($perPage);
     }
 
     /**

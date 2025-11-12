@@ -59,9 +59,19 @@ interface KlachtRepositoryInterface
     public function archive(Klacht $klacht): bool;
 
     /**
+     * Unarchive a complaint.
+     */
+    public function unarchive(Klacht $klacht): bool;
+
+    /**
      * Delete a complaint.
      */
     public function delete(Klacht $klacht): bool;
+
+    /**
+     * Get archived complaints.
+     */
+    public function getArchived(int $perPage = 15): LengthAwarePaginator;
 
     /**
      * Get complaints for export with filters.

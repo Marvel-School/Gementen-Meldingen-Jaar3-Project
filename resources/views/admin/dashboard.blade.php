@@ -402,6 +402,24 @@
         </div>
     </div>
 
+    <!-- Quick Actions Bar -->
+    <div class="mb-8 flex flex-wrap gap-4">
+        <a href="{{ route('admin.kaart') }}" 
+           class="inline-flex items-center gap-3 px-6 py-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition-all hover:scale-105">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path>
+            </svg>
+            Bekijk Kaart
+        </a>
+        <a href="{{ route('admin.archive') }}" 
+           class="inline-flex items-center gap-3 px-6 py-4 bg-gradient-to-r from-yellow-600 to-orange-600 hover:from-yellow-700 hover:to-orange-700 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition-all hover:scale-105">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path>
+            </svg>
+            Archief Beheren
+        </a>
+    </div>
+
     <!-- Modern Search and Filter Section -->
     <div class="modern-card rounded-2xl p-8 mb-8">
         <div class="flex items-center space-x-4 mb-8">
@@ -490,6 +508,26 @@
                         <option value="wegdek" {{ request('categorie') == 'wegdek' ? 'selected' : '' }}>🛣️ Wegdek</option>
                         <option value="overig" {{ request('categorie') == 'overig' ? 'selected' : '' }}>📋 Overig</option>
                     </select>
+                </div>
+
+                <!-- Show Archived Toggle -->
+                <div class="lg:w-64">
+                    <label class="block text-sm font-bold text-gray-300 mb-3 uppercase tracking-wider flex items-center gap-2">
+                        <svg class="w-4 h-4 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path>
+                        </svg>
+                        Archief
+                    </label>
+                    <label class="flex items-center h-14 px-5 bg-slate-900/80 border-2 border-slate-700/50 rounded-xl cursor-pointer hover:border-yellow-500/50 transition-all backdrop-blur-sm">
+                        <input 
+                            type="checkbox" 
+                            name="show_archived" 
+                            value="1"
+                            {{ request('show_archived') ? 'checked' : '' }}
+                            class="w-5 h-5 text-yellow-600 bg-slate-800 border-slate-600 rounded focus:ring-yellow-500 focus:ring-2"
+                        />
+                        <span class="ml-3 text-white font-medium">Toon gearchiveerd</span>
+                    </label>
                 </div>
 
                 <!-- Filter Buttons with modern styling -->
@@ -583,11 +621,18 @@
                 
                 <x-slot name="body">
                     @foreach($klachten as $klacht)
-                        <tr class="border-b border-gray-100 table-row-hover group">
+                        <tr class="border-b border-gray-100 table-row-hover group {{ $klacht->archived_at ? 'opacity-60' : '' }}">
                             <td class="p-4 align-middle" data-label="ID">
-                                <span class="inline-flex items-center justify-center w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 text-white font-bold rounded-lg shadow-sm group-hover:shadow-md group-hover:scale-105 transition-all">
-                                    {{ $klacht->id }}
-                                </span>
+                                <div class="flex items-center gap-2">
+                                    <span class="inline-flex items-center justify-center w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 text-white font-bold rounded-lg shadow-sm group-hover:shadow-md group-hover:scale-105 transition-all">
+                                        {{ $klacht->id }}
+                                    </span>
+                                    @if($klacht->archived_at)
+                                        <span class="inline-flex items-center px-2 py-1 rounded-md text-xs font-bold bg-yellow-500/20 text-yellow-400 border border-yellow-500/30" title="Gearchiveerd op {{ $klacht->archived_at->format('d-m-Y H:i') }}">
+                                            📦
+                                        </span>
+                                    @endif
+                                </div>
                             </td>
                             <td class="p-4 align-middle" data-label="Klacht">
                                 <div class="max-w-xs">

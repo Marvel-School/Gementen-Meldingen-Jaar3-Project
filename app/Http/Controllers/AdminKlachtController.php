@@ -21,11 +21,8 @@ class AdminKlachtController extends Controller
      */
     public function show(int $id): View
     {
-        $klacht = $this->klachtRepository->findActiveById($id);
-        
-        if (!$klacht) {
-            abort(404);
-        }
+        // Find complaint regardless of archive status
+        $klacht = Klacht::findOrFail($id);
 
         // Load relationships
         $klacht->load([
@@ -79,6 +76,23 @@ class AdminKlachtController extends Controller
         return redirect()
             ->route('admin.dashboard')
             ->with('success', 'Klacht succesvol gearchiveerd.');
+    }
+
+    /**
+     * Unarchive a complaint.
+     */
+    public function unarchive(int $id): RedirectResponse
+    {
+        $klacht = Klacht::whereNotNull('archived_at')->findOrFail($id);
+        
+        // Authorize the action
+        $this->authorize('archive', $klacht);
+        
+        $this->klachtRepository->unarchive($klacht);
+
+        return redirect()
+            ->back()
+            ->with('success', 'Klacht succesvol hersteld uit archief.');
     }
 
     /**

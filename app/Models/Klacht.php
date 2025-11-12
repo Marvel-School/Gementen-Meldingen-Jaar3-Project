@@ -36,7 +36,8 @@ class Klacht extends Model
         'status',
         'ip_adres',
         'user_id',
-        'tracking_code'
+        'tracking_code',
+        'archived_at'
     ];
 
     /**

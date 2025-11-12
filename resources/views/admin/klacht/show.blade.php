@@ -279,6 +279,14 @@
                         <span class="status-badge status-{{ $klacht->status }}">
                             {{ $klacht->status_label }}
                         </span>
+                        @if($klacht->archived_at)
+                            <span class="inline-flex items-center px-3 py-1.5 rounded-lg text-sm font-bold bg-yellow-500/20 text-yellow-400 border-2 border-yellow-500/40" title="Gearchiveerd op {{ $klacht->archived_at->format('d-m-Y H:i') }}">
+                                <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path>
+                                </svg>
+                                Gearchiveerd
+                            </span>
+                        @endif
                     </h1>
                     <p class="text-lg text-gray-300 font-medium flex items-center gap-2">
                         <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -537,18 +545,33 @@
                         Bekijk op Kaart
                     </a>
                     
-                    <form id="archive-form" action="{{ route('admin.klacht.archive', $klacht->id) }}" method="POST" class="w-full">
-                        @csrf
-                        @method('PATCH')
-                        <button type="button" 
-                                id="archive-btn"
-                                class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 border-2 border-yellow-600/50 rounded-xl bg-yellow-600 text-white font-bold hover:bg-yellow-700 hover:border-yellow-500 hover:shadow-xl hover:shadow-yellow-500/30 transition-all hover:scale-105">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path>
-                            </svg>
-                            Archiveren
-                        </button>
-                    </form>
+                    @if($klacht->archived_at)
+                        <form id="unarchive-form" action="{{ route('admin.klacht.unarchive', $klacht->id) }}" method="POST" class="w-full">
+                            @csrf
+                            @method('PATCH')
+                            <button type="button" 
+                                    id="unarchive-btn"
+                                    class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 border-2 border-green-600/50 rounded-xl bg-green-600 text-white font-bold hover:bg-green-700 hover:border-green-500 hover:shadow-xl hover:shadow-green-500/30 transition-all hover:scale-105">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                                </svg>
+                                Herstellen
+                            </button>
+                        </form>
+                    @else
+                        <form id="archive-form" action="{{ route('admin.klacht.archive', $klacht->id) }}" method="POST" class="w-full">
+                            @csrf
+                            @method('PATCH')
+                            <button type="button" 
+                                    id="archive-btn"
+                                    class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 border-2 border-yellow-600/50 rounded-xl bg-yellow-600 text-white font-bold hover:bg-yellow-700 hover:border-yellow-500 hover:shadow-xl hover:shadow-yellow-500/30 transition-all hover:scale-105">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path>
+                                </svg>
+                                Archiveren
+                            </button>
+                        </form>
+                    @endif
                     
                     <form id="delete-form" action="{{ route('admin.klacht.delete', $klacht->id) }}" method="POST" class="w-full">
                         @csrf
@@ -834,13 +857,54 @@ async function handleDelete() {
         }
 }
 
+// Handle unarchive
+async function handleUnarchive() {
+    const unarchiveBtn = document.getElementById('unarchive-btn');
+    const unarchiveForm = document.getElementById('unarchive-form');
+    
+    if (!unarchiveBtn || !unarchiveForm) return;
+    
+    const confirmed = await window.dialogConfirm({
+        title: 'Klacht Herstellen',
+        description: 'Weet je zeker dat je deze klacht wilt herstellen uit het archief? De klacht wordt weer zichtbaar op het dashboard.',
+        confirmText: 'Ja, Herstellen',
+        cancelText: 'Annuleren',
+        variant: 'default',
+        icon: `
+            <svg class="w-16 h-16 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+            </svg>
+        `
+    });
+    
+    if (confirmed) {
+        // Show loading state
+        unarchiveBtn.disabled = true;
+        unarchiveBtn.innerHTML = `
+            <svg class="w-4 h-4 mr-2 animate-spin" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            Bezig...
+        `;
+        
+        // Submit the form
+        unarchiveForm.submit();
+    }
+}
+
 // Bind event listeners
 document.addEventListener('DOMContentLoaded', function() {
     const archiveBtn = document.getElementById('archive-btn');
+    const unarchiveBtn = document.getElementById('unarchive-btn');
     const deleteBtn = document.getElementById('delete-btn');
     
     if (archiveBtn) {
         archiveBtn.addEventListener('click', handleArchive);
+    }
+    
+    if (unarchiveBtn) {
+        unarchiveBtn.addEventListener('click', handleUnarchive);
     }
     
     if (deleteBtn) {

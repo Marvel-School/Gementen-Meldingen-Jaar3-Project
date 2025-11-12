@@ -89,12 +89,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('dashboard', [App\Http\Controllers\AdminDashboardController::class, 'index'])->name('dashboard');
         Route::get('kaart', [App\Http\Controllers\AdminDashboardController::class, 'kaart'])->name('kaart');
         Route::get('gdpr', [App\Http\Controllers\AdminDashboardController::class, 'gdpr'])->name('gdpr');
+        Route::get('archief', [App\Http\Controllers\AdminDashboardController::class, 'archive'])->name('archive');
         Route::get('api/klachten', [App\Http\Controllers\AdminDashboardController::class, 'getKlachtenMarkers'])->name('api.klachten');
         
         // Klacht management routes
         Route::get('klacht/{id}', [App\Http\Controllers\AdminKlachtController::class, 'show'])->name('klacht.show');
         Route::patch('klacht/{id}/status', [App\Http\Controllers\AdminKlachtController::class, 'updateStatus'])->name('klacht.update-status');
         Route::patch('klacht/{id}/archive', [App\Http\Controllers\AdminKlachtController::class, 'archive'])->name('klacht.archive');
+        Route::patch('klacht/{id}/unarchive', [App\Http\Controllers\AdminKlachtController::class, 'unarchive'])->name('klacht.unarchive');
         Route::delete('klacht/{id}', [App\Http\Controllers\AdminKlachtController::class, 'destroy'])->name('klacht.delete');
         
         // Note management routes

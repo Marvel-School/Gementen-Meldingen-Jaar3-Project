@@ -30,7 +30,7 @@ class AdminDashboardController extends Controller
         }
 
         // Get complaints using repository
-        $filters = $request->only(['search', 'status', 'categorie']);
+        $filters = $request->only(['search', 'status', 'categorie', 'show_archived']);
         $klachten = $this->klachtRepository->findActive($filters, 15);
 
         return view('admin.dashboard', compact(
@@ -53,6 +53,16 @@ class AdminDashboardController extends Controller
     public function gdpr(): View
     {
         return view('admin.gdpr');
+    }
+
+    /**
+     * Show archived complaints.
+     */
+    public function archive(): View
+    {
+        $klachten = $this->klachtRepository->getArchived(15);
+        
+        return view('admin.archive', compact('klachten'));
     }
 
     /**
