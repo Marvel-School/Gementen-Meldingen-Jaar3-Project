@@ -48,6 +48,16 @@ class AppServiceProvider extends ServiceProvider
             \App\Services\Contracts\AdminNotitieServiceInterface::class,
             \App\Services\AdminNotitieService::class
         );
+        
+        $this->app->bind(
+            \App\Services\Contracts\KlachtTrackingServiceInterface::class,
+            \App\Services\KlachtTrackingService::class
+        );
+        
+        $this->app->bind(
+            \App\Services\Contracts\PersonalDataServiceInterface::class,
+            \App\Services\PersonalDataService::class
+        );
     }
 
     /**

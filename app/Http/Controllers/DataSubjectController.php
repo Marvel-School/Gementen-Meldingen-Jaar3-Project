@@ -2,8 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Klacht;
-use App\Services\Contracts\KlachtFotoServiceInterface;
+use App\Services\Contracts\PersonalDataServiceInterface;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Log;
@@ -12,7 +11,7 @@ use Carbon\Carbon;
 class DataSubjectController extends Controller
 {
     public function __construct(
-        protected KlachtFotoServiceInterface $fotoService
+        protected PersonalDataServiceInterface $personalDataService
     ) {}
     /**
      * Show the data subject rights request form.
@@ -73,7 +72,7 @@ class DataSubjectController extends Controller
     /**
      * Export personal data for a specific email address (admin only).
      * 
-     * @param Request $request
+     * @param \App\Http\Requests\DataExportRequest $request
      * @return \Illuminate\Http\JsonResponse
      */
     public function exportPersonalData(\App\Http\Requests\DataExportRequest $request): \Illuminate\Http\JsonResponse
@@ -83,13 +82,8 @@ class DataSubjectController extends Controller
 
         $email = $request->input('email');
         
-        // Find all complaints for this email address
-        $klachten = Klacht::withTrashed()
-            ->where('email', $email)
-            ->with(['fotos', 'notities.user'])
-            ->get();
-
-        if ($klachten->isEmpty()) {
+        // Check if data exists using service
+        if (!$this->personalDataService->hasPersonalData($email)) {
             return response()->json([
                 'message' => 'Geen gegevens gevonden voor dit e-mailadres.',
                 'email' => $email,
@@ -97,47 +91,9 @@ class DataSubjectController extends Controller
             ], 404);
         }
 
-        $personalData = [
-            'export_info' => [
-                'email' => $email,
-                'export_date' => Carbon::now()->toISOString(),
-                'total_complaints' => $klachten->count(),
-                'purpose' => 'Data Subject Rights Request - Personal Data Export'
-            ],
-            'complaints' => $klachten->map(function ($klacht) {
-                return [
-                    'complaint_id' => $klacht->id,
-                    'naam' => $klacht->naam,
-                    'email' => $klacht->email,
-                    'categorie' => $klacht->categorie,
-                    'beschrijving' => $klacht->beschrijving,
-                    'adres' => $klacht->adres,
-                    'latitude' => $klacht->latitude,
-                    'longitude' => $klacht->longitude,
-                    'status' => $klacht->status,
-                    'submitted_at' => $klacht->created_at?->toISOString(),
-                    'last_updated' => $klacht->updated_at?->toISOString(),
-                    'archived_at' => $klacht->archived_at?->toISOString(),
-                    'deleted_at' => $klacht->deleted_at?->toISOString(),
-                    'photos' => $klacht->fotos->map(function ($foto) {
-                        return [
-                            'filename' => $foto->bestandsnaam,
-                            'original_name' => $foto->originele_naam,
-                            'uploaded_at' => $foto->created_at?->toISOString()
-                        ];
-                    }),
-                    'admin_notes' => $klacht->notities->map(function ($notitie) {
-                        return [
-                            'note' => $notitie->notitie,
-                            'added_by' => $notitie->user->name ?? 'Onbekend',
-                            'added_at' => $notitie->created_at?->toISOString()
-                        ];
-                    })
-                ];
-            })
-        ];
-
-        $filename = "personal_data_export_{$email}_" . Carbon::now()->format('Y-m-d_H-i-s') . ".json";
+        // Export data using service
+        $personalData = $this->personalDataService->exportPersonalDataByEmail($email);
+        $filename = $this->personalDataService->generateExportFilename($email);
 
         return Response::json($personalData, 200, [
             'Content-Type' => 'application/json; charset=UTF-8',
@@ -151,7 +107,7 @@ class DataSubjectController extends Controller
     /**
      * Delete all personal data for a specific email address (admin only).
      * 
-     * @param Request $request
+     * @param \App\Http\Requests\DataExportRequest $request
      * @return \Illuminate\Http\RedirectResponse
      */
     public function deletePersonalData(\App\Http\Requests\DataExportRequest $request): \Illuminate\Http\RedirectResponse
@@ -161,83 +117,46 @@ class DataSubjectController extends Controller
 
         $email = $request->input('email');
         
-        // Find user account
-        $user = \App\Models\User::where('email', $email)->first();
-        
-        // Find all complaints for this email address (both from registered users and anonymous)
-        $klachten = Klacht::withTrashed()
-            ->where(function($query) use ($email, $user) {
-                $query->where('email', $email);
-                if ($user) {
-                    $query->orWhere('user_id', $user->id);
-                }
-            })
-            ->with(['fotos'])
-            ->get();
-
-        // Check if any data exists
-        if (!$user && $klachten->isEmpty()) {
+        // Check if data exists using service
+        if (!$this->personalDataService->hasPersonalData($email)) {
             return redirect()
                 ->route('admin.gdpr')
                 ->with('error', "Geen gegevens gevonden voor {$email}.");
         }
 
-        $deletedComplaints = 0;
-        $deletedPhotos = 0;
-        $deletedUser = false;
-
-        // Delete complaints and associated data
-        foreach ($klachten as $klacht) {
-            // Delete associated photos from storage using service
-            $deletedPhotos += $this->fotoService->deleteAllPhotos($klacht);
+        try {
+            // Delete data using service
+            $statistics = $this->personalDataService->deletePersonalDataByEmail($email, auth()->id());
             
-            // Force delete the complaint (this will cascade to photos and notes)
-            $klacht->forceDelete();
-            $deletedComplaints++;
-        }
-
-        // Delete user account if exists
-        if ($user) {
-            // Prevent deleting yourself
-            if ($user->id === auth()->id()) {
-                return redirect()
-                    ->route('admin.gdpr')
-                    ->with('error', "U kunt uw eigen account niet verwijderen.");
+            // Build success message
+            $message = "Alle persoonlijke gegevens voor {$email} zijn succesvol verwijderd.";
+            $details = [];
+            
+            if ($statistics['deleted_user']) {
+                $details[] = "gebruikersaccount";
+            }
+            if ($statistics['deleted_complaints'] > 0) {
+                $details[] = "{$statistics['deleted_complaints']} klacht(en)";
+            }
+            if ($statistics['deleted_photos'] > 0) {
+                $details[] = "{$statistics['deleted_photos']} foto's";
+            }
+            if ($statistics['deleted_notes'] > 0) {
+                $details[] = "{$statistics['deleted_notes']} notitie(s)";
             }
             
-            $user->delete();
-            $deletedUser = true;
-        }
+            if (!empty($details)) {
+                $message .= " (" . implode(', ', $details) . ")";
+            }
 
-        // Log the deletion for audit purposes
-        Log::warning('Personal Data Deletion', [
-            'email' => $email,
-            'deleted_user_account' => $deletedUser,
-            'deleted_complaints' => $deletedComplaints,
-            'deleted_photos' => $deletedPhotos,
-            'deleted_by' => auth()->user()->email,
-            'timestamp' => Carbon::now()
-        ]);
-
-        $message = "Alle persoonlijke gegevens voor {$email} zijn succesvol verwijderd.";
-        $details = [];
-        
-        if ($deletedUser) {
-            $details[] = "gebruikersaccount";
+            return redirect()
+                ->route('admin.gdpr')
+                ->with('success', $message);
+                
+        } catch (\Exception $e) {
+            return redirect()
+                ->route('admin.gdpr')
+                ->with('error', $e->getMessage());
         }
-        if ($deletedComplaints > 0) {
-            $details[] = "{$deletedComplaints} klacht(en)";
-        }
-        if ($deletedPhotos > 0) {
-            $details[] = "{$deletedPhotos} foto's";
-        }
-        
-        if (!empty($details)) {
-            $message .= " (" . implode(', ', $details) . ")";
-        }
-
-        return redirect()
-            ->route('admin.gdpr')
-            ->with('success', $message);
     }
 }

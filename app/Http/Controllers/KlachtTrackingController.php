@@ -2,13 +2,16 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Klacht;
+use App\Services\Contracts\KlachtTrackingServiceInterface;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
 
 class KlachtTrackingController extends Controller
 {
+    public function __construct(
+        protected KlachtTrackingServiceInterface $trackingService
+    ) {}
     /**
      * Show the tracking form
      */
@@ -28,11 +31,8 @@ class KlachtTrackingController extends Controller
      */
     public function trackDirect(Request $request, $id, $code)
     {
-        // Find klacht with matching ID and tracking code
-        $klacht = Klacht::where('id', $id)
-            ->where('tracking_code', strtoupper($code))
-            ->with(['fotos', 'statusHistory'])
-            ->first();
+        // Find klacht using service
+        $klacht = $this->trackingService->findByTrackingCode($id, $code);
 
         if (!$klacht) {
             return redirect()->route('klacht.track')
@@ -77,11 +77,11 @@ class KlachtTrackingController extends Controller
 
         RateLimiter::hit($key, 300); // 5 minutes decay
 
-        // Find klacht with matching ID and tracking code
-        $klacht = Klacht::where('id', $validated['klacht_id'])
-            ->where('tracking_code', strtoupper($validated['tracking_code']))
-            ->with(['fotos', 'statusHistory'])
-            ->first();
+        // Find klacht using service
+        $klacht = $this->trackingService->findByTrackingCode(
+            $validated['klacht_id'],
+            $validated['tracking_code']
+        );
 
         if (!$klacht) {
             throw ValidationException::withMessages([
