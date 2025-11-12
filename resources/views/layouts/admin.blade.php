@@ -99,7 +99,7 @@
                     <span class="text-blue-100 text-sm">
                         Welkom, {{ Auth::user()->name }}
                     </span>
-                    <form method="POST" action="{{ route('admin.logout') }}" class="inline">
+                    <form method="POST" action="{{ route('logout') }}" class="inline">
                         @csrf
                         <button type="submit" 
                                 class="text-blue-100 hover:text-white px-3 py-2 text-sm font-medium transition-colors duration-200"
@@ -126,7 +126,7 @@
                     <div class="px-3 py-2 text-sm text-blue-200">
                         Welkom, {{ Auth::user()->name }}
                     </div>
-                    <form method="POST" action="{{ route('admin.logout') }}" class="block">
+                    <form method="POST" action="{{ route('logout') }}" class="block">
                         @csrf
                         <button type="submit" 
                                 class="w-full text-left px-3 py-2 text-base font-medium text-blue-100 hover:text-white hover:bg-blue-700 rounded-md transition-colors duration-200">
@@ -173,7 +173,7 @@
             // Auto logout after session expires
             setTimeout(function() {
                 alert('Uw sessie is verlopen. U wordt automatisch uitgelogd.');
-                window.location.href = '{{ route("admin.login") }}';
+                window.location.href = '{{ route("login") }}';
             }, sessionTimeout * 1000);
         });
     </script>
