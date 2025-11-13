@@ -1,0 +1,468 @@
+@startuml Gemeente Klachtensysteem - Class Diagram
+
+' ============================================
+' STYLING
+' ============================================
+skinparam classAttributeIconSize 0
+skinparam backgroundColor #FEFEFE
+skinparam class {
+    BackgroundColor<<Model>> #E3F2FD
+    BackgroundColor<<Controller>> #FFF3E0
+    BackgroundColor<<Service>> #F3E5F5
+    BackgroundColor<<Repository>> #E8F5E9
+    BackgroundColor<<Enum>> #FCE4EC
+    BackgroundColor<<Policy>> #FFF9C4
+    BorderColor #424242
+    ArrowColor #424242
+}
+
+' ============================================
+' MODELS (Entities)
+' ============================================
+package "Models" {
+    class User <<Model>> {
+        +id: int
+        +name: string
+        +email: string
+        +password: string
+        +role: string
+        +email_verified_at: datetime
+        +remember_token: string
+        --
+        +klachten(): HasMany
+        +adminNotities(): HasMany
+    }
+
+    class Klacht <<Model>> {
+        +id: int
+        +naam: string
+        +email: string
+        +categorie: string
+        +beschrijving: text
+        +adres: string
+        +latitude: decimal
+        +longitude: decimal
+        +status: string
+        +ip_adres: string
+        +user_id: int
+        +tracking_code: string
+        +archived_at: datetime
+        +created_at: datetime
+        +updated_at: datetime
+        +deleted_at: datetime
+        --
+        +fotos(): HasMany
+        +notities(): HasMany
+        +statusHistory(): HasMany
+        +user(): BelongsTo
+        +scopeOpen(query): void
+        +scopeNietGearchiveerd(query): void
+        +scopeWithCounts(query): void
+        +scopeForMap(query): void
+        +scopeForDashboard(query): void
+        +scopeForDetail(query): void
+        +getStatusLabelAttribute(): string
+        +getKorteDescriptieAttribute(): string
+        +{static} generateTrackingCode(): string
+    }
+
+    class KlachtFoto <<Model>> {
+        +id: int
+        +klacht_id: int
+        +bestandsnaam: string
+        +originele_naam: string
+        +created_at: datetime
+        +updated_at: datetime
+        --
+        +klacht(): BelongsTo
+        +getUrlAttribute(): string
+        +getDownloadUrlAttribute(): string
+    }
+
+    class AdminNotitie <<Model>> {
+        +id: int
+        +klacht_id: int
+        +user_id: int
+        +notitie: text
+        +is_public: boolean
+        +created_at: datetime
+        +updated_at: datetime
+        --
+        +klacht(): BelongsTo
+        +user(): BelongsTo
+    }
+
+    class KlachtStatusHistory <<Model>> {
+        +id: int
+        +klacht_id: int
+        +old_status: string
+        +new_status: string
+        +changed_by: int
+        +note: text
+        +created_at: datetime
+        +updated_at: datetime
+        --
+        +klacht(): BelongsTo
+        +changedBy(): BelongsTo
+        +getNewStatusLabelAttribute(): string
+        +getOldStatusLabelAttribute(): string
+    }
+}
+
+' ============================================
+' ENUMS (Value Objects)
+' ============================================
+package "Enums" {
+    enum KlachtStatus <<Enum>> {
+        OPEN = 'open'
+        IN_BEHANDELING = 'in_behandeling'
+        GESLOTEN = 'gesloten'
+        --
+        +label(): string
+        +{static} options(): array
+        +{static} values(): array
+    }
+}
+
+' ============================================
+' CONTROLLERS
+' ============================================
+package "Controllers" {
+    class Controller <<Controller>> {
+        <<abstract>>
+    }
+
+    class KlachtController <<Controller>> {
+        -fotoService: KlachtFotoServiceInterface
+        -geocodingService: GeocodingServiceInterface
+        -klachtRepository: KlachtRepositoryInterface
+        --
+        +create(): View
+        +store(request: KlachtRequest): RedirectResponse
+        +success(request: Request, id: int): View
+    }
+
+    class AdminKlachtController <<Controller>> {
+        -klachtRepository: KlachtRepositoryInterface
+        -fotoService: KlachtFotoServiceInterface
+        --
+        +show(id: int): View
+        +updateStatus(request: StatusUpdateRequest, id: int): RedirectResponse
+        +archive(id: int): RedirectResponse
+        +unarchive(id: int): RedirectResponse
+        +destroy(id: int): RedirectResponse
+    }
+
+    class AdminDashboardController <<Controller>> {
+        -klachtRepository: KlachtRepositoryInterface
+        -cacheService: CacheService
+        --
+        +index(request: Request): View
+        +archived(request: Request): View
+        +mapData(): JsonResponse
+    }
+
+    class AdminNotitieController <<Controller>> {
+        -notitieService: AdminNotitieServiceInterface
+        --
+        +store(request: AdminNotitieRequest): RedirectResponse
+        +destroy(id: int): RedirectResponse
+    }
+
+    class KlachtFotoController <<Controller>> {
+        +show(foto: KlachtFoto): Response
+        +download(foto: KlachtFoto): Response
+    }
+
+    class KlachtTrackingController <<Controller>> {
+        -trackingService: KlachtTrackingServiceInterface
+        --
+        +showForm(): View
+        +track(request: Request): View
+        +direct(id: int, code: string): View
+    }
+
+    class UserAuthController <<Controller>> {
+        +showLoginForm(): View
+        +login(request: Request): RedirectResponse
+        +logout(request: Request): RedirectResponse
+        +showRegistrationForm(): View
+        +register(request: Request): RedirectResponse
+    }
+
+    class UserDashboardController <<Controller>> {
+        -klachtRepository: KlachtRepositoryInterface
+        --
+        +index(request: Request): View
+        +show(id: int): View
+    }
+
+    class AdminExportController <<Controller>> {
+        -exportService: DataExportService
+        --
+        +export(request: Request): Response
+    }
+
+    class DataSubjectController <<Controller>> {
+        -personalDataService: PersonalDataService
+        --
+        +showRequestForm(): View
+        +submitRequest(request: Request): RedirectResponse
+    }
+
+    class HealthController <<Controller>> {
+        +check(): JsonResponse
+    }
+
+    class HomeController <<Controller>> {
+        +index(): View
+    }
+}
+
+' ============================================
+' SERVICES (Business Logic)
+' ============================================
+package "Services" {
+    interface KlachtFotoServiceInterface <<Service>> {
+        +processUploads(klacht: Klacht, files: array): array
+        +deletePhoto(foto: KlachtFoto): bool
+        +deleteAllPhotos(klacht: Klacht): int
+        +getPhotoUrl(foto: KlachtFoto): string
+        +cleanupOrphanedFiles(): int
+        +getFileSize(foto: KlachtFoto): string
+    }
+
+    class KlachtFotoService <<Service>> {
+        -fileHelper: FileUploadHelper
+        -imageManager: ImageManager
+        --
+        +processUploads(klacht: Klacht, files: array): array
+        -storeFile(klacht: Klacht, file: UploadedFile): KlachtFoto
+        -processImage(file: UploadedFile): string
+        +deletePhoto(foto: KlachtFoto): bool
+        +deleteAllPhotos(klacht: Klacht): int
+        +getPhotoUrl(foto: KlachtFoto): string
+        +cleanupOrphanedFiles(): int
+        +getFileSize(foto: KlachtFoto): string
+    }
+
+    interface GeocodingServiceInterface <<Service>> {
+        +processLocation(data: array): array
+        +geocodeAddress(address: string): array
+        +reverseGeocode(latitude: float, longitude: float): string
+    }
+
+    class GeocodingService <<Service>> {
+        -timeout: int
+        -baseUrl: string
+        --
+        +processLocation(data: array): array
+        +geocodeAddress(address: string): array
+        +reverseGeocode(latitude: float, longitude: float): string
+    }
+
+    interface AdminNotitieServiceInterface <<Service>> {
+        +create(klachtId: int, notitie: string, userId: int): AdminNotitie
+        +delete(notitie: AdminNotitie): bool
+        +update(notitie: AdminNotitie, newNotitie: string): bool
+    }
+
+    class AdminNotitieService <<Service>> {
+        +create(klachtId: int, notitie: string, userId: int): AdminNotitie
+        +delete(notitie: AdminNotitie): bool
+        +update(notitie: AdminNotitie, newNotitie: string): bool
+    }
+
+    interface KlachtTrackingServiceInterface <<Service>> {
+        +findByTrackingCode(id: int, code: string): Klacht
+        +isValidTrackingCodeFormat(code: string): bool
+        +getTrackingUrl(klacht: Klacht): string
+    }
+
+    class KlachtTrackingService <<Service>> {
+        +findByTrackingCode(id: int, code: string): Klacht
+        +isValidTrackingCodeFormat(code: string): bool
+        +getTrackingUrl(klacht: Klacht): string
+    }
+
+    class FileUploadHelper <<Service>> {
+        +validateFile(file: UploadedFile): array
+        +generateSecureFilename(file: UploadedFile): string
+        +getStoragePath(filename: string): string
+        +ensureDirectoryExists(disk: string, path: string): void
+        +formatFileSize(bytes: int): string
+    }
+
+    class CacheService <<Service>> {
+        +remember(key: string, ttl: int, callback: Closure): mixed
+        +forget(key: string): bool
+        +flush(): bool
+    }
+
+    class DataExportService <<Service>> {
+        -klachtRepository: KlachtRepositoryInterface
+        --
+        +exportToExcel(filters: array): Response
+        +exportToCsv(filters: array): Response
+    }
+
+    class PersonalDataService <<Service>> {
+        +requestPersonalData(email: string): void
+        +deletePersonalData(email: string): void
+    }
+}
+
+' ============================================
+' REPOSITORIES (Data Access)
+' ============================================
+package "Repositories" {
+    interface KlachtRepositoryInterface <<Repository>> {
+        +findActive(filters: array, perPage: int): LengthAwarePaginator
+        +findByUser(userId: int, filters: array, perPage: int): LengthAwarePaginator
+        +getStatistics(): array
+        +getUserStatistics(userId: int): array
+        +getMapMarkers(): Collection
+        +findWithRelations(id: int, relations: array): Klacht
+        +findActiveById(id: int): Klacht
+        +create(data: array): Klacht
+        +update(klacht: Klacht, data: array): bool
+        +archive(klacht: Klacht): bool
+        +unarchive(klacht: Klacht): bool
+        +delete(klacht: Klacht): bool
+        +getArchived(perPage: int): LengthAwarePaginator
+        +findArchivedById(id: int): Klacht
+        +getForExport(filters: array): Collection
+    }
+
+    class KlachtRepository <<Repository>> {
+        +findActive(filters: array, perPage: int): LengthAwarePaginator
+        +findByUser(userId: int, filters: array, perPage: int): LengthAwarePaginator
+        +getStatistics(): array
+        +getUserStatistics(userId: int): array
+        +getMapMarkers(): Collection
+        +findWithRelations(id: int, relations: array): Klacht
+        +findActiveById(id: int): Klacht
+        +create(data: array): Klacht
+        +update(klacht: Klacht, data: array): bool
+        +archive(klacht: Klacht): bool
+        +unarchive(klacht: Klacht): bool
+        +delete(klacht: Klacht): bool
+        +getArchived(perPage: int): LengthAwarePaginator
+        +findArchivedById(id: int): Klacht
+        +getForExport(filters: array): Collection
+    }
+}
+
+' ============================================
+' POLICIES (Authorization)
+' ============================================
+package "Policies" {
+    class KlachtPolicy <<Policy>> {
+        +view(user: User, klacht: Klacht): bool
+        +update(user: User, klacht: Klacht): bool
+        +delete(user: User, klacht: Klacht): bool
+        +archive(user: User, klacht: Klacht): bool
+    }
+}
+
+' ============================================
+' RELATIONSHIPS - Models
+' ============================================
+User "1" -- "0..*" Klacht : submits >
+User "1" -- "0..*" AdminNotitie : creates >
+User "1" -- "0..*" KlachtStatusHistory : changes >
+
+Klacht "1" -- "0..*" KlachtFoto : has >
+Klacht "1" -- "0..*" AdminNotitie : has >
+Klacht "1" -- "0..*" KlachtStatusHistory : has >
+Klacht ..> KlachtStatus : uses
+
+' ============================================
+' RELATIONSHIPS - Controllers & Services
+' ============================================
+Controller <|-- KlachtController
+Controller <|-- AdminKlachtController
+Controller <|-- AdminDashboardController
+Controller <|-- AdminNotitieController
+Controller <|-- KlachtFotoController
+Controller <|-- KlachtTrackingController
+Controller <|-- UserAuthController
+Controller <|-- UserDashboardController
+Controller <|-- AdminExportController
+Controller <|-- DataSubjectController
+Controller <|-- HealthController
+Controller <|-- HomeController
+
+KlachtController --> KlachtFotoServiceInterface : uses
+KlachtController --> GeocodingServiceInterface : uses
+KlachtController --> KlachtRepositoryInterface : uses
+
+AdminKlachtController --> KlachtRepositoryInterface : uses
+AdminKlachtController --> KlachtFotoServiceInterface : uses
+AdminKlachtController --> KlachtPolicy : authorizes
+
+AdminDashboardController --> KlachtRepositoryInterface : uses
+AdminDashboardController --> CacheService : uses
+
+AdminNotitieController --> AdminNotitieServiceInterface : uses
+
+KlachtTrackingController --> KlachtTrackingServiceInterface : uses
+
+UserDashboardController --> KlachtRepositoryInterface : uses
+
+AdminExportController --> DataExportService : uses
+
+DataSubjectController --> PersonalDataService : uses
+
+' ============================================
+' RELATIONSHIPS - Services & Repositories
+' ============================================
+KlachtFotoServiceInterface <|.. KlachtFotoService
+GeocodingServiceInterface <|.. GeocodingService
+AdminNotitieServiceInterface <|.. AdminNotitieService
+KlachtTrackingServiceInterface <|.. KlachtTrackingService
+
+KlachtRepositoryInterface <|.. KlachtRepository
+
+KlachtFotoService --> FileUploadHelper : uses
+KlachtFotoService --> KlachtFoto : manages
+KlachtFotoService --> Klacht : accesses
+
+GeocodingService --> Klacht : geocodes
+
+AdminNotitieService --> AdminNotitie : manages
+
+KlachtTrackingService --> Klacht : tracks
+
+KlachtRepository --> Klacht : queries
+
+DataExportService --> KlachtRepositoryInterface : uses
+
+' ============================================
+' NOTES
+' ============================================
+note right of Klacht
+  Central entity representing
+  a citizen complaint with
+  soft deletes and archiving
+end note
+
+note right of KlachtStatus
+  Enum defining complaint
+  status workflow:
+  open → in_behandeling → gesloten
+end note
+
+note right of KlachtRepository
+  Repository pattern for
+  data access abstraction
+  with optimized queries
+end note
+
+note right of KlachtFotoService
+  Handles file uploads,
+  image processing, and
+  storage management
+end note
+
+@enduml
