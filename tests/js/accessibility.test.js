@@ -215,7 +215,7 @@ describe('Button Accessibility', () => {
         });
 
         const styles = window.getComputedStyle(button.element);
-        // Note: In JSDOM, computed styles are limited, so we check the style attribute
+        // JSDOM limitation: computed styles are limited, check style attribute instead
         expect(button.element.style.minHeight).toBe('44px');
         expect(button.element.style.minWidth).toBe('44px');
     });

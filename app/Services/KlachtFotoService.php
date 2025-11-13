@@ -187,8 +187,7 @@ class KlachtFotoService implements KlachtFotoServiceInterface
      */
     public function getPhotoUrl(KlachtFoto $foto): string
     {
-        // For security, we'll serve photos through a controller route
-        // rather than direct file access
+        // Security: serve photos through controller route instead of direct file access
         return route('klacht.foto', ['foto' => $foto->id]);
     }
 

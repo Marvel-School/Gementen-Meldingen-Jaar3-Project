@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemeente Klachtensysteem - Use Case Diagram</title>
+    <style>
+        :root {
+            --background: 220 13% 9%;
+            --foreground: 0 0% 95%;
+            --card: 220 13% 12%;
+            --card-foreground: 0 0% 95%;
+            --primary: 217 91% 60%;
+            --primary-foreground: 0 0% 100%;
+            --secondary: 220 13% 18%;
+            --muted: 220 13% 15%;
+            --muted-foreground: 0 0% 65%;
+            --border: 220 13% 25%;
+            --success: 142 76% 45%;
+            --warning: 38 92% 50%;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Instrument Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: hsl(var(--background));
+            color: hsl(var(--foreground));
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: hsl(var(--card));
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            padding: 40px;
+            border: 1px solid hsl(var(--border));
+        }
+        
+        h1 {
+            color: hsl(var(--foreground));
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            color: hsl(var(--muted-foreground));
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .legend {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            padding: 20px;
+            background: hsl(var(--secondary));
+            border-radius: 8px;
+            border: 1px solid hsl(var(--border));
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .actor-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        .actor-citizen { background: linear-gradient(135deg, hsl(217 91% 30%), hsl(217 91% 40%)); }
+        .actor-registered { background: linear-gradient(135deg, hsl(142 76% 30%), hsl(142 76% 40%)); }
+        .actor-admin { background: linear-gradient(135deg, hsl(0 84% 35%), hsl(0 84% 45%)); }
+        .actor-system { background: linear-gradient(135deg, hsl(271 91% 35%), hsl(271 91% 45%)); }
+        
+        .diagram-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .actor-section {
+            background: hsl(var(--secondary));
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid hsl(var(--border));
+        }
+        
+        .actor-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid hsl(var(--border));
+        }
+        
+        .actor-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: hsl(var(--foreground));
+        }
+        
+        .use-case-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .use-case {
+            background: hsl(var(--card));
+            padding: 12px 16px;
+            border-radius: 6px;
+            border: 1px solid hsl(var(--border));
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        
+        .use-case:hover {
+            transform: translateX(4px);
+            border-color: hsl(var(--primary));
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        
+        .use-case-title {
+            font-weight: 600;
+            color: hsl(var(--foreground));
+            margin-bottom: 4px;
+        }
+        
+        .use-case-desc {
+            font-size: 0.85em;
+            color: hsl(var(--muted-foreground));
+            line-height: 1.4;
+        }
+        
+        .use-case-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75em;
+            font-weight: 600;
+            margin-top: 6px;
+        }
+        
+        .badge-include { background: hsl(var(--primary) / 0.2); color: hsl(var(--primary)); }
+        .badge-extend { background: hsl(var(--warning) / 0.2); color: hsl(var(--warning)); }
+        .badge-system { background: hsl(var(--muted) / 0.5); color: hsl(var(--muted-foreground)); }
+        
+        .section-title {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: hsl(var(--foreground));
+            margin: 40px 0 20px 0;
+            border-bottom: 3px solid hsl(var(--primary));
+            padding-bottom: 8px;
+        }
+        
+        .highlight {
+            background: hsl(var(--secondary));
+            padding: 20px;
+            border-left: 4px solid hsl(var(--primary));
+            border-radius: 4px;
+            margin: 20px 0;
+            border: 1px solid hsl(var(--border));
+        }
+        
+        .highlight h3 {
+            margin-bottom: 12px;
+            color: hsl(var(--foreground));
+        }
+        
+        .relationships {
+            background: hsl(var(--secondary));
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 30px;
+            border: 1px solid hsl(var(--border));
+        }
+        
+        .relationship-item {
+            padding: 12px;
+            margin: 10px 0;
+            background: hsl(var(--card));
+            border-left: 4px solid hsl(var(--primary));
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .relationship-arrow {
+            font-size: 1.5em;
+            color: hsl(var(--primary));
+        }
+        
+        ul {
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .diagram-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Gemeente Klachtensysteem</h1>
+        <p class="subtitle">Use Case Diagram - Functionele Overzicht</p>
+        
+        <div class="legend">
+            <div class="legend-item">
+                <div class="actor-icon actor-citizen">👤</div>
+                <span>Burger (Anoniem)</span>
+            </div>
+            <div class="legend-item">
+                <div class="actor-icon actor-registered">👥</div>
+                <span>Geregistreerde Burger</span>
+            </div>
+            <div class="legend-item">
+                <div class="actor-icon actor-admin">👨‍💼</div>
+                <span>Gemeentemedewerker</span>
+            </div>
+            <div class="legend-item">
+                <div class="actor-icon actor-system">⚙️</div>
+                <span>Systeem</span>
+            </div>
+        </div>
+        
+        <div class="highlight">
+            <h3>📋 Overzicht</h3>
+            <p>Dit use case diagram toont alle functionaliteiten van het Gemeente Klachtensysteem, georganiseerd per actor (gebruikersrol). Het systeem ondersteunt anonieme burgers, geregistreerde gebruikers, gemeentemedewerkers en geautomatiseerde systeemprocessen.</p>
+        </div>
+        
+        <h2 class="section-title">Use Cases per Actor</h2>
+        
+        <div class="diagram-grid">
+            <!-- BURGER (ANONIEM) -->
+            <div class="actor-section">
+                <div class="actor-header">
+                    <div class="actor-icon actor-citizen">👤</div>
+                    <div class="actor-name">Burger (Anoniem)</div>
+                </div>
+                <div class="use-case-list">
+                    <div class="use-case">
+                        <div class="use-case-title">Klacht Indienen</div>
+                        <div class="use-case-desc">Burger kan een klacht indienen over problemen in de omgeving</div>
+                        <span class="use-case-badge badge-include">Include: Foto's, Locatie, Bevestiging</span>
+                    </div>
+                    <div class="use-case">
+                        <div class="use-case-title">Foto's Uploaden</div>
+                        <div class="use-case-desc">Maximaal 3 foto's uploaden (5MB per foto)</div>
+                        <span class="use-case-badge badge-system">Auto: Optimalisatie</span>
+                    </div>
+                    <div class="use-case">
+                        <div class="use-case-title">Locatie Bepalen</div>
+                        <div class="use-case-desc">Via GPS of handmatige adresinvoer</div>
+                        <span class="use-case-badge badge-extend">Extend: GPS / Adres</span>
+                    </div>
+                    <div class="use-case">
+                        <div class="use-case-title">Klacht Volgen (Tracking)</div>
+                        <div class="use-case-desc">Anoniem volgen via unieke tracking code</div>
+                        <span class="use-case-badge badge-system">Format: KLACHT-XXXX-XXXX-XXXX</span>
+                    </div>
+                    <div class="use-case">
+                        <div class="use-case-title">Status Bekijken</div>
+                        <div class="use-case-desc">Huidige status en historie van klacht bekijken</div>
+                    </div>
+                    <div class="use-case">
+                        <div class="use-case-title">Persoonlijke Data Opvragen</div>
+                        <div class="use-case-desc">AVG/GDPR: Recht op inzage</div>
+                    </div>
+                    <div class="use-case">
+                        <div class="use-case-title">Recht op Vergetelheid</div>
+                        <div class="use-case-desc">AVG/GDPR: Verwijdering persoonlijke data</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- GEREGISTREERDE BURGER -->
+            <div class="actor-section">
+                <div class="actor-header">
+                    <div class="actor-icon actor-registered">👥</div>
+                    <div class="actor-name">Geregistreerde Burger</div>
+                </div>
+                <div class="use-case-list">
+                    <div class="use-case">
+                        <div class="use-case-title">Registreren</div>
+                        <div class="use-case-desc">Account aanmaken voor extra functionaliteit</div>
+                    </div>
+                    <div class="use-case">
+                        <div class="use-case-title">Inloggen / Uitloggen</div>
+                        <div class="use-case-desc">Toegang tot persoonlijk dashboard</div>
+                    </div>
+                    <div class="use-case">
+                        <div class="use-case-title">Dashboard Bekijken</div>
+                        <div class="use-case-desc">Overzicht van eigen klachten en statistieken</div>
+                        <span class="use-case-badge badge-include">Include: Klachtenlijst</span>
+                    </div>
+                    <div class="use-case">
+                        <div class="use-case-title">Eigen Klachten Bekijken</div>
+                        <div class="use-case-desc">Alle ingediende klachten in één overzicht</div>
+                    </div>
+                    <div class="use-case">
+                        <div class="use-case-title">Klacht Details Bekijken</div>
+                        <div class="use-case-desc">Gedetailleerde informatie en status updates</div>
+                    </div>
+                    <div class="use-case">
+                        <div class="use-case-title">Klachten Filteren</div>
+                        <div class="use-case-desc">Filteren op status en categorie</div>
+                    </div>
+                </div>
+                <div style="margin-top: 12px; padding: 10px; background: hsl(var(--muted)); border-radius: 4px; font-size: 0.85em;">
+                    <strong>+ Alle functionaliteit van Burger</strong>
+                </div>
+            </div>
+            
+            <!-- GEMEENTEMEDEWERKER -->
+            <div class="actor-section">
+                <div class="actor-header">
+                    <div class="actor-icon actor-admin">👨‍💼</div>
+                    <div class="actor-name">Gemeentemedewerker</div>
+                </div>
+                <div class="use-case-list">
+                    <div class="use-case">
+                        <div class="use-case-title">Admin Dashboard</div>
+                        <div class="use-case-desc">Overzicht met statistieken en kaart</div>
+                        <span class="use-case-badge badge-include">Include: Lijst, Kaart, Stats</span>
+                    </div>
+                    <div class="use-case">
+                        <div class="use-case-title">Alle Klachten Bekijken</div>
+                        <div class="use-case-desc">Complete lijst van alle klachten</div>
+                    </div>
+                    <div class="use-case">
+                        <div class="use-case-title">Status Wijzigen</div>
+                        <div class="use-case-desc">Open → In Behandeling → Gesloten</div>
+                        <span class="use-case-badge badge-system">Auto: Status Historie</span>
+                    </div>
+                    <div class="use-case">
+                        <div class="use-case-title">Notities Beheren</div>
+                        <div class="use-case-desc">Interne notities toevoegen en verwijderen</div>
+                    </div>
+                    <div class="use-case">
+                        <div class="use-case-title">Klacht Archiveren</div>
+                        <div class="use-case-desc">Handmatig archiveren of herstellen</div>
+                        <span class="use-case-badge badge-system">Auto: Na 6 maanden</span>
+                    </div>
+                    <div class="use-case">
+                        <div class="use-case-title">Klacht Verwijderen</div>
+                        <div class="use-case-desc">Permanent verwijderen (met bevestiging)</div>
+                    </div>
+                    <div class="use-case">
+                        <div class="use-case-title">Kaart Bekijken</div>
+                        <div class="use-case-desc">Geografisch overzicht met kleurcodering</div>
+                    </div>
+                    <div class="use-case">
+                        <div class="use-case-title">Statistieken Bekijken</div>
+                        <div class="use-case-desc">Dashboard met grafieken en cijfers</div>
+                    </div>
+                    <div class="use-case">
+                        <div class="use-case-title">Zoeken & Filteren</div>
+                        <div class="use-case-desc">Geavanceerd zoeken op alle velden</div>
+                    </div>
+                    <div class="use-case">
+                        <div class="use-case-title">Data Exporteren</div>
+                        <div class="use-case-desc">Export naar Excel/CSV met filters</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SYSTEEM -->
+            <div class="actor-section">
+                <div class="actor-header">
+                    <div class="actor-icon actor-system">⚙️</div>
+                    <div class="actor-name">Systeem (Geautomatiseerd)</div>
+                </div>
+                <div class="use-case-list">
+                    <div class="use-case">
+                        <div class="use-case-title">Geocoding Uitvoeren</div>
+                        <div class="use-case-desc">Adres ↔ Coördinaten conversie (Nominatim API)</div>
+                    </div>
+                    <div class="use-case">
+                        <div class="use-case-title">Tracking Code Genereren</div>
+                        <div class="use-case-desc">Unieke code per klacht (KLACHT-XXXX-XXXX-XXXX)</div>
+                    </div>
+                    <div class="use-case">
+                        <div class="use-case-title">Foto's Optimaliseren</div>
+                        <div class="use-case-desc">Resize, compressie, format conversie</div>
+                    </div>
+                    <div class="use-case">
+                        <div class="use-case-title">IP Adres Hashen</div>
+                        <div class="use-case-desc">Privacy: Hash na 30 dagen (AVG/GDPR)</div>
+                    </div>
+                    <div class="use-case">
+                        <div class="use-case-title">Auto-Archiveren</div>
+                        <div class="use-case-desc">Klachten ouder dan 6 maanden archiveren</div>
+                    </div>
+                    <div class="use-case">
+                        <div class="use-case-title">Cache Beheren</div>
+                        <div class="use-case-desc">Statistieken en kaartdata cachen (5 min)</div>
+                    </div>
+                    <div class="use-case">
+                        <div class="use-case-title">Status Historie Bijhouden</div>
+                        <div class="use-case-desc">Audit trail van alle statuswijzigingen</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <h2 class="section-title">🔗 Relaties & Dependencies</h2>
+        
+        <div class="relationships">
+            <h3 style="margin-bottom: 15px; color: hsl(var(--foreground));">Include Relaties (Verplicht)</h3>
+            
+            <div class="relationship-item">
+                <span class="relationship-arrow">→</span>
+                <div>
+                    <strong>Klacht Indienen</strong> include <strong>Foto's Uploaden</strong><br>
+                    <small>Bij indienen kunnen foto's worden toegevoegd</small>
+                </div>
+            </div>
+            
+            <div class="relationship-item">
+                <span class="relationship-arrow">→</span>
+                <div>
+                    <strong>Klacht Indienen</strong> include <strong>Locatie Bepalen</strong><br>
+                    <small>Locatie is verplicht voor elke klacht</small>
+                </div>
+            </div>
+            
+            <div class="relationship-item">
+                <span class="relationship-arrow">→</span>
+                <div>
+                    <strong>Klacht Indienen</strong> include <strong>Bevestiging Ontvangen</strong><br>
+                    <small>Na indienen krijgt burger bevestiging met tracking code</small>
+                </div>
+            </div>
+            
+            <div class="relationship-item">
+                <span class="relationship-arrow">→</span>
+                <div>
+                    <strong>Status Wijzigen</strong> include <strong>Status Historie Bijhouden</strong><br>
+                    <small>Elke statuswijziging wordt gelogd voor audit trail</small>
+                </div>
+            </div>
+            
+            <h3 style="margin: 25px 0 15px 0; color: hsl(var(--foreground));">Extend Relaties (Optioneel)</h3>
+            
+            <div class="relationship-item">
+                <span class="relationship-arrow">⇢</span>
+                <div>
+                    <strong>Locatie Bepalen</strong> extend <strong>GPS Gebruiken</strong><br>
+                    <small>Optie 1: Automatische GPS locatie</small>
+                </div>
+            </div>
+            
+            <div class="relationship-item">
+                <span class="relationship-arrow">⇢</span>
+                <div>
+                    <strong>Locatie Bepalen</strong> extend <strong>Adres Invoeren</strong><br>
+                    <small>Optie 2: Handmatige adresinvoer</small>
+                </div>
+            </div>
+            
+            <div class="relationship-item">
+                <span class="relationship-arrow">⇢</span>
+                <div>
+                    <strong>Dashboard Bekijken</strong> extend <strong>Klachten Filteren</strong><br>
+                    <small>Optioneel filteren op status/categorie</small>
+                </div>
+            </div>
+        </div>
+        
+        <h2 class="section-title">📊 Categorieën</h2>
+        
+        <div class="diagram-grid">
+            <div class="highlight">
+                <h3>🏛️ Publieke Functionaliteit</h3>
+                <ul>
+                    <li>Klacht indienen (anoniem mogelijk)</li>
+                    <li>Foto's uploaden (max 3, 5MB)</li>
+                    <li>Locatie bepalen (GPS of adres)</li>
+                    <li>Tracking via unieke code</li>
+                    <li>Status bekijken</li>
+                </ul>
+            </div>
+            
+            <div class="highlight">
+                <h3>👥 Gebruiker Functionaliteit</h3>
+                <ul>
+                    <li>Account registratie & login</li>
+                    <li>Persoonlijk dashboard</li>
+                    <li>Overzicht eigen klachten</li>
+                    <li>Filteren en zoeken</li>
+                    <li>Gedetailleerde status updates</li>
+                </ul>
+            </div>
+            
+            <div class="highlight">
+                <h3>👨‍💼 Beheer Functionaliteit</h3>
+                <ul>
+                    <li>Admin dashboard met statistieken</li>
+                    <li>Kaartweergave met kleurcodering</li>
+                    <li>Status management (workflow)</li>
+                    <li>Interne notities</li>
+                    <li>Archivering & verwijdering</li>
+                    <li>Geavanceerd zoeken & filteren</li>
+                    <li>Data export (Excel/CSV)</li>
+                </ul>
+            </div>
+            
+            <div class="highlight">
+                <h3>⚙️ Systeem Functionaliteit</h3>
+                <ul>
+                    <li>Geocoding (Nominatim API)</li>
+                    <li>Tracking code generatie</li>
+                    <li>Foto optimalisatie</li>
+                    <li>IP adres hashing (privacy)</li>
+                    <li>Auto-archivering (6 maanden)</li>
+                    <li>Cache management</li>
+                    <li>Audit trail (status historie)</li>
+                </ul>
+            </div>
+            
+            <div class="highlight">
+                <h3>🔒 Privacy & GDPR</h3>
+                <ul>
+                    <li>Recht op inzage (data opvragen)</li>
+                    <li>Recht op vergetelheid (data verwijderen)</li>
+                    <li>IP adres hashing na 30 dagen</li>
+                    <li>Automatische archivering na 6 maanden</li>
+                    <li>Minimale data collectie</li>
+                    <li>Veilige opslag</li>
+                </ul>
+            </div>
+        </div>
+        
+        <h2 class="section-title">🎭 Actor Hiërarchie</h2>
+        
+        <div class="highlight">
+            <h3>Overerving & Specialisatie</h3>
+            <div style="margin-top: 15px; padding: 15px; background: hsl(var(--card)); border-radius: 6px;">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 10px;">
+                    <div class="actor-icon actor-citizen">👤</div>
+                    <span style="font-size: 1.5em;">→</span>
+                    <div class="actor-icon actor-registered">👥</div>
+                </div>
+                <p><strong>Geregistreerde Burger</strong> erft alle functionaliteit van <strong>Burger</strong></p>
+                <p style="margin-top: 8px; color: hsl(var(--muted-foreground)); font-size: 0.9em;">
+                    Een geregistreerde burger kan alles wat een anonieme burger kan, plus extra functionaliteit zoals dashboard en klachtenhistorie.
+                </p>
+            </div>
+        </div>
+        
+        <h2 class="section-title">📝 Belangrijke Opmerkingen</h2>
+        
+        <div class="highlight">
+            <h3>🔐 Beveiliging & Privacy</h3>
+            <ul>
+                <li><strong>Anonieme klachten:</strong> Mogelijk zonder account via tracking code</li>
+                <li><strong>IP hashing:</strong> Automatisch na 30 dagen voor privacy compliance</li>
+                <li><strong>Data retention:</strong> Automatische archivering na 6 maanden</li>
+                <li><strong>GDPR compliant:</strong> Recht op inzage en vergetelheid</li>
+                <li><strong>Audit trail:</strong> Complete status historie voor transparantie</li>
+            </ul>
+        </div>
+        
+        <div class="highlight">
+            <h3>🎯 Workflow</h3>
+            <ul>
+                <li><strong>Status flow:</strong> Open → In Behandeling → Gesloten</li>
+                <li><strong>Tracking:</strong> Unieke code per klacht (KLACHT-XXXX-XXXX-XXXX)</li>
+                <li><strong>Notificaties:</strong> Bevestiging bij indienen met tracking code</li>
+                <li><strong>Archivering:</strong> Automatisch na 6 maanden, handmatig mogelijk</li>
+            </ul>
+        </div>
+        
+        <div class="highlight">
+            <h3>🗺️ Locatie & Geocoding</h3>
+            <ul>
+                <li><strong>GPS detectie:</strong> Automatische locatiebepaling via browser</li>
+                <li><strong>Adres invoer:</strong> Handmatige invoer als alternatief</li>
+                <li><strong>Geocoding:</strong> Nominatim API voor adres ↔ coördinaten</li>
+                <li><strong>Kaartweergave:</strong> OpenStreetMap met Leaflet.js</li>
+                <li><strong>Kleurcodering:</strong> Status visualisatie op kaart</li>
+            </ul>
+        </div>
+        
+        <div class="highlight">
+            <h3>📸 Foto Upload</h3>
+            <ul>
+                <li><strong>Maximum:</strong> 3 foto's per klacht</li>
+                <li><strong>Bestandsgrootte:</strong> Max 5MB per foto</li>
+                <li><strong>Formaten:</strong> JPG, JPEG, PNG</li>
+                <li><strong>Optimalisatie:</strong> Automatische resize en compressie</li>
+                <li><strong>Opslag:</strong> Veilige opslag met unieke bestandsnamen</li>
+            </ul>
+        </div>
+        
+        <div class="highlight">
+            <h3>📊 Statistieken & Rapportage</h3>
+            <ul>
+                <li><strong>Dashboard:</strong> Real-time statistieken met caching</li>
+                <li><strong>Filters:</strong> Status, categorie, datum, zoekterm</li>
+                <li><strong>Export:</strong> Excel en CSV formaat</li>
+                <li><strong>Kaart:</strong> Geografisch overzicht met markers</li>
+                <li><strong>Grafieken:</strong> Visuele representatie van data</li>
+            </ul>
+        </div>
+        
+        <div style="margin-top: 40px; padding: 20px; background: hsl(var(--secondary)); border-radius: 8px; border: 1px solid hsl(var(--border)); text-align: center;">
+            <p style="color: hsl(var(--muted-foreground)); font-size: 0.9em;">
+                <strong>Gemeente Klachtensysteem</strong> - Use Case Diagram<br>
+                Laravel 12 | PHP 8.2+ | AVG/GDPR Compliant<br>
+                Versie 1.0 | November 2024
+            </p>
+        </div>
+    </div>
+</body>
+</html>

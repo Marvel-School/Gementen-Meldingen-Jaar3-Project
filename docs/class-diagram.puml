@@ -73,7 +73,7 @@ package "Models" {
         +originele_naam: string
         +created_at: datetime
         +updated_at: datetime
-        --
+        --we n
         +klacht(): BelongsTo
         +getUrlAttribute(): string
         +getDownloadUrlAttribute(): string

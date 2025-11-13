@@ -151,7 +151,7 @@ document.getElementById('tracking_code').addEventListener('input', function(e) {
     // Restore cursor position (accounting for added dashes)
     let newCursorPos = cursorPos;
     if (cursorPos > 7) { // After "KLACHT-"
-        // Count how many dashes should be before cursor
+        // Count dashes before cursor position
         let charsBeforeCursor = Math.min(cursorPos - 7, value.length);
         let dashesBeforeCursor = Math.floor(charsBeforeCursor / 4);
         newCursorPos = 7 + charsBeforeCursor + dashesBeforeCursor;

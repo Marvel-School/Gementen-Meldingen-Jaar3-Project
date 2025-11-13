@@ -407,8 +407,8 @@ describe('Admin Dashboard with shadcn/ui Components Tests', () => {
     });
 
     test('skip links work properly', () => {
-      // In a real implementation, there would be skip links
-      // This test verifies the concept
+      // Production implementation: include skip links
+      // Test verifies the concept
       const main = dashboard.querySelector('[role="main"]');
       expect(main.getAttribute('tabindex')).toBeFalsy(); // Should be focusable via skip link
     });
@@ -469,7 +469,7 @@ describe('Admin Dashboard with shadcn/ui Components Tests', () => {
     });
 
     test('navigation collapses appropriately on mobile', () => {
-      // In a real implementation, there would be a mobile menu toggle
+      // Production implementation: include mobile menu toggle
       const nav = dashboard.querySelector('nav');
       expect(nav).toBeTruthy();
     });

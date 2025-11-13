@@ -570,8 +570,8 @@ class FormValidator {
         // Clear errors
         this.clearErrors();
         
-        // Remove event listeners would require storing references
-        // For now, just clear internal state
+        // Event listener removal requires storing references
+        // Current implementation: clear internal state only
         this.rules.clear();
         this.errors.clear();
     }

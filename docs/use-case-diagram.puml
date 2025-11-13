@@ -1,0 +1,225 @@
+@startuml Gemeente Klachtensysteem - Use Case Diagram
+
+' ============================================
+' STYLING
+' ============================================
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+skinparam backgroundColor #FEFEFE
+skinparam actor {
+    BackgroundColor #E3F2FD
+    BorderColor #1976D2
+    FontSize 14
+    FontStyle bold
+}
+skinparam usecase {
+    BackgroundColor #FFFFFF
+    BorderColor #424242
+    FontSize 12
+    ArrowColor #424242
+}
+skinparam package {
+    BackgroundColor #F5F5F5
+    BorderColor #757575
+    FontSize 14
+    FontStyle bold
+}
+
+' ============================================
+' ACTORS
+' ============================================
+:Burger: as Citizen
+:Geregistreerde Burger: as RegisteredCitizen
+:Gemeentemedewerker: as Admin
+:Systeem: as System
+
+' ============================================
+' ACTOR RELATIONSHIPS
+' ============================================
+Citizen <|-- RegisteredCitizen
+
+' ============================================
+' USE CASES - PUBLIC
+' ============================================
+package "Publieke Functionaliteit" {
+    usecase "Klacht Indienen" as UC1
+    usecase "Foto's Uploaden" as UC2
+    usecase "Locatie Bepalen" as UC3
+    usecase "GPS Gebruiken" as UC4
+    usecase "Adres Invoeren" as UC5
+    usecase "Klacht Volgen\n(Tracking Code)" as UC6
+    usecase "Status Bekijken" as UC7
+    usecase "Bevestiging Ontvangen" as UC8
+}
+
+' ============================================
+' USE CASES - REGISTERED USER
+' ============================================
+package "Gebruiker Functionaliteit" {
+    usecase "Registreren" as UC9
+    usecase "Inloggen" as UC10
+    usecase "Uitloggen" as UC11
+    usecase "Dashboard Bekijken" as UC12
+    usecase "Eigen Klachten Bekijken" as UC13
+    usecase "Klacht Details Bekijken" as UC14
+    usecase "Klachten Filteren" as UC15
+}
+
+' ============================================
+' USE CASES - ADMIN
+' ============================================
+package "Beheer Functionaliteit" {
+    usecase "Admin Dashboard Bekijken" as UC16
+    usecase "Alle Klachten Bekijken" as UC17
+    usecase "Klacht Details Bekijken" as UC18
+    usecase "Status Wijzigen" as UC19
+    usecase "Notitie Toevoegen" as UC20
+    usecase "Notitie Verwijderen" as UC21
+    usecase "Klacht Archiveren" as UC22
+    usecase "Klacht Herstellen" as UC23
+    usecase "Klacht Verwijderen" as UC24
+    usecase "Kaart Bekijken" as UC25
+    usecase "Statistieken Bekijken" as UC26
+    usecase "Klachten Zoeken" as UC27
+    usecase "Klachten Filteren" as UC28
+    usecase "Data Exporteren" as UC29
+    usecase "Gearchiveerde\nKlachten Bekijken" as UC30
+}
+
+' ============================================
+' USE CASES - SYSTEM
+' ============================================
+package "Systeem Functionaliteit" {
+    usecase "Geocoding Uitvoeren" as UC31
+    usecase "Tracking Code Genereren" as UC32
+    usecase "Foto's Optimaliseren" as UC33
+    usecase "IP Adres Hashen" as UC34
+    usecase "Oude Klachten\nAuto-Archiveren" as UC35
+    usecase "Cache Beheren" as UC36
+    usecase "Status Historie Bijhouden" as UC37
+}
+
+' ============================================
+' USE CASES - GDPR/PRIVACY
+' ============================================
+package "Privacy & GDPR" {
+    usecase "Persoonlijke Data\nOpvragen" as UC38
+    usecase "Recht op Vergetelheid\nAanvragen" as UC39
+}
+
+' ============================================
+' RELATIONSHIPS - CITIZEN
+' ============================================
+Citizen --> UC1
+Citizen --> UC6
+Citizen --> UC7
+Citizen --> UC38
+Citizen --> UC39
+
+UC1 ..> UC2 : <<include>>
+UC1 ..> UC3 : <<include>>
+UC1 ..> UC8 : <<include>>
+UC3 ..> UC4 : <<extend>>
+UC3 ..> UC5 : <<extend>>
+
+' ============================================
+' RELATIONSHIPS - REGISTERED CITIZEN
+' ============================================
+RegisteredCitizen --> UC9
+RegisteredCitizen --> UC10
+RegisteredCitizen --> UC11
+RegisteredCitizen --> UC12
+RegisteredCitizen --> UC13
+
+UC12 ..> UC13 : <<include>>
+UC13 --> UC14
+UC12 ..> UC15 : <<extend>>
+
+' ============================================
+' RELATIONSHIPS - ADMIN
+' ============================================
+Admin --> UC16
+Admin --> UC17
+Admin --> UC18
+Admin --> UC19
+Admin --> UC20
+Admin --> UC21
+Admin --> UC22
+Admin --> UC23
+Admin --> UC24
+Admin --> UC25
+Admin --> UC26
+Admin --> UC27
+Admin --> UC28
+Admin --> UC29
+Admin --> UC30
+
+UC16 ..> UC17 : <<include>>
+UC16 ..> UC25 : <<include>>
+UC16 ..> UC26 : <<include>>
+UC17 ..> UC27 : <<extend>>
+UC17 ..> UC28 : <<extend>>
+UC18 --> UC19
+UC18 --> UC20
+UC18 --> UC21
+UC18 --> UC22
+UC18 --> UC24
+
+' ============================================
+' RELATIONSHIPS - SYSTEM
+' ============================================
+System --> UC31
+System --> UC32
+System --> UC33
+System --> UC34
+System --> UC35
+System --> UC36
+System --> UC37
+
+UC1 ..> UC31 : <<include>>
+UC1 ..> UC32 : <<include>>
+UC2 ..> UC33 : <<include>>
+UC19 ..> UC37 : <<include>>
+
+' ============================================
+' NOTES
+' ============================================
+note right of UC1
+  Burger kan klacht indienen
+  met foto's en locatie.
+  Tracking code wordt
+  automatisch gegenereerd.
+end note
+
+note right of UC6
+  Anonieme tracking via
+  unieke tracking code
+  (KLACHT-XXXX-XXXX-XXXX)
+end note
+
+note right of UC19
+  Status wijzigingen worden
+  gelogd in status historie
+  voor audit trail.
+end note
+
+note right of UC22
+  Klachten worden automatisch
+  gearchiveerd na 6 maanden.
+  Handmatig archiveren is
+  ook mogelijk.
+end note
+
+note right of UC34
+  IP adressen worden gehashed
+  na 30 dagen voor privacy
+  compliance (AVG/GDPR).
+end note
+
+note bottom of UC38
+  Burgers kunnen hun
+  persoonlijke data opvragen
+  conform AVG/GDPR.
+end note
+
+@enduml

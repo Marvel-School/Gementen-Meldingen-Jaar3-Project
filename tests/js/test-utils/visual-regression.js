@@ -28,8 +28,8 @@ export class VisualRegressionTester {
       };
     }
 
-    // In a real implementation, this would use a headless browser
-    // For now, we'll simulate the screenshot process
+    // Production implementation: use headless browser
+    // Current implementation: simulate screenshot process
     const rect = element.getBoundingClientRect();
     
     return {
@@ -73,7 +73,7 @@ export class VisualRegressionTester {
   async testComponentVisual(component, testName, options = {}) {
     const screenshot = await this.takeScreenshot(component.element, testName, options);
     
-    // In a real implementation, this would load baseline from disk
+    // Production implementation: load baseline from disk
     const baseline = await this.loadBaseline(testName);
     
     if (!baseline) {
@@ -134,8 +134,8 @@ export class VisualRegressionTester {
    * Load baseline screenshot (mock implementation)
    */
   async loadBaseline(testName) {
-    // In a real implementation, this would read from filesystem
-    // For testing, we'll return null to simulate first run
+    // Production implementation: read from filesystem
+    // Test implementation: return null to simulate first run
     return null;
   }
 

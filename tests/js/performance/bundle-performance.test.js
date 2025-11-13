@@ -161,8 +161,8 @@ describe('Bundle Performance Tests', () => {
 
   describe('Tree Shaking Effectiveness', () => {
     it('should not include unused utilities', () => {
-      // This test would require analyzing the actual bundle content
-      // For now, we'll check that bundles aren't unexpectedly large
+      // Full implementation: analyze actual bundle content
+      // Current implementation: verify bundles aren't unexpectedly large
       if (buildStats.javascript) {
         const totalSize = buildStats.javascript.totalSize;
         
@@ -172,7 +172,7 @@ describe('Bundle Performance Tests', () => {
     });
 
     it('should have minimal duplicate code', () => {
-      // Check that we don't have too many small chunks (which might indicate duplication)
+      // Verify minimal small chunks (too many small chunks indicate duplication)
       if (buildStats.javascript) {
         const smallChunks = buildStats.javascript.files.filter(f => f.size < 10 * 1024); // < 10KB
         
@@ -184,10 +184,10 @@ describe('Bundle Performance Tests', () => {
 
   describe('Compression Effectiveness', () => {
     it('should have good compression ratios', () => {
-      // This would require checking for .gz or .br files
-      // For now, we'll ensure files are not uncompressed in production
+      // Full implementation: check for .gz or .br files
+      // Current implementation: verify files are not uncompressed in production
       if (process.env.NODE_ENV === 'production' && buildStats.javascript) {
-        // In production, we expect some level of minification
+        // Production: expect minification
         const avgChunkSize = buildStats.javascript.totalSize / buildStats.javascript.files.length;
         
         // Average chunk size should indicate minification

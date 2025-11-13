@@ -298,7 +298,7 @@ class KlachtRequestTest extends TestCase
         $this->assertTrue($validator->fails());
         $errors = $validator->errors()->toArray();
         
-        // Debug: see what errors we actually have
+        // Debug output: actual validation errors
         $this->assertArrayHasKey('latitude', $errors, 'Expected latitude error. Actual errors: ' . json_encode($errors));
         $this->assertArrayHasKey('longitude', $errors, 'Expected longitude error. Actual errors: ' . json_encode($errors));
     }

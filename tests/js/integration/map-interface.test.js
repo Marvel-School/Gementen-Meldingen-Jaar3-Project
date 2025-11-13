@@ -424,7 +424,7 @@ describe('Map Interface Accessibility Tests', () => {
       expect(visibleCount).toBeTruthy();
       expect(lastUpdated).toBeTruthy();
       
-      // In a real implementation, these would be updated via ARIA live regions
+      // Production implementation: update via ARIA live regions
     });
 
     test('filter changes provide feedback', () => {
@@ -529,7 +529,7 @@ describe('Map Interface Accessibility Tests', () => {
     test('handles map loading errors gracefully', () => {
       const loadingIndicator = mapInterface.querySelector('#map-loading');
       
-      // In a real implementation, there would be error handling
+      // Production implementation: include error handling
       expect(loadingIndicator).toBeTruthy();
     });
 

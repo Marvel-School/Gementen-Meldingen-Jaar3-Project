@@ -402,8 +402,8 @@ describe('Complaint Form Accessibility Tests', () => {
                     const tabEvent = new KeyboardEvent('keydown', { key: 'Tab' });
                     document.activeElement.dispatchEvent(tabEvent);
 
-                    // In a real implementation, focus would move to next element
-                    // Here we simulate it
+                    // Real implementation: focus moves to next element automatically
+                    // Test simulation: manually set focus
                     focusableElements[index].focus();
                     expect(document.activeElement).toBe(element);
                 }
@@ -425,7 +425,7 @@ describe('Complaint Form Accessibility Tests', () => {
         });
 
         test('escape key closes any open dialogs or dropdowns', () => {
-            // This would be tested with actual dropdown/dialog components
+            // Test with actual dropdown/dialog components
             const escapeEvent = new KeyboardEvent('keydown', { key: 'Escape' });
             document.dispatchEvent(escapeEvent);
 
@@ -528,8 +528,8 @@ describe('Complaint Form Accessibility Tests', () => {
 
     describe('Color Contrast and Visual Design', () => {
         test('text has sufficient color contrast', () => {
-            // This would typically be tested with automated tools like axe-core
-            // Here we verify that shadcn/ui contrast-related CSS classes are applied
+            // Typically tested with automated tools like axe-core
+            // Verifies shadcn/ui contrast-related CSS classes are applied
             const textElements = form.querySelectorAll('label, .text-foreground, .text-muted-foreground, .text-destructive');
 
             textElements.forEach(element => {

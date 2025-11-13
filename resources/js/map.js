@@ -104,8 +104,8 @@ class ComplaintMap {
 
             // Initialize marker cluster group if clustering is enabled
             if (this.options.enableClustering) {
-                // For now, disable clustering as the plugin is not installed
-                // In a real implementation, you would install leaflet.markercluster
+                // Clustering disabled - leaflet.markercluster plugin not installed
+                // Install leaflet.markercluster to enable this feature
                 console.warn('Marker clustering plugin not installed, using regular markers');
                 this.options.enableClustering = false;
             }
@@ -651,8 +651,8 @@ function initializePublicMap() {
             responsive: true
         });
 
-        // For now, just initialize empty map for public pages
-        // In the future, you could load public complaints here
+        // Initialize empty map for public pages
+        // Future enhancement: load public complaints
         console.log('Public map initialized');
         return map;
     }

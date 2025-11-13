@@ -147,8 +147,8 @@ class CharacterCounter {
     }
 
     destroy() {
-        // Remove event listeners would require storing references
-        // For now, just clear the counter
+        // Event listener removal requires storing references
+        // Current implementation: clear counter only
         if (this.counter && this.counter.parentNode) {
             this.counter.remove();
         }

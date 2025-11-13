@@ -520,7 +520,7 @@ export class ComplaintDetailDialogIntegration {
      * Initialize location map in dialog
      */
     initializeLocationMap(latitude, longitude) {
-        // This would integrate with the existing Leaflet.js map implementation
+        // Integrates with existing Leaflet.js map implementation
         setTimeout(() => {
             const mapContainer = document.getElementById('location-map');
             if (mapContainer && window.L) {

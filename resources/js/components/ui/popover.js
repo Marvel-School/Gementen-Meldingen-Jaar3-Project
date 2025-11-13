@@ -352,7 +352,7 @@ class Popover {
     destroy() {
         // Remove event listeners and clean up
         this.close();
-        // Additional cleanup would go here
+        // Additional cleanup implementation here
     }
 }
 

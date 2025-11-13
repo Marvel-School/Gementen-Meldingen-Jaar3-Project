@@ -165,7 +165,7 @@ describe('Component Name Tests', () => {
   beforeEach(() => {
     // Setup test environment
     container = document.createElement('div');
-    // Add your HTML structure
+    // Add HTML structure
     document.body.appendChild(container);
   });
 

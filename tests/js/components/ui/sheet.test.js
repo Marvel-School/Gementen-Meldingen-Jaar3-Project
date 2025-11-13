@@ -223,7 +223,7 @@ describe('Sheet Component', () => {
             
             await sheet.close();
             
-            // In a real browser, focus would be restored, but in tests we just check the stored value
+            // Real browser: focus restored automatically; Test: verify stored value
             expect(sheet.focusedElementBeforeOpen).toBe(null);
             
             document.body.removeChild(focusableElement);

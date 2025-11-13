@@ -240,7 +240,7 @@ describe('Dialog Component', () => {
             document.body.appendChild(dialog.element);
             dialog.updateFocusableElements();
             
-            // Set initial focus index to 1 (assuming we have at least 2 focusable elements)
+            // Set initial focus index to 1 (requires at least 2 focusable elements)
             if (dialog.focusableElements.length > 1) {
                 dialog.currentFocusIndex = 1;
                 

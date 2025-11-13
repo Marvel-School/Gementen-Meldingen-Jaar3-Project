@@ -216,14 +216,14 @@ export class BrowserEnvironmentSimulator {
       delete global.Promise;
     }
 
-    // Mock async/await support (would need transpilation in real scenario)
+    // Mock async/await support (requires transpilation in real scenario)
     if (!features.asyncAwait) {
-      // In a real test, you'd check for syntax errors when using async/await
+      // Production test: check for syntax errors when using async/await
     }
 
     // Mock ES6 modules
     if (!features.es6Modules) {
-      // In a real test, you'd simulate module loading failures
+      // Production test: simulate module loading failures
     }
   }
 

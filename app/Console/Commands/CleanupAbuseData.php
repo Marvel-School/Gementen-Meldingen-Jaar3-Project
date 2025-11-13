@@ -36,8 +36,8 @@ class CleanupAbuseData extends Command
         
         $cleanedCount = 0;
         
-        // Get all cache keys (this is implementation-dependent)
-        // For file cache, we can scan the cache directory
+        // Get all cache keys (implementation-dependent on cache driver)
+        // File cache: scan the cache directory
         $cacheKeys = $this->getCacheKeys();
         
         foreach ($cacheKeys as $key) {
@@ -66,14 +66,12 @@ class CleanupAbuseData extends Command
      */
     private function getCacheKeys(): array
     {
-        // This is a simplified implementation
-        // In production, you might want to use a more sophisticated approach
-        // depending on your cache driver (Redis, Memcached, etc.)
+        // Simplified implementation - production systems should use a more sophisticated approach
+        // based on the cache driver (Redis, Memcached, etc.)
         
         $keys = [];
         
-        // For demonstration, we'll return some common patterns
-        // In a real implementation, you'd scan your actual cache store
+        // Returns common patterns - actual implementation should scan the cache store
         
         return $keys;
     }

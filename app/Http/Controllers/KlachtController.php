@@ -85,7 +85,7 @@ class KlachtController extends Controller
             // Re-throw validation exceptions to show form errors
             throw $e;
         } catch (\App\Exceptions\GeocodingException $e) {
-            // Geocoding failed but we can still create the complaint without coordinates
+            // Geocoding failed - create complaint without coordinates (non-critical failure)
             Log::warning('Geocoding failed during complaint submission', [
                 'error' => $e->getMessage(),
                 'request_data' => $request->only(['naam', 'email', 'adres'])

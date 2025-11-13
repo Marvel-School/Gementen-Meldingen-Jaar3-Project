@@ -190,7 +190,7 @@ class AbuseDetectionMiddleware
         // Store pattern for 24 hours
         Cache::put($key, $pattern, now()->addHours(24));
         
-        // Check if we should temporarily block this IP
+        // Evaluate if IP should be temporarily blocked
         $this->evaluateForTemporaryBlock($ip, $pattern);
     }
     

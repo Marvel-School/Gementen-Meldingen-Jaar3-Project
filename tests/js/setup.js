@@ -322,7 +322,7 @@ expect.extend({
   },
   
   toHaveValidColorContrast(received) {
-    // This is a simplified check - in real implementation would use actual color contrast calculation
+    // Simplified check - production implementation should use actual color contrast calculation
     const pass = received && 
                  received.style &&
                  !received.classList.contains('low-contrast');

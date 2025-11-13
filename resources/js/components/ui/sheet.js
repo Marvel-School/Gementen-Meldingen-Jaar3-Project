@@ -315,7 +315,7 @@ class Sheet {
         }
         
         // Remove event listeners and clean up
-        // Additional cleanup would go here
+        // Additional cleanup implementation here
     }
 }
 

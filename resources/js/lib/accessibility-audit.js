@@ -448,7 +448,7 @@ export class AccessibilityAuditor {
     }
 
     parseColor(colorString) {
-        // Simple RGB parser - in real implementation, would handle more formats
+        // Simple RGB parser - production implementation should handle more formats
         const match = colorString.match(/rgb\((\d+),\s*(\d+),\s*(\d+)\)/);
         if (match) {
             return [parseInt(match[1]), parseInt(match[2]), parseInt(match[3])];

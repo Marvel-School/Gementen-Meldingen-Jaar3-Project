@@ -39,8 +39,8 @@ class DataSubjectController extends Controller
     {
         $validated = $request->validated();
 
-        // For demonstration purposes, we'll just show a success message
-        // In a real implementation, this would create a ticket in a support system
+        // Demonstration: show success message
+        // Production: create ticket in support system
         $requestTypeLabels = [
             'access' => 'Inzage in gegevens',
             'rectification' => 'Correctie van gegevens',
@@ -52,7 +52,7 @@ class DataSubjectController extends Controller
 
         $requestLabel = $requestTypeLabels[$validated['request_type']] ?? 'Onbekend verzoek';
 
-        // Log the request for admin follow-up (in a real system, this would go to a ticketing system)
+        // Log request for admin follow-up (production: integrate with ticketing system)
         Log::info('Data Subject Rights Request', [
             'type' => $validated['request_type'],
             'email' => $validated['email'],
